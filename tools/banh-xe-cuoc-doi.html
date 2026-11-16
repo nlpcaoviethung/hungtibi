@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đánh giá 10 khía cạnh cuộc sống</title>
+<style>
+:root{--navy:#101d35;--navy2:#203754;--gold:#D4B87B;--bg:#f6f5f1;--ink:#202938;--muted:#788294;--line:#e5e8ed}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:white;padding:34px 20px}
+.wrap{max-width:1120px;margin:auto}.eyebrow{color:#D4B87B;font-size:11px;letter-spacing:2px;font-weight:700}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.2;margin:12px 0 8px}.sub{color:#d7deea;font-size:14px;line-height:1.6;max-width:700px}
+main{max-width:1120px;margin:24px auto;padding:0 16px 44px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:16px}
+.metric,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:17px}
+.metric small{display:block;color:var(--muted);font-size:11px;margin-bottom:7px}.metric strong{font-size:23px;color:var(--navy)}
+.layout{display:grid;grid-template-columns:1.08fr .92fr;gap:16px;align-items:start}
+.panel h2{font-size:16px;color:var(--navy);margin:0 0 6px}.hint{font-size:12px;color:var(--muted);line-height:1.5;margin:0 0 16px}
+details.area{border:1px solid var(--line);border-radius:11px;margin:10px 0;overflow:hidden;background:white}
+details.area[open]{border-color:#D4B87B}
+summary{list-style:none;cursor:pointer;padding:13px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fbfcfd}
+summary::-webkit-details-marker{display:none}.area-name{font-size:13px;font-weight:700;color:var(--navy)}.area-meta{font-size:11px;color:var(--muted);white-space:nowrap}
+.q-list{padding:3px 14px 12px}.question{display:grid;grid-template-columns:1fr 76px;gap:12px;align-items:center;padding:11px 0;border-top:1px solid #f0f1f4}
+.q-text{font-size:12px;line-height:1.45}.q-number{width:100%;padding:8px 5px;border:1px solid #dfe3e9;border-radius:8px;background:#fff;text-align:center;color:var(--navy);font-weight:700;font-size:14px}
+.q-number:focus{outline:2px solid #D4B87B;border-color:var(--gold)}
+.chart-wrap{display:flex;justify-content:center;align-items:center;min-height:390px}svg{width:100%;max-width:480px;height:auto;overflow:visible}
+.gridline{fill:none;stroke:#e7eaf0;stroke-width:1}.axis{stroke:#e7eaf0;stroke-width:1}.radar-fill{fill:rgba(255,205,0,.2);stroke:var(--gold);stroke-width:2.5;stroke-linejoin:round}.radar-dot{fill:var(--navy);stroke:white;stroke-width:2}.chart-label{font-size:10px;fill:#465267;font-weight:600}.chart-scale{font-size:9px;fill:#a0a8b4}
+.legend{text-align:center;color:var(--muted);font-size:11px;margin-top:-3px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}button{border:0;border-radius:9px;padding:11px 15px;font-weight:650;font-size:12px;cursor:pointer}.primary{background:var(--navy);color:white}.secondary{background:#eef0f4;color:var(--navy)}
+.note{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
+@media(max-width:780px){.layout{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.metrics .metric:last-child{grid-column:span 2}.panel{padding:14px}.chart-wrap{min-height:320px}}
+
+.result-panel{border:1px solid #D4B87B;background:linear-gradient(180deg,#fffefa 0%,#fff 42%);box-shadow:0 12px 34px rgba(16,29,53,.08)}
+.result-panel>h2{font-size:19px;letter-spacing:.2px}
+.main-radar-wrap{display:flex;justify-content:center;align-items:center;min-height:570px;margin:4px -4px 0;background:radial-gradient(circle at 50% 48%,rgba(255,205,0,.12),rgba(255,255,255,0) 66%);border-radius:18px}
+.main-radar-wrap svg{width:100%;max-width:680px;height:auto;overflow:visible}
+#radar .gridline{stroke:#d9dfeb;stroke-width:1.2;fill:none}
+#radar .axis{stroke:#d9dfeb;stroke-width:1}
+#radar .chart-label{font-size:12px;fill:#263650;font-weight:700}
+#radar .chart-scale{font-size:10px;fill:#8994a6}
+#radar .radar-fill{fill:url(#mainRadarGradient);stroke:#D4B87B;stroke-width:3.5;stroke-linejoin:round}
+#radar .radar-dot{fill:#172944;stroke:#fff;stroke-width:2.5}
+.legend{display:flex;justify-content:center;align-items:center;gap:8px;color:#6f7888;font-size:11px;margin:0 0 10px}
+.legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block;background:#D4B87B}
+.legend-scale{margin-left:12px;color:#9aa2ae}
+.area-score-list{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;margin:12px 0 30px}
+.area-score-list>div{border-bottom:1px solid #eceef2;padding:9px 2px!important;font-size:12px!important}
+.detail-heading{border-top:1px solid #e8e2d4;padding-top:22px;margin-top:8px}
+.detail-heading h2{font-size:18px;margin:0 0 5px;color:#172944}
+.detail-radar-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.mini-radar-card{border:1px solid #e6e8ed;border-radius:14px;padding:13px 12px 11px;background:linear-gradient(145deg,#fff,#fbfcff);min-width:0;break-inside:avoid}
+.mini-radar-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:3px}
+.mini-radar-title{font-size:12px;font-weight:750;color:#172944;line-height:1.4}
+.mini-radar-score{font-size:12px;font-weight:800;color:#D4B87B;white-space:nowrap}
+.mini-radar-sub{font-size:10px;color:#8992a1;margin-bottom:3px}
+.mini-radar-svg{width:100%;height:auto;display:block;max-height:270px;overflow:visible}
+.mini-radar-svg .gridline{fill:none;stroke:#e5e9ef;stroke-width:1}
+.mini-radar-svg .axis{stroke:#e5e9ef;stroke-width:1}
+.mini-radar-svg .mini-fill{fill:rgba(80,125,165,.18);stroke:#547fa5;stroke-width:2;stroke-linejoin:round}
+.mini-radar-svg .mini-dot{fill:#172944;stroke:#fff;stroke-width:1.5}
+.mini-radar-svg .mini-label{font-size:11px;fill:#24364f;font-weight:650}
+.mini-radar-empty{height:170px;display:flex;align-items:center;justify-content:center;text-align:center;color:#9aa2ae;font-size:11px;padding:18px}
+.overall-panel{margin:0 0 20px}
+.question-panel{width:100%}
+.layout{display:block}
+.area-content{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:18px;align-items:start;padding:14px;border-top:1px solid #e9e2d4;background:linear-gradient(110deg,#fff 0%,#fffefa 100%)}
+.inline-mini-radar{padding:10px 12px;border:1px solid #eee5d2;border-radius:12px;background:linear-gradient(180deg,#fffefa,#fff);position:sticky;top:12px;}
+.mini-radar-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:8px;color:#172944}
+.mini-radar-heading strong{font-size:11px;letter-spacing:.5px}
+.mini-radar-heading span{font-size:11px;color:#D4B87B;font-weight:750}
+.mini-radar-svg{max-width:100%;width:100%;margin:0 auto;max-height:470px}
+.mini-radar-empty{max-width:100%;min-height:170px;margin:12px auto 5px;padding:18px;background:transparent!important;border:0!important;border-radius:10px;text-align:center;color:#b9c8d0;font-size:13px}
+@media(max-width:780px){.main-radar-wrap{min-height:430px}.detail-radar-grid{grid-template-columns:1fr}.area-score-list{grid-template-columns:1fr}.area-content{grid-template-columns:1fr}.inline-mini-radar{position:static}.mini-radar-svg{max-width:100%;max-height:420px}}
+@page{size:A4 landscape;margin:7mm}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  body{font-size:9pt}
+  header{
+    display:block!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    padding:5px 12px!important;
+    margin:0!important;
+    background:#101d35!important;
+    break-after:avoid!important;page-break-after:avoid!important;
+    break-inside:avoid!important;page-break-inside:avoid!important
+  }
+  header .wrap{height:auto!important;min-height:0!important}
+  header .eyebrow{font-size:7px!important;line-height:1.1!important;letter-spacing:1.5px!important}
+  header h1{font-size:19px!important;line-height:1.12!important;margin:3px 0 2px!important;white-space:normal!important}
+  header .sub{font-size:8px!important;line-height:1.2!important;max-width:none!important;margin:0!important}
+  main{display:block!important;max-width:none!important;margin:4px 0 0!important;padding:0!important}
+  .metrics{display:none!important}
+  .panel{padding:8px!important;border-radius:6px!important;box-shadow:none!important}
+  .actions,.note{display:none!important}
+
+  .overall-panel{
+    display:block!important;box-sizing:border-box!important;
+    height:155mm!important;min-height:155mm!important;max-height:155mm!important;
+    margin:0!important;padding:9px 13px!important;
+    break-before:avoid!important;page-break-before:avoid!important;
+    break-after:avoid!important;page-break-after:avoid!important;
+    break-inside:avoid!important;page-break-inside:avoid!important;
+    overflow:hidden!important
+  }
+  .overall-panel h2{font-size:17px!important;line-height:1.2!important;margin:0 0 4px!important}
+  .overall-panel>.hint{font-size:8px!important;line-height:1.25!important;margin:0 0 5px!important}
+  .overall-layout{
+    display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr)!important;
+    gap:10px!important;align-items:center!important;
+    height:calc(100% - 35px)!important;min-height:0!important
+  }
+  .overall-layout>div:first-child{height:100%!important;display:flex!important;align-items:center!important;justify-content:center!important;min-height:0!important}
+  .main-radar-wrap{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important;min-height:0!important;margin:0!important;overflow:visible!important}
+  #radar{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;overflow:visible!important}
+  .overall-score-column{display:flex!important;flex-direction:column!important;justify-content:center!important;min-width:0!important}
+  .overall-score-column .area-score-list{display:block!important;margin:0!important;padding:0!important}
+  #areaScores>div{font-size:10px!important;line-height:1.2!important;padding:7px 3px!important}
+  .overall-score-column .legend{display:flex!important;justify-content:flex-start!important;flex-wrap:wrap!important;font-size:8px!important;margin:8px 0 0!important;padding-top:7px!important;gap:5px!important}
+
+  .question-panel{break-before:page!important;page-break-before:always!important;padding:0!important;border:0!important}
+  /* Ẩn tiêu đề và phần hướng dẫn của khu vực câu hỏi khi in */
+  .question-panel>h2,.question-panel>p.hint{display:none!important}
+  #areas{display:block!important}
+  details.area{
+    display:block!important;
+    break-inside:avoid-page!important;page-break-inside:avoid!important;
+    margin:5px 0!important;overflow:visible!important
+  }
+  /* Mỗi trang in đúng 2 khía cạnh; ngắt trang sau khía cạnh thứ 2, 4, 6, 8 */
+  #areas>details.area:nth-child(2n):not(:last-child){
+    break-after:page!important;page-break-after:always!important
+  }
+  details.area>summary{display:flex!important;padding:5px 7px!important;break-after:avoid-page!important;page-break-after:avoid!important}
+  .area-content{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(230px,.9fr)!important;gap:7px!important;padding:6px!important;break-inside:avoid-page!important}
+  .q-list{display:block!important;padding:1px 6px 3px!important}
+  .question{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(115px,155px)!important;gap:5px!important;padding:3px 0!important}
+  .q-text{font-size:7px!important;line-height:1.2!important}
+  .score-control{gap:3px!important}
+  .q-slider{height:8px!important}
+  .score-scale{font-size:6px!important;margin-top:0!important}
+  .score-value{font-size:8px!important;flex-basis:16px!important}
+  .inline-mini-radar{position:static!important;padding:5px!important;break-inside:avoid!important}
+  .mini-radar-heading strong,.mini-radar-heading span{font-size:7px!important}
+  .mini-radar-svg{width:100%!important;max-height:185px!important}
+  .mini-radar-svg .mini-label{font-size:10px!important}
+  .mini-radar-empty{height:100px!important;font-size:8px!important}
+}
+/* Bố cục cập nhật: tiêu đề một dòng trên màn hình rộng */
+header h1{white-space:nowrap;font-size:clamp(24px,3.25vw,38px);letter-spacing:-.5px}
+header .sub{white-space:nowrap;font-size:13px}
+@media(max-width:900px){header h1,header .sub{white-space:normal}}
+/* Radar tổng thể bên trái, bảng điểm 10 khía cạnh bên phải */
+.overall-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.85fr);gap:18px;align-items:center}
+.overall-layout .main-radar-wrap{min-width:0;min-height:0;margin:0}
+.overall-layout .main-radar-wrap svg{max-width:100%;max-height:520px}
+.overall-layout .area-score-list{display:block;margin:0;padding:0}
+.overall-layout .area-score-list>div{font-size:13px!important;padding:12px 4px!important}
+@media(max-width:780px){.overall-layout{grid-template-columns:1fr}.overall-layout .area-score-list{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}}
+/* Thanh trượt điểm 1–10 */
+.question{grid-template-columns:minmax(0,1fr) minmax(170px,230px);gap:16px}
+.score-control{display:flex;align-items:center;gap:10px;min-width:0}
+.q-slider{width:100%;min-width:0;accent-color:#D4B87B;cursor:pointer}
+.q-slider:focus{outline:2px solid #D4B87B;outline-offset:3px}
+.score-value{flex:0 0 30px;text-align:center;font-size:14px;font-weight:800;color:#172944}
+.score-scale{display:flex;justify-content:space-between;color:#8992a1;font-size:9px;margin-top:2px}
+@media(max-width:780px){.question{grid-template-columns:1fr;gap:5px}.score-control{max-width:100%}}
+@media print{header h1,header .sub{white-space:normal}.overall-layout{grid-template-columns:1.2fr .8fr}.q-slider{accent-color:#D4B87B}}
+ 
+.overall-score-column{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.overall-score-column .area-score-list{margin:0;padding:0}
+.overall-score-column .legend{justify-content:flex-start;flex-wrap:wrap;margin:12px 2px 0;padding-top:12px;border-top:1px solid #eceef2;gap:7px}
+@media(max-width:780px){.overall-score-column .legend{justify-content:center}}
+
+@media screen {
+ :root{--hio-navy:#13293d;--hio-navy2:#1c3b52;--hio-panel:#1b354a;--hio-panel2:#24465d;--hio-gold:#D4B87B;--hio-gold2:#D4B87B;--hio-cream:#fff7ea;--hio-text:#fff7ea;--hio-muted:#b9c8d0;--hio-line:#35566b;--hio-bg:#13293d;--navy:#13293d;--navy2:#1c3b52;--blue:#D4B87B;--gold:#D4B87B;--gold2:#D4B87B;--cream:#1c3b52;--bg:#13293d;--ink:#fff7ea;--muted:#b9c8d0;--line:#35566b;--white:#1b354a}
+ html,body{background:#13293d!important;color:#fff7ea!important}
+ body{font-family:'Be Vietnam Pro','Chakra Petch',system-ui,sans-serif!important}
+ h1,h2,h3,h4,.brand,.eyebrow,.sectionhead,.metric b,.type,.name{font-family:'Chakra Petch','Be Vietnam Pro',system-ui,sans-serif!important}
+ header,.top,.hero{background:linear-gradient(135deg,#13293d 0%,#1c3b52 100%)!important;color:#fff7ea!important;border-color:#35566b!important}
+ header p,.sub,.eyebrow,.small,.hint,.note,.notice,.muted,.meta,.legend,.scale,.footer,.legal,.pdf-hint{color:#b9c8d0!important}
+ .panel,.card,.metric,.section,.profile,.quiz,.results,.result,.detail,.metric-card,.analysis-card,.source-section,.score,.resultbox,.forced,.question-panel,.mini-radar-card,.inline-mini-radar,.area-content,.full-profile,.deep-grid>div,.insight,.summary,.profile-lead,.source-text,.deep-block,.offer-box,.donation-box{background:#1b354a!important;color:#fff7ea!important;border-color:#35566b!important;box-shadow:0 8px 24px rgba(0,0,0,.16)!important}
+ .panel h2,.panel h3,.card h2,.card h3,.analysis h3,.analysis-card h4,.source-section h4,.detail-heading h2,.mini-radar-title,.mini-radar-heading,.area-name,.value-cell b,.group-label b,.resultbox strong,.score,.metric strong,.dim b,.type{color:#fff7ea!important}
+ p,li,label,span,small,td,.q-text,.statement,.career-points,.analysis-card p,.analysis-card ul,.source-section p,.source-text,.value-cell span,.group-label span{color:inherit}
+ .muted,.small,.hint,.notice,.qnum,.q-number,.score-scale,.source-note,.chart-note,.date-hint{color:#b9c8d0!important}
+ input:not([type=radio]):not([type=checkbox]):not([type=range]),select,textarea,.q-number,.field input{background:#102638!important;color:#fff7ea!important;border:1px solid #45647a!important}
+ input::placeholder,textarea::placeholder{color:#9eb0bb!important}
+ input[type=radio],input[type=checkbox],input[type=range]{accent-color:#D4B87B!important}
+ button,.btn,.primary,.tab.active,.tabs button.active{background:#D4B87B!important;color:#13293d!important;border-color:#D4B87B!important}
+ button:hover,.btn:hover,.primary:hover{background:#D4B87B!important;color:#13293d!important}
+ .secondary,.tab,.tabs button{background:#24465d!important;color:#fff7ea!important;border:1px solid #45647a!important}
+ .option,.choice,.source-traits li,.source-careers li,.dim,.stat,.tag,.pill,.numtag,.detail,.resultbox,.score,.forced,.full-profile summary,.source-section,.question,.q-list,.area-content,.area-content>*,details.area,summary{background:#1c3b52!important;color:#fff7ea!important;border-color:#35566b!important}
+ .option.selected,.choice:has(input:checked),.tab.active{background:#24465d!important;border-color:#D4B87B!important}
+ .progress,.progress-wrap,.progressline,.track,.bartrack,.bar{background:#35566b!important}
+ .progress>span,.progressfill,.barfill,.leftbar,.bar i{background:#D4B87B!important}
+ .winner,.qnum,.letter,.numtag,.insight-label,.score-value,.rank-next{color:#D4B87B!important}
+ table th,th{background:#24465d!important;color:#fff7ea!important}
+ table td,table th{border-color:#35566b!important}
+ .gridline,.axis{stroke:#45647a!important}
+ .chart-label,.mini-label{fill:#d5dfe5!important}
+ .chart-scale{fill:#9eb0bb!important}
+ .radar-dot,.mini-dot{fill:#D4B87B!important;stroke:#13293d!important}
+ .radar-fill,.mini-fill{fill:rgba(212,184,123,.25)!important;stroke:#D4B87B!important}
+ a{color:#D4B87B}
+ .offer-box{background:linear-gradient(135deg,#24465d,#1c3b52)!important;color:#fff7ea!important;border:1px solid #D4B87B!important}
+ .offer-box strong,.offer-box p strong,.offer-box .offer-contact strong{color:#D4B87B!important}
+ .offer-box .offer-contact{color:#fff7ea!important;border-color:#45647a!important}
+ .donate-highlight{color:#D4B87B!important}
+}
+
+@media screen{
+ .metric,.panel,.result-panel{background:#1b354a!important;border-color:#35566b!important}
+ details.area{background:#1c3b52!important;border-color:#35566b!important}
+ summary{background:#24465d!important}
+ .area-content{background:#1b354a!important}
+ .main-radar-wrap{background:radial-gradient(circle at 50% 48%,rgba(255,205,0,.16),rgba(19,41,61,0) 68%)!important}
+ #radar .gridline,#radar .axis{stroke:#45647a!important}
+ #radar .chart-label{fill:#fff7ea!important}#radar .chart-scale{fill:#9eb0bb!important}
+ #radar .radar-fill{fill:rgba(212,184,123,.25)!important;stroke:#D4B87B!important}
+ #radar .radar-dot{fill:#D4B87B!important;stroke:#13293d!important}
+ .mini-radar-card,.inline-mini-radar{background:#1c3b52!important;border-color:#35566b!important}
+ .mini-radar-empty{background:#1c3b52!important;color:#b9c8d0!important;border:0!important;box-shadow:none!important}
+ .mini-radar-svg .gridline,.mini-radar-svg .axis{stroke:#45647a!important}
+ .mini-radar-svg .mini-label{fill:#d5dfe5!important}
+ .mini-radar-svg .mini-fill{fill:rgba(212,184,123,.25)!important;stroke:#D4B87B!important}
+ .mini-radar-svg .mini-dot{fill:#D4B87B!important;stroke:#13293d!important}
+ .legend-dot{background:#D4B87B!important}
+}
+
+/* Đồng bộ typography với trang chủ Human Insight OS */
+body, button, input, select, textarea, summary, .q-text, .area-name, .area-meta, .hint, .note, .legend, .sub, .metric small, .area-score-list, .mini-radar-sub, .mini-radar-empty {font-family:"Be Vietnam Pro",sans-serif!important}
+h1,h2,h3,h4,.eyebrow,.metric strong,.mini-radar-title,.mini-radar-score,.mini-radar-heading {font-family:"Chakra Petch","Be Vietnam Pro",sans-serif!important}
+/* Tăng cỡ chữ để nội dung dễ đọc hơn trên màn hình */
+body{font-size:15px!important}
+header .eyebrow{font-size:13px!important}
+header h1{font-size:clamp(27px,4vw,40px)!important}
+header .sub{font-size:16px!important;line-height:1.65!important}
+.metric small{font-size:13px!important}
+.metric strong{font-size:26px!important}
+.panel h2,.result-panel>h2{font-size:19px!important}
+.hint,.note{font-size:14px!important;line-height:1.65!important}
+.area-name{font-size:15px!important}
+.area-meta{font-size:13px!important}
+.q-text{font-size:14px!important;line-height:1.6!important}
+.q-number{font-size:16px!important}
+.chart-label{font-size:12px!important}
+.chart-scale{font-size:11px!important}
+.legend{font-size:13px!important}
+.area-score-list>div{font-size:14px!important}
+.detail-heading h2{font-size:20px!important}
+.mini-radar-title,.mini-radar-score{font-size:14px!important}
+.mini-radar-sub{font-size:12px!important}
+.mini-radar-svg .mini-label{font-size:12px!important}
+.mini-radar-heading strong,.mini-radar-heading span{font-size:13px!important}
+.score-value{font-size:16px!important}
+.score-scale{font-size:11px!important}
+button{font-size:14px!important}
+@media(max-width:780px){header .sub{font-size:14px!important}.q-text{font-size:14px!important}.area-name{font-size:14px!important}}
+
+/* Radar labels: larger, regular-weight typography for easier reading */
+#radar .chart-label{letter-spacing:.05px}
+#radar .category-icon{color:#D4B87B}
+#radar .chart-label{font-size:15px!important;font-weight:400!important}
+.mini-radar-svg .mini-label{font-size:16px!important;font-weight:400!important}
+@media print{
+  #radar .chart-label{font-size:14px!important;font-weight:400!important}
+  .mini-radar-svg .mini-label{font-size:14px!important;font-weight:400!important}
+}
+
+
+/* ===== CVH TYPOGRAPHY SYSTEM · CONSISTENT ACROSS HUMAN INSIGHT OS ===== */
+:root{--font-body:"Be Vietnam Pro",sans-serif;--font-heading:"Chakra Petch","Be Vietnam Pro",sans-serif}
+html{font-size:16px}
+body,button,input,select,textarea{font-family:var(--font-body)!important;font-size:15px}
+h1,h2,h3,h4,h5,h6,.brand,.tool-name,.section-title,.sectionhead,.panel-title,.card-title,.question-title{font-family:var(--font-heading)!important}
+h1{font-size:clamp(32px,4.2vw,50px)!important;line-height:1.2!important;font-weight:700!important}
+h2{font-size:clamp(25px,3vw,32px)!important;line-height:1.3!important;font-weight:700!important}
+h3{font-size:clamp(20px,2.2vw,24px)!important;line-height:1.35!important;font-weight:650!important}
+h4{font-size:18px!important;line-height:1.4!important;font-weight:650!important}
+p,li,label,.description,.desc,.subtitle,.tool-desc,.section-desc{font-size:15px;line-height:1.65}
+small,.muted,.helper,.hint,.caption,.eyebrow,.section-kicker{font-size:13px}
+@media(max-width:640px){
+ body,button,input,select,textarea{font-size:14px}
+ h1{font-size:clamp(28px,7vw,36px)!important}
+ h2{font-size:24px!important}
+ h3{font-size:20px!important}
+ p,li,label,.description,.desc,.subtitle,.tool-desc,.section-desc{font-size:14px}
+}
+/* ===== END SHARED TYPOGRAPHY SYSTEM ===== */
+</style>
+<style id="hios-transparent-tool-title">
+/* HIOs: title area sits directly on the page background */
+@media screen {
+  header, .top, .topline {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  header { padding: 14px 0 16px !important; }
+  .top { padding: 0 !important; }
+  .topline { padding: 0 !important; }
+}
+</style>
+
+
+</head><body>
+<header>
+  <div class="wrap">
+    <div class="eyebrow">PERSONAL EFFECTIVENESS · SELF-ASSESSMENT</div>
+    <h1>BẢN ĐỒ 10 KHÍA CẠNH CUỘC SỐNG</h1>
+    <p class="sub">Đánh giá 100 tiêu chí thuộc 10 khía cạnh. Chấm điểm từng câu từ 1 đến 10; hệ thống tự tính điểm trung bình từng khía cạnh và thể hiện trên biểu đồ Radar.</p>
+  </div>
+</header>
+<main>
+<div class="metrics">
+<div class="metric"><small>ĐIỂM TRUNG BÌNH CHUNG</small><strong id="overall">— / 10</strong></div>
+<div class="metric"><small>ĐÃ HOÀN THÀNH</small><strong id="progress">0 / 100</strong></div>
+<div class="metric"><small>SỐ KHÍA CẠNH ĐÃ ĐỦ 10 CÂU</small><strong id="completed">0 / 10</strong></div>
+</div>
+<section class="panel result-panel overall-panel">
+<h2>BẢN ĐỒ RADAR TỔNG THỂ</h2>
+<p class="hint">Bức tranh tổng quan về 10 khía cạnh cuộc sống. Mỗi trục là điểm trung bình của 10 câu hỏi trong khía cạnh tương ứng.</p>
+<div class="overall-layout">
+ <div>
+  <div class="main-radar-wrap"><svg id="radar" viewBox="0 0 660 690" role="img" aria-label="Biểu đồ radar tổng thể 10 khía cạnh cuộc sống"></svg></div>
+ </div>
+ <div class="overall-score-column">
+  <div id="areaScores" class="area-score-list"></div>
+  <div class="legend"><span class="legend-dot"></span><span>Điểm trung bình từng khía cạnh</span><span class="legend-scale">Thang điểm 1–10</span></div>
+ </div>
+</div>
+</section>
+<div class="layout">
+<section class="panel question-panel"><h2>TRẢ LỜI CÂU HỎI ỨNG VỚI TỪNG KHÍA CẠNH CỦA CUỘC SỐNG CỦA BẠN</h2><p class="hint">Hãy đánh giá theo cảm nhận thực tế của bạn ở thời điểm hiện tại. Thang điểm: 1 = mức độ hài lòng RẤT THẤP · 10 = mức độ hài lòng RẤT CAO.</p><p class="hint">Mở từng khía cạnh để nhập điểm. Radar chi tiết của khía cạnh sẽ xuất hiện ngay bên dưới 10 câu hỏi khi bạn mở rộng khung.</p>
+<div id="areas"></div>
+<div class="actions"><button class="primary" type="button" id="printBtn">In / Lưu PDF</button><button class="secondary" type="button" onclick="resetAll()">Xóa toàn bộ điểm</button></div>
+<p class="note" id="printHelp" aria-live="polite"></p>
+
+</section></div>
+</main>
+<script>
+const DATA=[{"name": "Sức khỏe & ngoại hình", "questions": ["Năng lượng hàng ngày", "Chế độ dinh dưỡng", "Thể dục, vận động", "Giấc ngủ & nghỉ ngơi", "Cân nặng, vóc dáng, chỉ số cơ thể", "Thói quen lành mạnh (không rượu, thuốc, chất kích thích)", "Sức đề kháng & hệ miễn dịch", "Thói quen kiểm tra sức khoẻ định kỳ", "Sự tự tin về ngoại hình", "Sự căng căng thẳng (Mức độ quản lý căng thẳng của bạn)"]}, {"name": "Cảm xúc", "questions": ["Khả năng nhận diện cảm xúc", "Quản lý & làm chủ cảm xúc", "Khả năng chuyển đổi trạng thái cảm xúc nhanh", "Cảm xúc tích cực (vui vẻ,hạnh phúcm yêu thương, bình an…)", "Mức độ lạc quan", "Sự kiên nhẫn & bình tĩnh", "Khả năng buông bỏ, tha thứ", "Cảm giác biết ơn", "Khả năng đồng cảm với người khác", "Sự cân bằng và an tĩnh nội tâm"]}, {"name": "Mối quan hệ gia đình & bạn đời", "questions": ["Chất lượng mối quan hệ vợ/chồng (tình yêu, sự gắn bó…)", "Sự tin tưởng lẫn nhau", "Khả năng giao tiếp, lắng nghe", "Sự chia sẻ trách nhiệm", "Thời gian dành cho nhau và cho gia đình", "Quan hệ với con cái", "Quan hệ với cha mẹ", "Sự hỗ trợ tinh thần, sự đồng hành trong gia đình", "Tình cảm ấm áp, gắn kết", "Sự hành lòng tổng thể về gia đình"]}, {"name": "Mối quan hệ xã hội", "questions": ["Mạng lưới bạn bè thân thiết", "Mối quan hệ với đồng nghiệp/đối tác", "Khả năng mở rộng mối quan hệ mới", "Sự hỗ trợ từ xã hội khi cần", "uy tín và hình ảnh cá nhân", "Chất lượng các mối quan hệ (không độc hại)", "Mức độ tham gia cộng đồng", "Sự cởi mở, hoà đồng", "Sự kết nối với nhóm (cộng đồng) có cùng giá trị", "Khả năng duy trì mối quan hệ lâu dài"]}, {"name": "Thời gian", "questions": ["Quản lý thời gian cá nhân", "Cần bằng công việc và cuộc sống", "Mức độ chủ động thay vì bị động", "Thời gian dành cho bản thân", "Thời gian dành cho gia đình", "Thời gian dành cho phát triển nghề nghiệp", "Thời gian nghỉ ngơi& phục hồi", "Thời gian dành cho tâm linh", "Mức độ rõ ràng về sứ mệnh, mục đích sống", "Mức độ hài lòng với việc sử dụng thời gian"]}, {"name": "Sự nghiệp & sứ mệnh", "questions": ["Mức độ rõ ràng về mục tiêu nghề nghiệp", "Niềm đam mê trong công việc", "Sự phù hợp giữa công việc với sứ mệnh cá nhân", "Cơ hội phát triển nghề nghiệp", "Kỹ năng & năng lực nghề nghiệp", "Thu nhập từ công việc", "Ảnh hưởng tích cực tạo ra từ công việc", "Mức độ sáng tạo và đổi mới", "Sự công nhận từ xã hội, mức độ giúp đỡ người khác", "Sự hài lòng tổng thể về sự nghiệp"]}, {"name": "Sự giàu có & tài chính", "questions": ["Thu nhập hàng tháng", "Nguồn thu nhập đa dạng (chủ động và thụ động)", "Quản lý chi tiêu", "Tích luỹ, tiết kiệm, tổng tài sản", "Đầu tư & sinh lời", "An toàn tài chính (dự phòng)", "Không có nợ xấu", "Khả năng tạo ra giá trị và thu nhập mới", "Tự do tài chính (số tiền thu nhập thụ động đủ cho cuộc sống bạn muốn)", "Mức độ hài lòng với tài chính hiện tại"]}, {"name": "Phát triển cá nhân", "questions": ["Học tập liên tục (sách, khoá học…)", "Kỹ năng chuyên môn", "Kỹ năng mềm (giao tiếp, lãnh đạo, NLP…)", "Tư duy phản biện, sáng tạo", "Khả năng thích nghi, linh hoạt", "Tự nhận thức (self awareness)", "Đặt mục tiêu và kiên trì theo đuổi", "Sự tự tin bản thân", "Thói quen tốt", "Sự trưởng thành tổng thể"]}, {"name": "Vui chơi & giải trí", "questions": ["Tham gia hoạt động thể thao ngoài trời", "Du lịch, khám phá", "Các sở thích cá nhân ( nhạc, vẽ, đọc sách, thiền…)", "Vui chơi & tận hưởng cuộc sống cùng bạn bè", "Tham gia các sự kiện văn hoá xã hội", "Trải nghiệm mới mẻ (thử thách, trải nghiệm)", "Niềm vui trong ngày", "Sáng tạo trong giải trí", "Cân bằng công việc, cuộc sống và vui chơi", "Mức độ tận hưởng cuộc sống hàng ngày"]}, {"name": "Tâm linh", "questions": ["Thực hành tâm linh (thiền, cầu nguyện, chánh niệm…)", "Cảm giác kết nối với vũ trụ/cuộc sống", "Lòng biết ơn sâu sắc", "Niềm tin và giá trị sống rõ ràng", "Sống có ý nghĩa và mục đích", "Sự bình an nội tâm sâu sắc", "Lòng từ bi, tình yêu thương/ phát triển trí tuệ", "Sự cho đi và chia sẻ với người khác", "Tham gia hoạt động thiện nguyện cộng đồng", "Cảm giác trọn vẹn, viên mãn, phúc lạc"]}];
+const answers=DATA.map(a=>a.questions.map(()=>null));
+const host=document.getElementById('areas');
+DATA.forEach((area,i)=>{
+ const details=document.createElement('details');details.className='area';if(i===0)details.open=true;
+ const summary=document.createElement('summary');
+ summary.innerHTML=`<span class="area-name">${i+1}. ${area.name}</span><span class="area-meta" id="meta${i}">0/10 câu · —</span>`;
+ const list=document.createElement('div');list.className='q-list';
+ area.questions.forEach((q,j)=>{
+  const row=document.createElement('label');row.className='question';
+  row.innerHTML=`<span class="q-text">${j+1}. ${q}</span><div class="score-control"><div style="flex:1;min-width:0"><input class="q-slider" type="range" min="1" max="10" step="1" value="5" aria-label="Chọn điểm cho ${area.name}, câu ${j+1}"><div class="score-scale"><span>1 · Rất thấp</span><span>10 · Rất cao</span></div></div><output class="score-value">—</output></div>`;
+  const input=row.querySelector('.q-slider');
+  const output=row.querySelector('.score-value');
+  input.addEventListener('input',()=>{
+   const n=Number(input.value);
+   answers[i][j]=n;
+   output.textContent=n;
+   update();
+  });
+  list.appendChild(row);
+ });
+ const content=document.createElement('div');content.className='area-content';content.appendChild(list);const mini=document.createElement('div');mini.className='inline-mini-radar';mini.id='miniRadar'+i;content.appendChild(mini);details.append(summary,content);details.addEventListener('toggle',()=>drawDetailRadars());host.appendChild(details);
+});
+function areaValue(i){const vals=answers[i];const done=vals.filter(v=>v!==null).length;return {done,avg:done===10?vals.reduce((a,b)=>a+b,0)/10:null}}
+function update(){
+ let allDone=0,full=0,total=0;
+ const vals=DATA.map((a,i)=>{const x=areaValue(i);allDone+=x.done;if(x.done===10){full++;total+=x.avg}document.getElementById('meta'+i).textContent=`${x.done}/10 câu · ${x.avg===null?'Chưa đủ':x.avg.toFixed(1)+'/10'}`;return x.avg;});
+ document.getElementById('progress').textContent=allDone+' / 100';
+ document.getElementById('completed').textContent=full+' / 10';
+ document.getElementById('overall').textContent=full===10?(total/10).toFixed(1)+' / 10':'— / 10';
+ document.getElementById('areaScores').innerHTML=DATA.map((a,i)=>`<div style="display:flex;justify-content:space-between;gap:10px"><span>${i+1}. ${a.name}</span><b style="color:#101d35">${vals[i]===null?'—':vals[i].toFixed(1)+'/10'}</b></div>`).join('');
+ draw(vals);
+ drawDetailRadars();
+}
+function pt(cx,cy,r,i,count=10){let a=(-90+i*360/count)*Math.PI/180;return [cx+Math.cos(a)*r,cy+Math.sin(a)*r]}
+function draw(vals){
+ const svg=document.getElementById('radar'),cx=330,cy=345,R=178;let s='';
+ s+=`<defs><linearGradient id="mainRadarGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D4B87B" stop-opacity=".72"/><stop offset="100%" stop-color="#D4B87B" stop-opacity=".22"/></linearGradient></defs>`;
+ for(let n=2;n<=10;n+=2){
+  const p=DATA.map((_,i)=>pt(cx,cy,R*n/10,i).join(',')).join(' ');
+  s+=`<polygon class="gridline" points="${p}"/><text class="chart-scale" x="${cx+6}" y="${cy-R*n/10-4}">${n}</text>`;
+ }
+ const areaIcons=['health','heart','home','users','clock','target','wallet','sprout','sparkles','lotus'];
+ const iconDefs={
+  health:'<path d="M3 10h3l2-5 4 10 2-5h7"/>',
+  heart:'<path d="M20.8 8.8c0 5-8.8 10-8.8 10S3.2 13.8 3.2 8.8A4.3 4.3 0 0 1 12 6.6a4.3 4.3 0 0 1 8.8 2.2Z"/>',
+  home:'<path d="m3 10 9-7 9 7v10h-6v-6H9v6H3z"/>',
+  users:'<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1"/>',
+  clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+  wallet:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M16 14h2"/>',
+  sprout:'<path d="M12 21v-9M12 14C5 14 4 9 4 5c5 0 8 2 8 7M12 12c0-5 3-8 8-8 0 5-2 9-8 9"/>',
+  sparkles:'<path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l1 2.5 2.5 1-2.5 1L19 22l-1-2.5-2.5-1 2.5-1z"/>',
+  lotus:'<path d="M12 20c-4-2-6-5-6-8 3 0 5 2 6 5 1-3 3-5 6-5 0 3-2 6-6 8ZM12 17c-3-3-4-7-2-11 2 2 3 4 2 7 1-3 2-5 4-7 2 4 1 8-4 11ZM4 17c2 0 4 1 5 3M20 17c-2 0-4 1-5 3"/>'
+ };
+ // Icons use a separate outer ring, leaving a clear gap from labels and radar plot.
+ const iconSvg=(name,x,y)=>`<g transform="translate(${x-21},${y-21})" fill="none" stroke="#D4B87B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><svg x="0" y="0" width="42" height="42" viewBox="0 0 24 24">${iconDefs[name]}</svg></g>`;
+ DATA.forEach((a,i)=>{
+  const [x,y]=pt(cx,cy,R,i),[lx,ly]=pt(cx,cy,R+55,i);
+  s+=`<line class="axis" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`;
+  const anchor='middle';
+  const words=String(a.name).split(/\s+/);let lines=[],line='';
+  words.forEach(word=>{const test=line?line+' '+word:word;if(test.length>13&&line){lines.push(line);line=word;}else{line=test;}});
+  if(line)lines.push(line);
+  const lineHeight=18;
+  const firstY=ly-((lines.length-1)*lineHeight)/2+5;
+  // 42px icons sit on a dedicated outer ring (R+132), beyond the label ring.
+  const [ix,iy]=pt(cx,cy,R+132,i);
+  s+=iconSvg(areaIcons[i],ix,iy);
+  s+=`<text class="chart-label" x="${lx}" y="${firstY}" text-anchor="${anchor}">${lines.map((part,k)=>`<tspan x="${lx}" dy="${k===0?0:lineHeight}">${part}</tspan>`).join('')}</text>`;
+ });
+ vals.forEach((v,i)=>{
+  if(v!==null){const [x,y]=pt(cx,cy,R*v/10,i);s+=`<circle class="radar-dot" cx="${x}" cy="${y}" r="5"><title>${DATA[i].name}: ${v.toFixed(1)}/10</title></circle>`}
+ });
+ if(vals.every(v=>v!==null)){
+  const p=vals.map((v,i)=>pt(cx,cy,R*v/10,i).join(',')).join(' ');
+  s+=`<polygon class="radar-fill" points="${p}"/>`;
+  // Repaint dots above the filled polygon for crisp contrast.
+  vals.forEach((v,i)=>{const [x,y]=pt(cx,cy,R*v/10,i);s+=`<circle class="radar-dot" cx="${x}" cy="${y}" r="5"><title>${DATA[i].name}: ${v.toFixed(1)}/10</title></circle>`});
+ }else{
+  s+=`<text x="${cx}" y="${cy+5}" text-anchor="middle" fill="#9aa2ae" font-size="12">Hoàn thành các khía cạnh để nối vùng Radar</text>`;
+ }
+ svg.innerHTML=s;
+}
+function drawDetailRadars(){
+ DATA.forEach((area,i)=>{
+  const host=document.getElementById('miniRadar'+i);
+  const result=areaValue(i);
+  if(!host)return;
+  if(!document.querySelectorAll('#areas details')[i].open){
+   host.innerHTML='';
+   return;
+  }
+  let chart='';
+  if(result.done===10){
+   const cx=300,cy=245,R=102;let svg='';
+   for(let n=2;n<=10;n+=2){
+    const p=area.questions.map((_,j)=>pt(cx,cy,R*n/10,j).join(',')).join(' ');
+    svg+=`<polygon class="gridline" points="${p}"/>`;
+   }
+   area.questions.forEach((q,j)=>{
+    const [x,y]=pt(cx,cy,R,j),[lx,ly]=pt(cx,cy,R+48,j);
+    svg+=`<line class="axis" x1="${cx}" y1="${cy}" x2="${x}" y2="${y}"/>`;
+    const anchor=x<cx-8?'end':x>cx+8?'start':'middle';
+    const words=String(q).trim().split(/\s+/);const lines=[];let line='';
+    words.forEach(word=>{
+     const test=line?line+' '+word:word;
+     if(test.length>14&&line){lines.push(line);line=word;}
+     else{line=test;}
+    });
+    if(line)lines.push(line);
+    const lineHeight=20.4;
+    const firstY=ly-((lines.length-1)*lineHeight)/2+3;
+    const safe=part=>part.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    svg+=`<text class="mini-label" x="${lx}" y="${firstY}" text-anchor="${anchor}">${lines.map((part,k)=>`<tspan x="${lx}" dy="${k===0?0:lineHeight}">${safe(part)}</tspan>`).join('')}</text>`;
+   });
+   const p=answers[i].map((v,j)=>pt(cx,cy,R*v/10,j).join(',')).join(' ');
+   svg+=`<polygon class="mini-fill" points="${p}"/>`;
+   answers[i].forEach((v,j)=>{const [x,y]=pt(cx,cy,R*v/10,j);svg+=`<circle class="mini-dot" cx="${x}" cy="${y}" r="3.8"><title>${area.questions[j]}: ${v}/10</title></circle>`});
+   chart=`<svg class="mini-radar-svg" viewBox="0 0 600 500" role="img" aria-label="Radar chi tiết ${area.name}, hiển thị đầy đủ tên 10 câu hỏi">${svg}</svg>`;
+  }else{
+   chart=`<div class="mini-radar-empty">Radar sẽ hiển thị khi hoàn thành đủ 10 câu hỏi (${result.done}/10 câu hiện tại).</div>`;
+  }
+  host.innerHTML=`<div class="mini-radar-heading"><strong>RADAR CHI TIẾT · ${area.name.toUpperCase()}</strong><span>Điểm trung bình: ${result.avg===null?'Chưa đủ':result.avg.toFixed(1)+'/10'}</span></div>${chart}`;
+ });
+}
+function printReport(){
+ const groups=[...document.querySelectorAll('#areas details')];
+ const oldStates=groups.map(g=>g.open);
+ groups.forEach(g=>g.open=true);
+ drawDetailRadars();
+ // Gọi print đồng bộ ngay trong thao tác click để giữ quyền kích hoạt của trình duyệt.
+ try{
+   window.print();
+ }catch(e){
+   const help=document.getElementById('printHelp');
+   help.textContent='Không thể mở hộp thoại in tại khung xem trước này. Hãy tải file về máy, mở trực tiếp bằng Chrome/Edge rồi nhấn nút In hoặc Ctrl + P.';
+   groups.forEach((g,i)=>g.open=oldStates[i]);
+ }
+ // Khôi phục trạng thái sau khi hộp thoại in đóng.
+ const restore=()=>{
+   groups.forEach((g,i)=>g.open=oldStates[i]);
+   drawDetailRadars();
+   window.removeEventListener('afterprint',restore);
+ };
+ window.addEventListener('afterprint',restore);
+}
+document.getElementById('printBtn').addEventListener('click',printReport);
+function resetAll(){if(!confirm('Bạn có chắc muốn xóa toàn bộ 100 điểm đã nhập?'))return;DATA.forEach((a,i)=>{answers[i].fill(null);document.querySelectorAll('#areas details')[i].querySelectorAll('.q-slider').forEach(x=>x.value='5');document.querySelectorAll('#areas details')[i].querySelectorAll('.score-value').forEach(x=>x.textContent='—');});update();}
+update();
+</script></body></html>

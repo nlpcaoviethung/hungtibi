@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DISC Personality Test</title>
+<style>
+:root{--bg:#101114;--panel:#191b20;--panel2:#20232a;--gold:#D4B87B;--gold2:#D4B87B;--text:#f4f2ed;--muted:#a9a9ad;--line:#343740;--D:#d66a62;--I:#D4B87B;--S:#58a889;--C:#6d9dc9}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -20%,#D4B87B 0,#101114 48%);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{width:min(900px,calc(100% - 32px));margin:36px auto 64px}.brand{letter-spacing:.22em;color:var(--gold2);font-size:12px;font-weight:700}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.tag{border:1px solid #D4B87B;border-radius:30px;padding:6px 12px;color:var(--gold2);font-size:12px}
+h1{font-size:clamp(32px,6vw,54px);line-height:1.08;letter-spacing:-.04em;margin:14px 0}h2{font-size:26px;margin:0 0 8px}p{color:var(--muted)}.hero{padding:34px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(145deg,#202127,#15161a);box-shadow:0 22px 70px #0006}
+.disc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:26px 0}.disc{padding:16px 12px;border:1px solid var(--line);border-radius:15px;background:#111216}.letter{font-size:30px;font-weight:800}.disc b{display:block;font-size:13px}.disc small{color:var(--muted);font-size:11px}.d{color:var(--D)}.i{color:var(--I)}.s{color:var(--S)}.c{color:var(--C)}
+button{font:inherit;cursor:pointer;border:0}.primary{background:var(--gold);color:#171512;padding:13px 22px;border-radius:12px;font-weight:800}.primary:hover{background:var(--gold2)}.secondary{background:transparent;color:var(--text);border:1px solid var(--line);padding:11px 18px;border-radius:12px}
+.note{font-size:12px;color:#92939a;margin-top:18px}.hidden{display:none!important}.quiz,.results{border:1px solid var(--line);border-radius:22px;background:var(--panel);padding:clamp(20px,4vw,34px)}.progressline{height:6px;background:#30323a;border-radius:8px;overflow:hidden;margin:14px 0 24px}.progressfill{height:100%;width:0;background:var(--gold);transition:width .25s}.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}.question{font-size:clamp(21px,4vw,29px);font-weight:700;line-height:1.3;margin:18px 0 22px}.options{display:grid;gap:10px}.option{display:flex;align-items:flex-start;gap:13px;text-align:left;padding:16px;border:1px solid var(--line);background:#202229;color:var(--text);border-radius:14px;transition:.15s}.option:hover{border-color:var(--gold);transform:translateY(-1px)}.option.selected{border-color:var(--gold);background:#D4B87B;box-shadow:0 0 0 1px var(--gold) inset}.radio{width:19px;height:19px;border:1.5px solid #777;border-radius:50%;flex:none;margin-top:2px}.selected .radio{border:6px solid var(--gold)}.actions{display:flex;justify-content:space-between;gap:12px;margin-top:24px}.actions button:disabled{opacity:.35;cursor:not-allowed}
+.resulthead{text-align:center;margin-bottom:25px}.resulthead .eyebrow{color:var(--gold2);letter-spacing:.18em;font-size:11px;font-weight:800}.resulthead h2{font-size:32px;margin:8px 0}.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:#121318;border:1px solid var(--line);border-radius:17px;padding:20px}.panel h3{margin:0 0 15px;font-size:15px}.bars{display:grid;gap:16px}.barrow{display:grid;grid-template-columns:25px 1fr 48px;gap:10px;align-items:center}.bartrack{height:11px;background:#30323a;border-radius:20px;overflow:hidden}.barfill{height:100%;border-radius:20px}.pct{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.insight{margin-top:20px;padding:20px;border-left:3px solid var(--gold);background:#211f1b;border-radius:0 14px 14px 0}.insight h3{margin:0 0 8px}.insight p{margin:0;color:#d0cfc9}.result-summary{margin-bottom:18px}.result-summary p+p{margin-top:8px}.deep-block{border-top:1px solid #D4B87B;padding-top:16px;margin-top:16px}.deep-block h4{font-size:16px;margin:0 0 8px}.deep-lead{margin-bottom:14px!important}.deep-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.deep-grid>div{background:#191a1e;border:1px solid #3b3d44;border-radius:11px;padding:12px}.deep-grid b{display:block;color:#D4B87B;font-size:13px;margin-bottom:5px}.deep-grid p{font-size:13px;line-height:1.6;margin:0;color:#c4c4c8}.profilecards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}.profile{padding:15px;border:1px solid var(--line);border-radius:13px;background:#17191e}.profile strong{display:block;margin-bottom:4px}.profile p{font-size:13px;margin:7px 0 0;color:#b8b9bf}.profile p b{color:#D4B87B;font-weight:650}.footer-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.footer-actions button{cursor:pointer}.footer-actions button:focus-visible{outline:3px solid #D4B87B;outline-offset:3px}.legal{font-size:11px;color:#85868d;margin-top:20px}
+svg{width:100%;height:auto;max-height:330px}.axis{stroke:#41434b;stroke-width:1;fill:none}.radar-fill{fill:#c9a45c33;stroke:var(--gold);stroke-width:2}.radar-dot{fill:var(--gold2)}
+@media(max-width:650px){.deep-grid{grid-template-columns:1fr}.wrap{margin:18px auto 40px}.hero{padding:22px}.disc-grid{grid-template-columns:repeat(2,1fr)}.resultgrid{grid-template-columns:1fr}.profilecards{grid-template-columns:1fr}.top{margin-bottom:18px}.actions{flex-direction:column-reverse}.actions button{width:100%}}
+.pdf-hint{font-size:12px;color:#a9a9ad;margin:10px 0 0;line-height:1.5}.pdf-hint.error{color:#ff9b91}.pdf-hint.success{color:#8bc9a7}#exportPdfBtn{position:relative;z-index:5;pointer-events:auto}
+#results.pdf-export{background:#fff!important;color:#171717!important;border:0!important;padding:0!important}
+#results.pdf-export .resulthead p,#results.pdf-export .profile p,#results.pdf-export .legal,#results.pdf-export .insight p{color:#444!important}
+#results.pdf-export .panel,#results.pdf-export .profile,#results.pdf-export .deep-grid>div{background:#fff!important;color:#171717!important;border-color:#ccc!important}
+#results.pdf-export .insight{background:#f7f3e9!important;border-left-color:#D4B87B!important}
+#results.pdf-export .deep-grid b,#results.pdf-export .profile p b{color:#D4B87B!important}
+#results.pdf-export .deep-block,#results.pdf-export .profile,#results.pdf-export .panel,#results.pdf-export .insight{break-inside:avoid;page-break-inside:avoid}
+#results.pdf-export .footer-actions,#results.pdf-export .pdf-hint{display:none!important}
+@media print{
+ @page{size:A4;margin:12mm}
+ html,body{background:#fff!important;color:#171717!important}
+ body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .wrap{width:100%;max-width:none;margin:0}
+ .top{display:block!important;margin:0 0 12px}
+ .brand,.tag{color:#D4B87B!important}
+ #intro,#quiz,.footer-actions,.pdf-hint{display:none!important}
+ #results,.results{display:block!important;visibility:visible!important;background:#fff!important;color:#171717!important;border:0!important;padding:0!important;box-shadow:none!important}
+ .resulthead{margin-bottom:18px}
+ .resulthead .eyebrow{color:#D4B87B!important}
+ .resulthead p,.profile p,.legal,.insight p,.deep-lead{color:#444!important}
+ .panel,.profile,.deep-grid>div{background:#fff!important;color:#171717!important;border:1px solid #d5d5d5!important;box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
+ .insight{background:#f7f3e9!important;color:#171717!important;border-left:4px solid #D4B87B!important;break-inside:avoid;page-break-inside:avoid}
+ .deep-block{break-inside:avoid;page-break-inside:avoid}
+ .deep-grid b,.profile p b{color:#D4B87B!important}
+ .resultgrid{grid-template-columns:1fr 1fr;gap:12px}
+ .profilecards{grid-template-columns:1fr 1fr;gap:10px}
+ .profile{padding:12px}
+ .profile p{font-size:11pt}
+ .panel{padding:14px}
+ .panel h3{color:#222!important}
+ .bartrack{background:#e5e5e5!important}
+ .barfill{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .axis{stroke:#bbb!important}
+ .radar-fill{fill:#c9a45c33!important;stroke:#D4B87B!important}
+ .radar-dot{fill:#D4B87B!important}
+ svg{max-height:250px}
+ .legal{font-size:9pt}
+}
+
+#results.pdf-capture{
+ display:block!important;visibility:visible!important;
+ width:100%!important;max-width:none!important;
+ padding:28px!important;margin:0!important;
+ background:#fff!important;color:#171717!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+}
+#results.pdf-capture *{ -webkit-print-color-adjust:exact!important;print-color-adjust:exact!important; }
+#results.pdf-capture .resulthead .eyebrow{color:#D4B87B!important}
+#results.pdf-capture .resulthead p,
+#results.pdf-capture .profile p,
+#results.pdf-capture .legal,
+#results.pdf-capture .insight p{color:#444!important}
+#results.pdf-capture .panel,
+#results.pdf-capture .profile,
+#results.pdf-capture .deep-grid>div{
+ background:#fff!important;color:#171717!important;border-color:#d5d5d5!important;
+ box-shadow:none!important;
+}
+#results.pdf-capture .insight{background:#f7f3e9!important;color:#171717!important;border-left-color:#D4B87B!important}
+#results.pdf-capture .deep-grid b,
+#results.pdf-capture .profile p b{color:#D4B87B!important}
+#results.pdf-capture .bartrack{background:#e5e5e5!important}
+#results.pdf-capture .footer-actions,
+#results.pdf-capture .pdf-hint{display:none!important}
+
+@media screen {
+ :root{--hio-navy:#13293d;--hio-navy2:#1c3b52;--hio-panel:#1b354a;--hio-panel2:#24465d;--hio-gold:#D4B87B;--hio-gold2:#D4B87B;--hio-cream:#fff7ea;--hio-text:#fff7ea;--hio-muted:#b9c8d0;--hio-line:#35566b;--hio-bg:#13293d;--navy:#13293d;--navy2:#1c3b52;--blue:#D4B87B;--gold:#D4B87B;--gold2:#D4B87B;--cream:#1c3b52;--bg:#13293d;--ink:#fff7ea;--muted:#b9c8d0;--line:#35566b;--white:#1b354a}
+ html,body{background:#13293d!important;color:#fff7ea!important}
+ body{font-family:'Be Vietnam Pro','Chakra Petch',system-ui,sans-serif!important}
+ h1,h2,h3,h4,.brand,.eyebrow,.sectionhead,.metric b,.type,.name{font-family:'Chakra Petch','Be Vietnam Pro',system-ui,sans-serif!important}
+ header,.top,.hero{background:linear-gradient(135deg,#13293d 0%,#1c3b52 100%)!important;color:#fff7ea!important;border-color:#35566b!important}
+ header p,.sub,.eyebrow,.small,.hint,.note,.notice,.muted,.meta,.legend,.scale,.footer,.legal,.pdf-hint{color:#b9c8d0!important}
+ .panel,.card,.metric,.section,.profile,.quiz,.results,.result,.detail,.metric-card,.analysis-card,.source-section,.score,.resultbox,.forced,.question-panel,.mini-radar-card,.inline-mini-radar,.area-content,.full-profile,.deep-grid>div,.insight,.summary,.profile-lead,.source-text,.deep-block,.offer-box,.donation-box{background:#1b354a!important;color:#fff7ea!important;border-color:#35566b!important;box-shadow:0 8px 24px rgba(0,0,0,.16)!important}
+ .panel h2,.panel h3,.card h2,.card h3,.analysis h3,.analysis-card h4,.source-section h4,.detail-heading h2,.mini-radar-title,.mini-radar-heading,.area-name,.value-cell b,.group-label b,.resultbox strong,.score,.metric strong,.dim b,.type{color:#fff7ea!important}
+ p,li,label,span,small,td,.q-text,.statement,.career-points,.analysis-card p,.analysis-card ul,.source-section p,.source-text,.value-cell span,.group-label span{color:inherit}
+ .muted,.small,.hint,.notice,.qnum,.q-number,.score-scale,.source-note,.chart-note,.date-hint{color:#b9c8d0!important}
+ input:not([type=radio]):not([type=checkbox]):not([type=range]),select,textarea,.q-number,.field input{background:#102638!important;color:#fff7ea!important;border:1px solid #45647a!important}
+ input::placeholder,textarea::placeholder{color:#9eb0bb!important}
+ input[type=radio],input[type=checkbox],input[type=range]{accent-color:#D4B87B!important}
+ button,.btn,.primary,.tab.active,.tabs button.active{background:#D4B87B!important;color:#13293d!important;border-color:#D4B87B!important}
+ button:hover,.btn:hover,.primary:hover{background:#D4B87B!important;color:#13293d!important}
+ .secondary,.tab,.tabs button{background:#24465d!important;color:#fff7ea!important;border:1px solid #45647a!important}
+ .option,.choice,.source-traits li,.source-careers li,.dim,.stat,.tag,.pill,.numtag,.detail,.resultbox,.score,.forced,.full-profile summary,.source-section,.question,.q-list,.area-content,.area-content>*,details.area,summary{background:#1c3b52!important;color:#fff7ea!important;border-color:#35566b!important}
+ .option.selected,.choice:has(input:checked),.tab.active{background:#24465d!important;border-color:#D4B87B!important}
+ .progress,.progress-wrap,.progressline,.track,.bartrack,.bar{background:#35566b!important}
+ .progress>span,.progressfill,.barfill,.leftbar,.bar i{background:#D4B87B!important}
+ .winner,.qnum,.letter,.numtag,.insight-label,.score-value,.rank-next{color:#D4B87B!important}
+ table th,th{background:#24465d!important;color:#fff7ea!important}
+ table td,table th{border-color:#35566b!important}
+ .gridline,.axis{stroke:#45647a!important}
+ .chart-label,.mini-label{fill:#d5dfe5!important}
+ .chart-scale{fill:#9eb0bb!important}
+ .radar-dot,.mini-dot{fill:#D4B87B!important;stroke:#13293d!important}
+ .radar-fill,.mini-fill{fill:rgba(212,184,123,.25)!important;stroke:#D4B87B!important}
+ a{color:#D4B87B}
+ .offer-box{background:linear-gradient(135deg,#24465d,#1c3b52)!important;color:#fff7ea!important;border:1px solid #D4B87B!important}
+ .offer-box strong,.offer-box p strong,.offer-box .offer-contact strong{color:#D4B87B!important}
+ .offer-box .offer-contact{color:#fff7ea!important;border-color:#45647a!important}
+ .donate-highlight{color:#D4B87B!important}
+}
+
+@media screen{
+ .disc{background:#13293d!important;border-color:#35566b!important}
+ .d{color:#e58a83!important}.i{color:#D4B87B!important}.s{color:#78b99c!important}.c{color:#83b4dc!important}
+ .hero{background:linear-gradient(145deg,#1c3b52,#13293d)!important}
+ .insight{background:#24465d!important;border-left-color:#D4B87B!important}
+ .radar-fill{fill:rgba(212,184,123,.25)!important;stroke:#D4B87B!important}.radar-dot{fill:#D4B87B!important}
+}
+
+/* ===== CVH TYPOGRAPHY SYSTEM · CONSISTENT ACROSS HUMAN INSIGHT OS ===== */
+:root{--font-body:"Be Vietnam Pro",sans-serif;--font-heading:"Chakra Petch","Be Vietnam Pro",sans-serif}
+html{font-size:16px}
+body,button,input,select,textarea{font-family:var(--font-body)!important;font-size:15px}
+h1,h2,h3,h4,h5,h6,.brand,.tool-name,.section-title,.sectionhead,.panel-title,.card-title,.question-title{font-family:var(--font-heading)!important}
+h1{font-size:clamp(32px,4.2vw,50px)!important;line-height:1.2!important;font-weight:700!important}
+h2{font-size:clamp(25px,3vw,32px)!important;line-height:1.3!important;font-weight:700!important}
+h3{font-size:clamp(20px,2.2vw,24px)!important;line-height:1.35!important;font-weight:650!important}
+h4{font-size:18px!important;line-height:1.4!important;font-weight:650!important}
+p,li,label,.description,.desc,.subtitle,.tool-desc,.section-desc{font-size:15px;line-height:1.65}
+small,.muted,.helper,.hint,.caption,.eyebrow,.section-kicker{font-size:13px}
+@media(max-width:640px){
+ body,button,input,select,textarea{font-size:14px}
+ h1{font-size:clamp(28px,7vw,36px)!important}
+ h2{font-size:24px!important}
+ h3{font-size:20px!important}
+ p,li,label,.description,.desc,.subtitle,.tool-desc,.section-desc{font-size:14px}
+}
+/* ===== END SHARED TYPOGRAPHY SYSTEM ===== */
+</style>
+
+<style id="hios-transparent-tool-title">
+/* HIOs: title area sits directly on the page background */
+@media screen {
+  header, .top, .topline {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  header { padding: 14px 0 16px !important; }
+  .top { padding: 0 !important; }
+  .topline { padding: 0 !important; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  
+  <section id="intro" class="hero">
+    <div class="brand">KHÁM PHÁ XU HƯỚNG HÀNH VI</div>
+    <h1>DISC<br><span style="color:var(--gold2)">Personality Test</span></h1>
+    <p>Khám phá cách bạn thường hành động, giao tiếp và phản ứng trong những tình huống quen thuộc.</p>
+    <div class="disc-grid">
+      <div class="disc"><div class="letter d">D</div><b>Dominance</b><small>Thống lĩnh · Kết quả</small></div>
+      <div class="disc"><div class="letter i">I</div><b>Influence</b><small>Ảnh hưởng · Kết nối</small></div>
+      <div class="disc"><div class="letter s">S</div><b>Steadiness</b><small>Kiên định · Ổn định</small></div>
+      <div class="disc"><div class="letter c">C</div><b>Conscientiousness</b><small>Tuân thủ · Chính xác</small></div>
+    </div>
+    <p><b style="color:var(--text)">Hướng dẫn:</b> Có 24 câu hỏi tình huống. Với mỗi câu, hãy chọn một phương án mô tả bạn tự nhiên nhất — không chọn điều bạn nghĩ mình nên làm.</p>
+    <button class="primary" onclick="startTest()">Bắt đầu trắc nghiệm →</button>
+    <div class="note">Thời gian dự kiến: 5–8 phút · Không có đáp án đúng hoặc sai.</div>
+  </section>
+
+  <section id="quiz" class="quiz hidden">
+    <div class="meta"><span id="stepLabel">CÂU 1 / 24</span><span id="answered">Đã trả lời: 0</span></div>
+    <div class="progressline"><div id="progress" class="progressfill"></div></div>
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+    <div class="actions"><button class="secondary" id="prev" onclick="move(-1)">← Câu trước</button><button class="primary" id="next" onclick="move(1)" disabled>Câu tiếp theo →</button></div>
+  </section>
+
+  <section id="results" class="results hidden">
+    <div class="resulthead"><div class="eyebrow">KẾT QUẢ ĐÁNH GIÁ</div><h2>Hồ sơ DISC của bạn</h2><p>Tỷ trọng tương đối của 4 xu hướng hành vi trong các lựa chọn bạn đã thực hiện.</p></div>
+    <div class="resultgrid">
+      <div class="panel"><h3>Biểu đồ radar</h3><svg id="radar" viewBox="0 0 340 300" role="img" aria-label="Biểu đồ radar DISC"></svg></div>
+      <div class="panel"><h3>Tỷ lệ từng nhóm tính cách</h3><div id="bars" class="bars"></div></div>
+    </div>
+    <div class="insight"><h3 id="mainTitle">Xu hướng nổi trội</h3><p id="mainText"></p></div>
+    <div class="profilecards" id="profiles"></div>
+    <p class="legal">Lưu ý: Kết quả là tỷ lệ phân bổ lựa chọn trong bộ câu hỏi tự khám phá này, không phải xác suất, điểm phần trăm năng lực hay kết luận cố định về con người. DISC có nhiều phiên bản đánh giá; bộ câu hỏi này không thay thế một công cụ đã được chuẩn hóa và kiểm định.</p>
+    <div class="footer-actions"><button type="button" class="primary" id="exportPdfBtn">TẢI PDF</button><button class="secondary" onclick="restart()">Làm lại bài test</button></div><p class="pdf-hint" id="pdfHint" role="status" aria-live="polite">Bấm TẢI PDF để tải trực tiếp báo cáo kết quả về máy.</p>
+  </section>
+</div>
+<script>
+const dims = {
+ D:{name:"Dominance – Thống lĩnh",short:"D",color:"#d66a62",desc:"Là nhóm có xu hướng chủ động, quyết đoán, thích thử thách và tập trung vào mục tiêu. Nhóm này thường muốn nhìn thấy tiến triển và sẵn sàng đưa ra quyết định.",strength:"Quyết đoán, dám chịu trách nhiệm, định hướng kết quả, xử lý vấn đề nhanh và có khả năng thúc đẩy hành động.",watch:"Có thể thiếu kiên nhẫn, quá trực diện hoặc quyết định quá nhanh khi chưa lắng nghe đủ góc nhìn. Cần chú ý tác động của cách giao tiếp lên người khác.",communication:"Ưa trao đổi ngắn gọn, thẳng thắn, đi vào trọng tâm; coi trọng mục tiêu, quyền chủ động và phương án hành động cụ thể.",work:"Thường phù hợp với mục tiêu rõ ràng, quyền tự chủ, thử thách và môi trường cho phép ra quyết định. Nên rèn luyện lắng nghe, ủy quyền và cân nhắc rủi ro.",motivation:"Được thúc đẩy bởi thành tựu, quyền chủ động, thử thách và cảm giác đang tạo ra kết quả rõ rệt.",decision:"Có xu hướng quyết định nhanh, ưu tiên hiệu quả và khả năng kiểm soát tình hình. Khi vấn đề phức tạp, nên chủ động kiểm tra dữ kiện và tham khảo người có góc nhìn khác.",pressure:"Khi chịu áp lực, có thể trở nên nóng vội, kiểm soát quá chặt, thiếu kiên nhẫn hoặc tập trung quá nhiều vào việc thắng – thua.",growth:"Tập dừng lại để lắng nghe trước khi kết luận; phân biệt việc khẩn cấp với việc quan trọng; giao quyền thay vì tự ôm việc; xem phản hồi là dữ liệu để điều chỉnh."},
+ I:{name:"Influence – Ảnh hưởng",short:"I",color:"#D4B87B",desc:"Là nhóm có xu hướng cởi mở, nhiệt tình, thích giao tiếp và tạo ảnh hưởng tích cực. Nhóm này thường được tiếp thêm năng lượng từ sự tương tác và kết nối.",strength:"Giao tiếp linh hoạt, tạo thiện cảm, truyền cảm hứng, xây dựng quan hệ và khơi gợi sự tham gia của người khác.",watch:"Có thể dễ phân tán, lạc quan quá mức, nói nhiều hơn lắng nghe hoặc bỏ qua chi tiết và khâu theo dõi. Cần biến ý tưởng thành cam kết và kế hoạch cụ thể.",communication:"Ưa trao đổi thân thiện, giàu tương tác, có câu chuyện và sự ghi nhận; thường phản hồi tốt với bầu không khí tích cực.",work:"Thường phát huy trong môi trường có giao tiếp, hợp tác, sáng tạo và cơ hội kết nối. Nên rèn luyện ưu tiên công việc, quản lý thời gian và theo sát kết quả.",motivation:"Được thúc đẩy bởi sự ghi nhận, tương tác tích cực, cơ hội thể hiện ý tưởng và cảm giác mình tạo được ảnh hưởng đến người khác.",decision:"Có xu hướng cân nhắc cảm xúc, sự hào hứng và phản hồi xã hội. Khi quyết định quan trọng, nên dành thời gian kiểm chứng thông tin và đánh giá tính khả thi.",pressure:"Khi chịu áp lực, có thể phản ứng cảm tính, tìm kiếm sự công nhận, ôm đồm nhiều ý tưởng hoặc né những phần việc đơn điệu.",growth:"Rèn luyện lắng nghe chủ động; ghi lại cam kết sau mỗi cuộc trao đổi; chia mục tiêu lớn thành đầu việc có thời hạn; duy trì thói quen hoàn tất trước khi mở việc mới."},
+ S:{name:"Steadiness – Kiên định",short:"S",color:"#58a889",desc:"Là nhóm có xu hướng điềm tĩnh, kiên nhẫn, ổn định và quan tâm đến sự hài hòa. Nhóm này thường coi trọng sự tin cậy, hợp tác và nhịp độ bền vững.",strength:"Kiên nhẫn, đáng tin cậy, biết lắng nghe, hỗ trợ đồng đội, duy trì sự ổn định và theo đuổi công việc một cách bền bỉ.",watch:"Có thể ngại thay đổi, né tránh xung đột, khó từ chối hoặc chậm đưa ra quyết định khi tình huống thiếu chắc chắn. Cần luyện cách nói rõ nhu cầu và thích nghi với thay đổi.",communication:"Ưa cách trao đổi bình tĩnh, chân thành, tôn trọng; cần thời gian để suy nghĩ và thường coi trọng sự tin cậy trong quan hệ.",work:"Thường phát huy trong môi trường hợp tác, có kỳ vọng rõ ràng, nhịp độ ổn định và sự hỗ trợ lẫn nhau. Nên chủ động nêu quan điểm, thử nghiệm thay đổi nhỏ và đặt ranh giới phù hợp.",motivation:"Được thúc đẩy bởi cảm giác an toàn, sự tin cậy, quan hệ hài hòa và cơ hội đóng góp bền bỉ cho tập thể.",decision:"Có xu hướng cân nhắc tác động đến con người và sự ổn định lâu dài. Có thể cần thêm thời gian trước thay đổi lớn; nên xác định thời hạn quyết định và những tiêu chí tối thiểu cần có.",pressure:"Khi chịu áp lực, có thể thu mình, im lặng trước bất đồng, trì hoãn thay đổi hoặc nhận thêm trách nhiệm để tránh làm người khác thất vọng.",growth:"Tập diễn đạt quan điểm và nhu cầu rõ ràng; luyện nói không một cách tôn trọng; chủ động trao đổi khi có bất đồng; xem thay đổi nhỏ là cơ hội học hỏi thay vì mối đe dọa."},
+ C:{name:"Conscientiousness – Tuân thủ",short:"C",color:"#6d9dc9",desc:"Là nhóm có xu hướng phân tích, cẩn trọng, logic và chú ý đến chất lượng. Nhóm này thường muốn hiểu rõ tiêu chuẩn, dữ liệu và cách làm trước khi hành động.",strength:"Tư duy phân tích, chính xác, có hệ thống, chú ý chi tiết, kiểm soát chất lượng và nhận diện rủi ro.",watch:"Có thể cầu toàn, mất nhiều thời gian cân nhắc, quá tập trung vào chi tiết hoặc dè dặt khi dữ liệu chưa đầy đủ. Cần xác định mức độ hoàn thiện phù hợp và thời điểm ra quyết định.",communication:"Ưa thông tin rõ ràng, logic, có căn cứ và cấu trúc; đánh giá cao sự chuẩn bị, tính nhất quán và độ chính xác.",work:"Thường phát huy trong môi trường coi trọng chuyên môn, tiêu chuẩn, dữ liệu và chất lượng. Nên rèn luyện linh hoạt, ưu tiên theo mức độ ảnh hưởng và chấp nhận thử nghiệm có kiểm soát.",motivation:"Được thúc đẩy bởi sự chính xác, năng lực chuyên môn, tiêu chuẩn rõ ràng và cảm giác công việc được thực hiện đúng cách.",decision:"Có xu hướng thu thập và phân tích thông tin trước khi lựa chọn. Điểm mạnh là thận trọng; thách thức là có thể chờ đợi quá lâu để đạt đủ chắc chắn.",pressure:"Khi chịu áp lực, có thể soi xét quá mức, tập trung vào lỗi, trở nên khép kín hoặc trì hoãn vì muốn mọi thứ hoàn hảo.",growth:"Xác định mức độ chính xác cần thiết theo mức độ rủi ro; đặt giới hạn thời gian phân tích; thử nghiệm quy mô nhỏ; chấp nhận rằng quyết định tốt không đồng nghĩa với dữ liệu hoàn hảo."}
+};
+const questions = [
+["Khi được giao một mục tiêu mới, bạn thường…",["Xác định kết quả cần đạt và bắt tay thực hiện ngay.","Trao đổi với mọi người để khơi gợi ý tưởng và sự hào hứng.","Tìm hiểu ai sẽ cùng làm và cách phối hợp ổn định.","Làm rõ yêu cầu, tiêu chí và dữ liệu trước khi bắt đầu."],["D","I","S","C"]],
+["Trong một cuộc họp nhóm, bạn thường…",["Đưa ra ý kiến rõ ràng và thúc đẩy quyết định.","Tạo không khí sôi nổi, khuyến khích mọi người chia sẻ.","Lắng nghe, kết nối các ý kiến và giữ sự hài hòa.","Phân tích vấn đề, chỉ ra điểm thiếu logic hoặc rủi ro."],["D","I","S","C"]],
+["Khi gặp một vấn đề khó, phản ứng đầu tiên của bạn là…",["Đối diện trực tiếp và tìm cách giải quyết nhanh.","Trao đổi với người khác để tìm góc nhìn mới.","Bình tĩnh từng bước, tránh làm mọi việc rối thêm.","Thu thập thông tin và phân tích nguyên nhân."],["D","I","S","C"]],
+["Điều khiến bạn có động lực nhất là…",["Chinh phục mục tiêu khó và đạt thành tựu.","Được ghi nhận, giao lưu và truyền cảm hứng.","Có môi trường ổn định và quan hệ tốt đẹp.","Tạo ra kết quả chính xác, chất lượng cao."],["D","I","S","C"]],
+["Khi phải đưa ra quyết định nhanh, bạn thường…",["Chọn phương án có khả năng tạo kết quả tốt nhất.","Tin vào trực giác và trao đổi nhanh với người liên quan.","Cân nhắc tác động đến mọi người và sự ổn định.","Kiểm tra dữ kiện quan trọng để hạn chế sai sót."],["D","I","S","C"]],
+["Trong môi trường làm việc mới, bạn thường…",["Nhanh chóng nắm quyền chủ động và tìm cơ hội.","Chủ động làm quen, trò chuyện với mọi người.","Quan sát, làm quen từ từ và xây dựng tin cậy.","Tìm hiểu quy trình, quy định và kỳ vọng cụ thể."],["D","I","S","C"]],
+["Khi có bất đồng, bạn thường…",["Nói thẳng vấn đề và hướng đến giải pháp.","Dùng sự cởi mở, thuyết phục để tìm tiếng nói chung.","Kiên nhẫn lắng nghe, tránh làm tổn thương quan hệ.","Dựa trên dữ kiện và nguyên tắc để làm rõ đúng sai."],["D","I","S","C"]],
+["Bạn thích kiểu công việc nào hơn?",["Có quyền chủ động, thử thách và mục tiêu rõ.","Nhiều tương tác, sáng tạo và cơ hội thể hiện.","Có kế hoạch ổn định, đội nhóm hỗ trợ nhau.","Có tiêu chuẩn rõ ràng, cần chuyên môn và độ chính xác."],["D","I","S","C"]],
+["Khi tiến độ bị chậm, bạn thường…",["Thúc đẩy mọi người và điều chỉnh để kịp mục tiêu.","Động viên tinh thần, tạo năng lượng cho nhóm.","Hỗ trợ người đang gặp khó và giữ nhịp làm việc.","Rà soát quy trình để tìm điểm gây chậm trễ."],["D","I","S","C"]],
+["Người khác thường tìm đến bạn để…",["Nhờ định hướng hoặc giải quyết việc khó.","Nhờ kết nối, truyền động lực hoặc giao tiếp.","Nhờ lắng nghe, hỗ trợ và giữ sự bình tĩnh.","Nhờ phân tích, kiểm tra và tư vấn chuyên môn."],["D","I","S","C"]],
+["Khi bắt đầu một dự án, bạn quan tâm nhất đến…",["Mục tiêu, quyền hạn và kết quả cuối cùng.","Tầm nhìn hấp dẫn và sự tham gia của mọi người.","Sự phối hợp, vai trò và nhịp độ phù hợp.","Phạm vi, tiêu chuẩn, nguồn lực và rủi ro."],["D","I","S","C"]],
+["Nếu kế hoạch thay đổi đột ngột, bạn thường…",["Nhanh chóng thích nghi và tìm hướng đi mới.","Xem đây là cơ hội thú vị để thử điều khác.","Cần một chút thời gian để điều chỉnh nhịp độ.","Muốn hiểu lý do và đánh giá tác động trước."],["D","I","S","C"]],
+["Khi nhận phản hồi, bạn thích…",["Thẳng thắn, ngắn gọn và tập trung vào kết quả.","Tích cực, cởi mở và có sự khích lệ.","Nhẹ nhàng, chân thành và có tính hỗ trợ.","Cụ thể, có dẫn chứng và hướng cải thiện rõ."],["D","I","S","C"]],
+["Trong một nhóm, vai trò tự nhiên của bạn là…",["Người dẫn dắt và thúc đẩy hoàn thành mục tiêu.","Người truyền năng lượng và kết nối thành viên.","Người hỗ trợ, duy trì sự hợp tác ổn định.","Người kiểm soát chất lượng và hệ thống."],["D","I","S","C"]],
+["Bạn cảm thấy khó chịu nhất khi…",["Mọi việc trì trệ, thiếu quyết đoán.","Không khí nặng nề, thiếu tương tác.","Môi trường thay đổi liên tục, thiếu an toàn.","Công việc cẩu thả, thiếu logic hoặc sai quy trình."],["D","I","S","C"]],
+["Khi học một kỹ năng mới, bạn thường…",["Thử làm ngay và học qua va chạm thực tế.","Học qua trao đổi, trải nghiệm và chia sẻ.","Luyện tập đều đặn theo từng bước.","Nghiên cứu nguyên lý và làm theo hướng dẫn."],["D","I","S","C"]],
+["Khi phải thuyết trình, bạn thường…",["Đi thẳng vào luận điểm và kêu gọi hành động.","Kể chuyện sinh động, tạo tương tác với người nghe.","Trình bày từ tốn, rõ ràng và gần gũi.","Chuẩn bị kỹ cấu trúc, số liệu và dẫn chứng."],["D","I","S","C"]],
+["Điều bạn ưu tiên trong một mối quan hệ là…",["Sự tôn trọng và thẳng thắn.","Sự vui vẻ, cởi mở và đồng điệu.","Sự tin cậy, chân thành và bền vững.","Sự rõ ràng, nhất quán và tôn trọng cam kết."],["D","I","S","C"]],
+["Khi có nhiều việc cùng lúc, bạn thường…",["Ưu tiên việc tạo tác động lớn nhất.","Linh hoạt xử lý và trao đổi với nhiều người.","Sắp xếp nhịp độ để duy trì sự ổn định.","Lập danh sách, phân loại và kiểm soát tiến độ."],["D","I","S","C"]],
+["Bạn muốn được đánh giá cao vì…",["Bản lĩnh, hiệu quả và khả năng tạo kết quả.","Sức hút, khả năng truyền cảm hứng và kết nối.","Sự tận tâm, đáng tin và tinh thần đồng đội.","Năng lực chuyên môn, sự chuẩn xác và chất lượng."],["D","I","S","C"]],
+["Khi một thành viên mắc lỗi, bạn thường…",["Tập trung sửa lỗi và ngăn việc tái diễn ngay.","Giúp họ lấy lại tinh thần và nhìn về phía trước.","Lắng nghe nguyên nhân và hỗ trợ họ cải thiện.","Phân tích lỗi, tìm nguyên nhân gốc và cập nhật quy trình."],["D","I","S","C"]],
+["Bạn thường lập kế hoạch theo cách nào?",["Đặt đích đến, mốc thời gian và hành động quyết liệt.","Đặt mục tiêu linh hoạt, tạo cảm hứng khi thực hiện.","Chia nhỏ bước đi với nhịp độ đều đặn.","Lập kế hoạch chi tiết, tiêu chí và phương án dự phòng."],["D","I","S","C"]],
+["Khi phải thuyết phục người khác, bạn thường…",["Nhấn mạnh lợi ích và kết quả cụ thể.","Dùng câu chuyện, cảm xúc và sự hào hứng.","Tạo cảm giác an tâm và xây dựng đồng thuận.","Đưa ra lập luận, dữ liệu và bằng chứng."],["D","I","S","C"]],
+["Mô tả nào gần với bạn nhất?",["Tôi thích chủ động, cạnh tranh và chinh phục.","Tôi thích giao tiếp, lan tỏa và truyền cảm hứng.","Tôi thích hỗ trợ, hợp tác và duy trì ổn định.","Tôi thích phân tích, chuẩn xác và làm việc có hệ thống."],["D","I","S","C"]]
+];
+let index=0, answers=Array(questions.length).fill(null), optionOrders=[];
+function shuffledIndexes(length){
+ const a=Array.from({length},(_,i)=>i);
+ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+ return a;
+}
+function startTest(){
+ optionOrders=questions.map(q=>shuffledIndexes(q[1].length));
+ document.getElementById('intro').classList.add('hidden');
+ document.getElementById('quiz').classList.remove('hidden');
+ renderQuestion();window.scrollTo({top:0,behavior:'smooth'});
+}
+function renderQuestion(){
+ const q=questions[index];document.getElementById('stepLabel').textContent=`CÂU ${index+1} / ${questions.length}`;
+ document.getElementById('answered').textContent=`Đã trả lời: ${answers.filter(Boolean).length}`;
+ document.getElementById('progress').style.width=`${answers.filter(Boolean).length/questions.length*100}%`;
+ document.getElementById('question').textContent=q[0];
+ const opts=document.getElementById('options');opts.innerHTML='';
+ optionOrders[index].forEach(n=>{
+   const label=q[1][n], code=q[2][n];
+   const b=document.createElement('button');
+   b.className='option'+(answers[index]===code?' selected':'');
+   b.innerHTML=`<span class="radio"></span><span>${label}</span>`;
+   b.onclick=()=>{answers[index]=code;renderQuestion();};
+   opts.appendChild(b);
+ });
+ document.getElementById('prev').disabled=index===0;
+ const next=document.getElementById('next');next.disabled=!answers[index];next.textContent=index===questions.length-1?'Xem kết quả →':'Câu tiếp theo →';
+}
+function move(dir){if(dir===1&&!answers[index])return;if(index===questions.length-1&&dir===1){showResults();return;}index=Math.max(0,Math.min(questions.length-1,index+dir));renderQuestion();}
+function showResults(){
+ const counts={D:0,I:0,S:0,C:0};answers.forEach(a=>{if(a)counts[a]++;});
+ const total=answers.length;const pct={};Object.keys(counts).forEach(k=>pct[k]=Math.round(counts[k]/total*100));
+ // Correct rounding so the displayed distribution totals exactly 100%.
+ let sum=Object.values(pct).reduce((a,b)=>a+b,0);if(sum!==100){const keys=Object.keys(pct).sort((a,b)=>(counts[b]/total*100-pct[b])-(counts[a]/total*100-pct[a]));pct[keys[0]]+=100-sum;}
+ const maxScore=Math.max(...Object.values(counts));const leaders=Object.keys(counts).filter(k=>counts[k]===maxScore);
+ document.getElementById('quiz').classList.add('hidden');document.getElementById('results').classList.remove('hidden');
+ document.getElementById('bars').innerHTML=Object.keys(counts).map(k=>`<div class="barrow"><b class="${k.toLowerCase()}">${k}</b><div class="bartrack"><div class="barfill" style="width:${pct[k]}%;background:${dims[k].color}"></div></div><div class="pct">${pct[k]}%</div></div>`).join('');
+ const leaderNames=leaders.map(k=>dims[k].name).join(" + ");
+ document.getElementById('mainTitle').textContent=`Xu hướng nổi trội: ${leaderNames}`;
+ const renderDeep = k => {
+   const x=dims[k];
+   return `<div class="deep-block"><h4 style="color:${x.color}">${k} · ${x.name}</h4><p class="deep-lead">${x.desc}</p>
+   <div class="deep-grid">
+    <div><b>Động lực cốt lõi</b><p>${x.motivation}</p></div>
+    <div><b>Cách ra quyết định</b><p>${x.decision}</p></div>
+    <div><b>Biểu hiện khi áp lực</b><p>${x.pressure}</p></div>
+    <div><b>Hướng phát triển</b><p>${x.growth}</p></div>
+   </div></div>`;
+ };
+ document.getElementById('mainText').innerHTML = leaders.length===1
+   ? `<div class="result-summary"><p><b>Nhóm ${leaders[0]} đạt tỷ trọng cao nhất: ${pct[leaders[0]]}%.</b> Đây là xu hướng hành vi xuất hiện thường xuyên nhất trong các lựa chọn của bài đánh giá.</p><p>${dims[leaders[0]].desc}</p></div>${renderDeep(leaders[0])}`
+   : `<div class="result-summary"><p><b>${leaders.length} nhóm đồng hạng nổi trội: ${leaders.join(" và ")} (${pct[leaders[0]]}% mỗi nhóm).</b></p><p>Các xu hướng này cùng xuất hiện nổi bật trong lựa chọn của bạn. Không có cơ sở để kết luận một nhóm cao hơn nhóm còn lại.</p></div>${leaders.map(renderDeep).join("")}`;
+ document.getElementById('profiles').innerHTML=Object.keys(counts).map(k=>`<div class="profile"><strong style="color:${dims[k].color}">${k} · ${dims[k].name.split('–')[1].trim()} — ${pct[k]}%</strong><p>${dims[k].desc}</p><p><b>Điểm mạnh:</b> ${dims[k].strength}</p><p><b>Cần lưu ý:</b> ${dims[k].watch}</p><p><b>Giao tiếp:</b> ${dims[k].communication}</p><p><b>Môi trường & phát triển:</b> ${dims[k].work}</p></div>`).join('');
+ drawRadar(pct);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function drawRadar(pct){
+ const svg=document.getElementById('radar'),cx=170,cy=145,r=105,keys=['D','I','S','C'];
+ const pts=keys.map((k,i)=>{const a=(-Math.PI/2)+i*Math.PI/2,rr=r*pct[k]/100;return [cx+Math.cos(a)*rr,cy+Math.sin(a)*rr];});
+ let out='';[.25,.5,.75,1].forEach(v=>{const p=keys.map((k,i)=>{const a=-Math.PI/2+i*Math.PI/2;return `${cx+Math.cos(a)*r*v},${cy+Math.sin(a)*r*v}`}).join(' ');out+=`<polygon class="axis" points="${p}"/>`;});
+ keys.forEach((k,i)=>{const a=-Math.PI/2+i*Math.PI/2;out+=`<line class="axis" x1="${cx}" y1="${cy}" x2="${cx+Math.cos(a)*r}" y2="${cy+Math.sin(a)*r}"/>`;});
+ out+=`<polygon class="radar-fill" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+ pts.forEach(p=>out+=`<circle class="radar-dot" cx="${p[0]}" cy="${p[1]}" r="4"/>`);
+ keys.forEach((k,i)=>{const a=-Math.PI/2+i*Math.PI/2;const x=cx+Math.cos(a)*(r+23),y=cy+Math.sin(a)*(r+23);out+=`<text x="${x}" y="${y+4}" text-anchor="middle" fill="${dims[k].color}" font-size="13" font-weight="800">${k}</text>`;});
+ svg.innerHTML=out;
+}
+async function loadPdfLibraries(){
+ const loadOne=async(url)=>{
+   await new Promise((resolve,reject)=>{
+     const script=document.createElement('script');
+     script.src=url;script.async=true;
+     script.onload=resolve;
+     script.onerror=()=>{script.remove();reject(new Error('Không tải được '+url));};
+     document.head.appendChild(script);
+   });
+ };
+ if(!window.html2canvas){
+   const sources=[
+    'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js',
+    'https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js'
+   ];
+   let loaded=false,lastError;
+   for(const url of sources){try{await loadOne(url);if(window.html2canvas){loaded=true;break;}}catch(e){lastError=e;}}
+   if(!loaded)throw new Error('Không tải được thư viện chụp giao diện. Hãy kiểm tra Internet hoặc cho phép truy cập CDN.');
+ }
+ if(!(window.jspdf && window.jspdf.jsPDF)){
+   const sources=[
+    'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+    'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js'
+   ];
+   let loaded=false;
+   for(const url of sources){try{await loadOne(url);if(window.jspdf && window.jspdf.jsPDF){loaded=true;break;}}catch(e){}}
+   if(!loaded)throw new Error('Không tải được thư viện tạo PDF. Hãy kiểm tra Internet hoặc cho phép truy cập CDN.');
+ }
+}
+async function exportPDF(){
+ const report=document.getElementById('results');
+ const profiles=document.getElementById('profiles');
+ const hint=document.getElementById('pdfHint');
+ const button=document.getElementById('exportPdfBtn');
+ if(!report || report.classList.contains('hidden')){
+   if(hint){hint.textContent='Bạn cần hoàn thành bài trắc nghiệm trước khi xuất báo cáo.';hint.className='pdf-hint error';}
+   return;
+ }
+ const oldText=button?button.textContent:'';
+ const oldProfileDisplay=profiles?profiles.style.display:'';
+ if(button){button.disabled=true;button.textContent='ĐANG TẠO PDF…';}
+ if(hint){hint.textContent='Đang tạo báo cáo PDF. Phần chú thích 4 nhóm sẽ bắt đầu ở trang 2…';hint.className='pdf-hint';}
+ report.classList.add('pdf-capture');
+ try{
+   await loadPdfLibraries();
+   if(document.fonts && document.fonts.ready) await document.fonts.ready;
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+
+   const captureOptions={
+     backgroundColor:'#ffffff',scale:2,useCORS:true,allowTaint:false,
+     logging:false,imageTimeout:15000,
+     windowWidth:Math.max(document.documentElement.clientWidth,1000),
+     scrollX:0,scrollY:0
+   };
+   // Page 1: report heading, radar, bars, and dominant-profile insight.
+   // Keep the group explanation cards out of this capture so they cannot
+   // be split at the bottom edge of page 1.
+   if(profiles) profiles.style.display='none';
+   const firstCanvas=await window.html2canvas(report,captureOptions);
+   if(!firstCanvas.width || !firstCanvas.height) throw new Error('Không chụp được phần tổng quan của báo cáo.');
+
+   // Page 2 onward: the four DISC group explanation cards as a separate
+   // capture, preserving the HTML two-column layout on a clean white page.
+   let profilesCanvas=null;
+   if(profiles){
+     profiles.style.display=oldProfileDisplay || 'grid';
+     await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+     profilesCanvas=await window.html2canvas(profiles,captureOptions);
+     if(!profilesCanvas.width || !profilesCanvas.height) throw new Error('Không chụp được phần chú thích 4 nhóm DISC.');
+   }
+
+   const {jsPDF}=window.jspdf;
+   const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+   const pageW=pdf.internal.pageSize.getWidth(),pageH=pdf.internal.pageSize.getHeight();
+   const margin=10,usableW=pageW-margin*2,usableH=pageH-margin*2;
+   const pxPerMm=firstCanvas.width/usableW;
+   const pageSlicePx=Math.floor(usableH*pxPerMm);
+   const addCanvasPages=(canvas,forceNewPage)=>{
+     let first=true;
+     for(let top=0;top<canvas.height;top+=pageSlicePx){
+       const h=Math.min(pageSlicePx,canvas.height-top);
+       const slice=document.createElement('canvas');
+       slice.width=canvas.width;slice.height=h;
+       slice.getContext('2d').drawImage(canvas,0,top,canvas.width,h,0,0,canvas.width,h);
+       if(!first || forceNewPage) pdf.addPage();
+       const imageH=h/pxPerMm;
+       pdf.addImage(slice.toDataURL('image/jpeg',0.95),'JPEG',margin,margin,usableW,imageH,undefined,'FAST');
+       first=false;forceNewPage=true;
+     }
+     return forceNewPage;
+   };
+   addCanvasPages(firstCanvas,false);
+   if(profilesCanvas) addCanvasPages(profilesCanvas,true);
+   pdf.save('Bao-cao-ket-qua-DISC.pdf');
+   if(hint){hint.textContent='Đã tạo PDF thành công. Phần chú thích D – I – S – C bắt đầu từ trang 2.';hint.className='pdf-hint success';}
+ }catch(error){
+   console.error('Lỗi xuất PDF:',error);
+   if(hint){hint.textContent='TẠO PDF THẤT BẠI: '+(error && error.message ? error.message : 'Lỗi không xác định');hint.className='pdf-hint error';}
+ }finally{
+   if(profiles) profiles.style.display=oldProfileDisplay;
+   report.classList.remove('pdf-capture');
+   if(button){button.disabled=false;button.textContent=oldText||'TẢI PDF';}
+ }
+}
+
+document.addEventListener('DOMContentLoaded',()=>{
+ const button=document.getElementById('exportPdfBtn');
+ if(button){
+   button.addEventListener('click',(event)=>{
+     event.preventDefault();
+     exportPDF();
+   });
+ }
+});
+function restart(){index=0;answers=Array(questions.length).fill(null);optionOrders=[];document.getElementById('results').classList.add('hidden');document.getElementById('intro').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi"><head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Bảng trắc nghiệm Hệ thống Giá trị Coaching</title>
+<style>
+:root{--navy:#172d46;--navy2:#243f5d;--gold:#D4B87B;--cream:#fff8ec;--bg:#f3f5f7;--ink:#263442;--muted:#697887;--line:#e1e6eb;--green:#28745a;--red:#a34b4b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:28px 18px}.wrap{max-width:1050px;margin:auto;padding:0 16px}header .eyebrow{color:#D4B87B;font-size:12px;letter-spacing:2px;font-weight:700}h1{font-size:clamp(23px,4vw,34px);line-height:1.2;margin:8px 0}header p{color:#e5ebf0;margin:8px 0 0}
+main{padding:18px 0 60px}.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 4px 18px #172d4609}.card h2{font-size:20px;margin:0 0 12px}.card h3{font-size:17px;margin:22px 0 10px}
+label.field{display:block;font-weight:650}input[type=text]{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font:inherit;margin-top:6px}
+.notice{background:var(--cream);border-left:4px solid var(--gold);padding:12px 14px;border-radius:8px;margin-top:14px}.muted{color:var(--muted);font-size:13px}.toprow{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.progress{height:9px;background:#e9edf0;border-radius:30px;overflow:hidden;margin:10px 0}.progress>span{height:100%;width:0;display:block;background:var(--gold);transition:width .2s}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.tabs button{border:1px solid var(--line);background:#f2f5f7;color:var(--navy);padding:9px 12px;border-radius:9px;font-weight:700;cursor:pointer}.tabs button.active{background:var(--navy);border-color:var(--navy);color:white}
+button{border:0;border-radius:10px;padding:10px 15px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}button.secondary{background:#edf1f4;color:var(--navy)}button.gold{background:var(--gold)}button:disabled{opacity:.4;cursor:not-allowed}
+.q{padding:15px 0;border-bottom:1px solid var(--line)}.q:last-child{border:0}.qnum{font-size:11px;font-weight:800;letter-spacing:.7px;color:var(--muted)}.statement{font-size:16px;font-weight:700;margin:5px 0 12px}.choices{display:flex;gap:8px;flex-wrap:wrap}.choice{display:flex;align-items:center;gap:7px;border:1px solid #dce2e7;border-radius:10px;padding:8px 11px;cursor:pointer;font-size:14px}.choice:has(input:checked){border-color:var(--gold);background:var(--cream)}input[type=radio]{accent-color:var(--gold)}
+.forced{border:1px solid var(--line);border-radius:12px;padding:13px;margin:12px 0}.forcedhead{font-size:12px;color:var(--muted);font-weight:800;letter-spacing:.6px;margin-bottom:8px}.option{padding:10px 0;border-top:1px solid #edf0f2}.option:first-of-type{border-top:0}.optiontext{font-weight:700;margin-bottom:8px}.optionchoices{display:flex;gap:8px;flex-wrap:wrap}.status{font-size:12px;font-weight:700;color:var(--muted)}.status.ok{color:var(--green)}.status.warn{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}th{background:#f3f6f8;color:var(--navy)}
+#results .tablewrap table th:nth-child(2),#results .tablewrap table th:nth-child(3),#results .tablewrap table td:nth-child(2),#results .tablewrap table td:nth-child(3){text-align:center;vertical-align:middle}
+#results .tablewrap table th:nth-child(2),#results .tablewrap table th:nth-child(3){min-width:145px}td.num{text-align:center;font-variant-numeric:tabular-nums;font-weight:700}.tablewrap{overflow-x:auto}.score{font-size:24px;color:var(--navy);font-weight:800}.rank-high{color:#c62828!important;font-weight:900!important}.rank-next{color:var(--navy)!important;font-weight:900!important}.value-cell{min-width:180px}.value-cell b{display:block;font-size:15px;color:var(--navy)}.value-cell span{display:block;font-size:13px;color:var(--muted)}.group-start td{border-top:2px solid #cbd4dc}.group-label b{display:block;color:var(--navy)}.group-label span{display:block;color:var(--muted);font-size:13px}.barlabel{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;font-weight:650}.bar{height:10px;background:#edf0f2;border-radius:20px;overflow:hidden}.bar i{height:100%;display:block;background:var(--gold)}.tag{display:inline-block;background:#f3f5f7;padding:3px 8px;border-radius:20px;font-size:12px;color:var(--muted)}
+.resultgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.resultbox{border:1px solid var(--line);border-radius:12px;padding:13px}.resultbox strong{display:block;color:var(--navy);font-size:18px}.ranklist{margin:8px 0 0;padding-left:20px}.ranklist li{margin:4px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+@media(max-width:650px){.card{padding:14px}.choices{display:grid;grid-template-columns:1fr 1fr}.resultgrid{grid-template-columns:1fr}.optionchoices{display:grid;grid-template-columns:1fr 1fr}th,td{padding:8px 6px}}
+@media print{
+ body.printing-results header{display:block!important}
+ body.printing-results main.wrap>section:not(#results):not(#big-picture){display:none!important}
+ body.printing-results #results{display:block!important}
+ @page{size:A4;margin:14mm}
+ html,body{background:#fff!important;color:#111!important;margin:0!important;padding:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ header{padding:14px 18px!important;background:#172d46!important;color:#fff!important}
+ header .wrap{max-width:none!important;width:100%!important;padding:0 4px!important;margin:0!important}
+ main.wrap{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
+ header h1{font-size:20px!important;margin:4px 0!important}
+ header p{font-size:11px!important;margin:3px 0 0!important}
+ main.wrap>section:not(#results):not(#big-picture){display:none!important}
+ #results{display:block!important;margin:12px 0 0!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;break-inside:auto!important}
+ #results h2{font-size:18px!important;margin:0 0 8px!important}
+ #results h3{font-size:15px!important;margin:14px 0 7px!important;break-after:avoid}
+ #results h3.analysis-page-start{break-before:page!important;page-break-before:always!important;margin-top:0!important}
+ #results .resultgrid{break-inside:avoid!important;page-break-inside:avoid!important}
+ #results .muted{color:#444!important}
+ #results .tablewrap{overflow:visible!important}
+ #results table{width:100%!important;border-collapse:collapse!important;font-size:11px!important}
+ #results th,#results td{padding:6px 7px!important;border:1px solid #cbd2d8!important}
+ #results thead{display:table-header-group}
+ #results tr{break-inside:avoid!important}
+ #results .resultgrid{grid-template-columns:1fr 1fr!important;gap:8px!important}
+ #results .resultbox{padding:9px!important;break-inside:avoid!important}
+ #results .notice{break-inside:avoid!important;background:#fff8ec!important}
+ #results .actions,#results #printStatus,#results .print-hide,#results #scoreStatus,.tabs,.navigation,.no-print{display:none!important}
+ #big-picture{display:block!important;margin:12px 0 0!important;padding:12px!important;border:1px solid #cbd2d8!important;border-radius:0!important;box-shadow:none!important;break-inside:avoid!important}
+ #big-picture h2{font-size:16px!important;margin:0 0 8px!important}
+ #big-picture .tablewrap{overflow:visible!important}
+ #big-picture table{width:100%!important;font-size:11px!important;border-collapse:collapse!important}
+ #big-picture th,#big-picture td{padding:6px 7px!important;border:1px solid #cbd2d8!important}
+}
+
+@media screen {
+ :root{--hio-navy:#13293d;--hio-navy2:#1c3b52;--hio-panel:#1b354a;--hio-panel2:#24465d;--hio-gold:#D4B87B;--hio-gold2:#D4B87B;--hio-cream:#fff7ea;--hio-text:#fff7ea;--hio-muted:#b9c8d0;--hio-line:#35566b;--hio-bg:#13293d;--navy:#13293d;--navy2:#1c3b52;--blue:#D4B87B;--gold:#D4B87B;--gold2:#D4B87B;--cream:#1c3b52;--bg:#13293d;--ink:#fff7ea;--muted:#b9c8d0;--line:#35566b;--white:#1b354a}
+ html,body{background:#13293d!important;color:#fff7ea!important}
+ body{font-family:'Be Vietnam Pro','Chakra Petch',system-ui,sans-serif!important}
+ h1,h2,h3,h4,.brand,.eyebrow,.sectionhead,.metric b,.type,.name{font-family:'Chakra Petch','Be Vietnam Pro',system-ui,sans-serif!important}
+ header,.top,.hero{background:linear-gradient(135deg,#13293d 0%,#1c3b52 100%)!important;color:#fff7ea!important;border-color:#35566b!important}
+ header p,.sub,.eyebrow,.small,.hint,.note,.notice,.muted,.meta,.legend,.scale,.footer,.legal,.pdf-hint{color:#b9c8d0!important}
+ .panel,.card,.metric,.section,.profile,.quiz,.results,.result,.detail,.metric-card,.analysis-card,.source-section,.score,.resultbox,.forced,.question-panel,.mini-radar-card,.inline-mini-radar,.area-content,.full-profile,.deep-grid>div,.insight,.summary,.profile-lead,.source-text,.deep-block,.offer-box,.donation-box{background:#1b354a!important;color:#fff7ea!important;border-color:#35566b!important;box-shadow:0 8px 24px rgba(0,0,0,.16)!important}
+ .panel h2,.panel h3,.card h2,.card h3,.analysis h3,.analysis-card h4,.source-section h4,.detail-heading h2,.mini-radar-title,.mini-radar-heading,.area-name,.value-cell b,.group-label b,.resultbox strong,.score,.metric strong,.dim b,.type{color:#fff7ea!important}
+ p,li,label,span,small,td,.q-text,.statement,.career-points,.analysis-card p,.analysis-card ul,.source-section p,.source-text,.value-cell span,.group-label span{color:inherit}
+ .muted,.small,.hint,.notice,.qnum,.q-number,.score-scale,.source-note,.chart-note,.date-hint{color:#b9c8d0!important}
+ input:not([type=radio]):not([type=checkbox]):not([type=range]),select,textarea,.q-number,.field input{background:#102638!important;color:#fff7ea!important;border:1px solid #45647a!important}
+ input::placeholder,textarea::placeholder{color:#9eb0bb!important}
+ input[type=radio],input[type=checkbox],input[type=range]{accent-color:#D4B87B!important}
+ button,.btn,.primary,.tab.active,.tabs button.active{background:#D4B87B!important;color:#13293d!important;border-color:#D4B87B!important}
+ button:hover,.btn:hover,.primary:hover{background:#D4B87B!important;color:#13293d!important}
+ .secondary,.tab,.tabs button{background:#24465d!important;color:#fff7ea!important;border:1px solid #45647a!important}
+ .option,.choice,.source-traits li,.source-careers li,.dim,.stat,.tag,.pill,.numtag,.detail,.resultbox,.score,.forced,.full-profile summary,.source-section,.question,.q-list,.area-content,.area-content>*,details.area,summary{background:#1c3b52!important;color:#fff7ea!important;border-color:#35566b!important}
+ .option.selected,.choice:has(input:checked),.tab.active{background:#24465d!important;border-color:#D4B87B!important}
+ .progress,.progress-wrap,.progressline,.track,.bartrack,.bar{background:#35566b!important}
+ .progress>span,.progressfill,.barfill,.leftbar,.bar i{background:#D4B87B!important}
+ .winner,.qnum,.letter,.numtag,.insight-label,.score-value,.rank-next{color:#D4B87B!important}
+ table th,th{background:#24465d!important;color:#fff7ea!important}
+ table td,table th{border-color:#35566b!important}
+ .gridline,.axis{stroke:#45647a!important}
+ .chart-label,.mini-label{fill:#d5dfe5!important}
+ .chart-scale{fill:#9eb0bb!important}
+ .radar-dot,.mini-dot{fill:#D4B87B!important;stroke:#13293d!important}
+ .radar-fill,.mini-fill{fill:rgba(212,184,123,.25)!important;stroke:#D4B87B!important}
+ a{color:#D4B87B}
+ .offer-box{background:linear-gradient(135deg,#24465d,#1c3b52)!important;color:#fff7ea!important;border:1px solid #D4B87B!important}
+ .offer-box strong,.offer-box p strong,.offer-box .offer-contact strong{color:#D4B87B!important}
+ .offer-box .offer-contact{color:#fff7ea!important;border-color:#45647a!important}
+ .donate-highlight{color:#D4B87B!important}
+}
+
+@media screen{
+ .card,.resultbox,.forced{background:#1b354a!important;border-color:#35566b!important}
+ .tabs button{background:#24465d!important;color:#fff7ea!important}
+ .tabs button.active{background:#D4B87B!important;color:#13293d!important}
+ .choices .choice{background:#1c3b52!important;border-color:#45647a!important;color:#fff7ea!important}
+ .choices .choice:has(input:checked){background:#24465d!important;border-color:#D4B87B!important}
+ .rank-high{color:#e58a83!important}
+ .bar{background:#35566b!important}.bar i{background:#D4B87B!important}
+ .tag{background:#24465d!important;color:#d5dfe5!important}
+ .notice{background:#24465d!important;border-left-color:#D4B87B!important}
+}
+
+/* ===== CVH TYPOGRAPHY SYSTEM · CONSISTENT ACROSS HUMAN INSIGHT OS ===== */
+:root{--font-body:"Be Vietnam Pro",sans-serif;--font-heading:"Chakra Petch","Be Vietnam Pro",sans-serif}
+html{font-size:16px}
+body,button,input,select,textarea{font-family:var(--font-body)!important;font-size:15px}
+h1,h2,h3,h4,h5,h6,.brand,.tool-name,.section-title,.sectionhead,.panel-title,.card-title,.question-title{font-family:var(--font-heading)!important}
+h1{font-size:clamp(32px,4.2vw,50px)!important;line-height:1.2!important;font-weight:700!important}
+h2{font-size:clamp(25px,3vw,32px)!important;line-height:1.3!important;font-weight:700!important}
+h3{font-size:clamp(20px,2.2vw,24px)!important;line-height:1.35!important;font-weight:650!important}
+h4{font-size:18px!important;line-height:1.4!important;font-weight:650!important}
+p,li,label,.description,.desc,.subtitle,.tool-desc,.section-desc{font-size:15px;line-height:1.65}
+small,.muted,.helper,.hint,.caption,.eyebrow,.section-kicker{font-size:13px}
+@media(max-width:640px){
+ body,button,input,select,textarea{font-size:14px}
+ h1{font-size:clamp(28px,7vw,36px)!important}
+ h2{font-size:24px!important}
+ h3{font-size:20px!important}
+ p,li,label,.description,.desc,.subtitle,.tool-desc,.section-desc{font-size:14px}
+}
+/* ===== END SHARED TYPOGRAPHY SYSTEM ===== */
+</style>
+<style id="hios-transparent-tool-title">
+/* HIOs: title area sits directly on the page background */
+@media screen {
+  header, .top, .topline {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  header { padding: 14px 0 16px !important; }
+  .top { padding: 0 !important; }
+  .topline { padding: 0 !important; }
+}
+</style>
+</head><body>
+<header><div class="wrap"><div class="eyebrow">COACHING • NLP MASTER PRACTITIONER</div><h1>BẢNG TRẮC NGHIỆM HỆ THỐNG GIÁ TRỊ</h1><p>Công cụ khảo sát, tự động tính điểm và tổng hợp “Bức tranh lớn” theo tài liệu NLP Master Practitioner</p></div></header>
+<main class="wrap">
+<section class="card"><label class="field">Họ và tên người kiểm tra<input id="client" type="text" placeholder="Nhập họ và tên người kiểm tra"></label>
+<div class="notice"><b>Hướng dẫn phần câu hỏi giá trị 2–6</b><br>Với mỗi phát biểu, chọn một đáp án: <b>Tôi</b> (đúng với bạn hoặc quan trọng với bạn nhất), <b>Không quan tâm</b> (không chắc hoặc không hoàn toàn tích cực/tiêu cực), <b>Không phải tôi</b> (không đúng với bạn).</div>
+<div class="notice"><b>Hướng dẫn phần lựa chọn bắt buộc giá trị 7</b><br>Trong mỗi ô có 2 hoặc 3 phát biểu, hãy chọn đúng <b>một phát biểu mô tả bạn đúng nhất</b> và <b>một phát biểu mô tả bạn ít chính xác nhất</b>. Mỗi ô phải có một lựa chọn “Tôi” và một lựa chọn “Không phải tôi”; phát biểu còn lại (nếu có) để “Không quan tâm”. Chỉ những phát biểu được chú thích <b>GIÁ TRỊ 7</b> mới được ghi nhận điểm ở Giá trị 7.</div>
+<div class="toprow" style="margin-top:15px"><b id="progressText">Đã hoàn thành 0 / 0 câu/ô</b><span id="percent" class="muted">0%</span></div><div class="progress"><span id="progressBar"></span></div><div class="muted" id="progressDetail"></div></section>
+<section class="card"><div class="toprow"><h2>Bộ câu hỏi</h2><span class="tag">Giá trị 2–7</span></div><div class="tabs" id="tabs"></div><div id="questions"></div><div class="toprow navigation" style="margin-top:15px"><button class="secondary" id="prev">← Giá trị trước</button><button id="next">Giá trị tiếp theo →</button></div></section>
+<section class="card" id="results"><h2>Bảng tổng hợp điểm</h2><p id="printMeta" class="muted" style="display:none"></p><p class="muted print-hide">Điểm thô là số lựa chọn. Hệ số được áp dụng tự động: giá trị 2 × 2; giá trị 7 × 2; giá trị 3–6 × 1. Phép nhân áp dụng riêng cho cả cột “Tôi” và “Không phải tôi”.</p>
+<div class="tablewrap"><table><thead><tr><th>GIÁ TRỊ</th><th>Tôi</th><th>Không phải tôi</th></tr></thead><tbody id="scoreRows"></tbody></table></div>
+<div class="toprow" id="scoreStatus" style="margin-top:12px"><span class="muted" id="level7status">Giá trị 7: chưa hoàn thành</span><span class="muted" id="answeredStatus"></span></div>
+<h3 class="analysis-page-start">Phân tích hệ thống giá trị</h3><div class="resultgrid"><div class="resultbox"><span class="muted">Cột Tôi · Chấp nhận</span><strong id="primaryTitle">Chưa đủ dữ liệu</strong><div id="primaryDetail" class="muted"></div><ol id="primaryRank" class="ranklist"></ol></div><div class="resultbox"><span class="muted">Cột Không phải tôi · Từ chối</span><strong id="rejectTitle">Chưa đủ dữ liệu</strong><div id="rejectDetail" class="muted"></div><ol id="rejectRank" class="ranklist"></ol></div></div>
+
+<div class="notice"><b>Gợi ý đọc kết quả theo tài liệu</b><ul><li>Giá trị có điểm “Tôi” cao nhất là hệ thống giá trị chính, còn gọi là “Mô hình thế giới”.</li><li>Hai giá trị điểm cao tiếp theo là các giá trị “Dự trữ”.</li><li>Nếu hai giá trị cao nhất gần nhau (ví dụ 5 và 6), mô hình thế giới có thể chuyển đổi theo hoàn cảnh. Coach cần giúp khách hàng hiểu rõ các giá trị và sự chuyển đổi.</li><li>Nếu tất cả giá trị có số lượng gần nhau, tài liệu gợi ý khách hàng có thể vừa trải qua chuyển đổi giá trị lớn hoặc đang nhầm lẫn giá trị; coach có thể trao đổi và đề nghị làm lại sau vài tuần.</li><li>Có thể phân tích tương tự với cột “Không phải tôi” để xem các giá trị “Từ chối”.</li></ul><p class="muted">Công cụ hiển thị thứ hạng số học; việc xác định “gần nhau” cần coach xem xét bối cảnh, không tự áp một ngưỡng do công cụ đặt ra.</p></div>
+<p id="printStatus" class="muted" style="display:none" aria-live="polite"></p><div class="actions"><button type="button" class="gold" onclick="printResults()">In kết quả / Lưu PDF</button><button onclick="downloadCSV()">Tải bảng điểm CSV</button><button class="secondary" onclick="resetAll()">Làm lại từ đầu</button></div></section>
+<section class="card" id="big-picture"><h2>Ghi chú diễn giải “Bức tranh lớn”</h2><div class="tablewrap"><table><thead><tr><th>Phép cộng</th><th>Ý nghĩa</th></tr></thead><tbody><tr><td><b>2 + 4 + 6</b></td><td>Ưu tiên các giá trị nhóm và hy sinh</td></tr><tr><td><b>3 + 5 + 7</b></td><td>Ưu tiên các giá trị cá nhân và thể hiện đối với khách hàng</td></tr><tr><td><b>2 + 3</b></td><td>Nông nghiệp</td></tr><tr><td><b>4 + 5</b></td><td>Công nghiệp</td></tr><tr><td><b>6 + 7</b></td><td>Thông tin</td></tr></tbody></table></div></section>
+</main>
+<script>
+const LEVELS={"2": ["Tôi có thể cảm thấy rằng có sự kết nối giữa tất cả mọi vật", "Tất cả mọi vật tồn tại đều được kết nối với nhau bằng linh hồn", "Tất cả mọi vật đều sống và có chứa linh hồn", "Thế giới có linh hồn và có khả năng chuyển đổi thành vật chất", "Một việc quan trọng với tôi là thực hiện các lễ nghi", "Tôi biết có sự thật tồn tại trong những trò mê tín cổ xưa", "Tôi nói chuyện với chiếc xe của tôi", "Tôi có một túi chứa những viên hoặc những vật để cầu may mắn", "Việc nhớ các truyền thống là quan trọng đối với tôi", "Bất kỳ lúc nào tôi đến một địa phận mới, tôi đều hỏi xin sự cho phép", "Bất kỳ điều gì tồn tại đều có thể biểu tượng hóa, và tôi có thể dùng các biểu tượng đó", "Nếu tôi làm theo các truyền thống, chúng ta sẽ được an toàn và được bảo vệ", "Những điều cấm kị giúp chúng ta an toàn", "Mọi người đều biết những người khác nơi tôi ở, và tôi thích điều đó", "Vấn đề của thời đại ngày nay là chúng ta quên hết những cách thức của tổ tiên", "Những cách thức cũ luôn tồn tại trong bản chất của mọi vật", "Dù bạn có tin hay không thì các hiện tượng thần bí vẫn tồn tại", "Những điều huyền bí cổ xưa là có thật", "Tôi tránh xa những linh hồn và những nguồn năng lượng xấu", "Tôi sống theo cách của tổ tiên xưa", "Thế giới là một nơi đáng sợ", "Dù bạn không mê tín thì vẫn có những nơi bạn không nên đến", "Nếu chúng ta tập trung lại, chúng ta sẽ thoát khỏi những thứ đáng sợ ngoài kia", "Chúng ta cần sự bảo vệ và những cách thức cổ xưa mang lại sự bảo vệ đó", "Điều quan tâm nhất của tôi là những người của tôi (gia đình của tôi) có tồn tại hay không?"], "3": ["Đừng giẫm đạp lên tôi", "Với tôi, cuộc sống là một khu rừng, đấu tranh và truy tìm", "Tôi điều khiển hoặc bị điều khiển", "Tôi không biết tội lỗi là gì", "Trong cuộc sống, tôi cần phải có sự thỏa mãn", "Quyền lực và khẳng định bản thân là câu trả lời cho các vấn đề của cuộc sống", "Tôi quan tâm đến tôi. Tôi là số 1", "Tôi nên chấp nhận rủi ro và bị đánh bại còn hơn là đầu hàng và bị đánh bại", "Tôi ngưỡng mộ các anh hùng của tôi", "Tôi phải chống lại quyền lực từ người khác, vì vậy tôi đấu tranh", "Tôi không phản ứng tốt với những cảm xúc tiêu cực của người khác", "Tôi tạo ra điều luật cho chính mình", "Tôi là nguồn cảm hứng cho người khác nhờ quyền lực và sức mạnh của mình", "Kẻ mạnh thì có quyền", "Tôi chăm lo cho mình đầu tiên", "Chỉ có kẻ mạnh mới tồn tại, và họ sử dụng kẻ yếu để chiến thắng", "Số mệnh làm cho tôi mạnh mẽ và tôi có thể vượt lên những người khác", "Tôi làm cho mọi người phù hợp với nhu cầu của tôi", "Với tôi, lợi dụng là điều bình thường – kẻ mạnh dù sao cũng thắng cả", "Tôi chiến thắng hoặc thất bại trong huy hoàng", "Điều tôi sợ hãi là sự xấu hổ", "Tôi dành quyền kiểm soát bởi vậy tôi chiến thắng – mọi thứ diễn ra theo cách đó", "Mọi người sẽ không nhầm lẫn tôi với một người yếu đuối", "Tôi có thể dùng bạo lực nếu cần thiết", "Nếu bạn không hùng hổ, bạn sẽ bì chà đạp", "Đam mê rất tuyệt vời, tôi có những gì tôi muốn", "Tôi luôn cẩn trọng với sự sống của tôi", "Để có ngày mai, tôi lấy những gì tôi muốn hôm nay", "Đừng bảo tôi phải chậm lại, hãy tránh xa con đường của tôi", "Tôi là duy nhất, là một con người đích thực", "Tôi tự do", "Ăn miếng trả miếng là quan điểm của tôi", "Tôi có thể làm việc 24 giờ/ngày để chiến thắng và đánh bại kẻ xấu", "Tôi phải chứng tỏ bản thân mình", "Dù thắng hay thua, tôi luôn chiến đấu", "Hoặc tôi điều khiển hoặc bị điều khiển bởi người khác", "Tôi không muốn bị mất mặt", "Tôi giết chết sự cạnh tranh", "Tôi thèm muốn sự phiêu lưu", "Trong mối quan hệ dù với nam hay nữ, tôi là người thống trị", "Tôi không bị rối loạn tâm lý, tôi mang đến sự rối loạn tâm lý", "Nếu tôi muốn tình dục, tôi sẽ có nó", "Mọi người đều là kẻ thù tiềm năng", "Tôi sẽ làm thỏa mãn khao khát của mình như tôi muốn, khi tôi muốn bởi vì tôi muốn như vậy.", "Tôi chỉ có lòng trắc ẩn với những người của tôi", "Tôi cần hứng thú, 24 giờ một ngày!!!", "Người chiến thắng có quyền lực và lẽ phải", "Bạn có thể nghĩ tôi là người hùng hổ, nhưng tôi biết nếu tôi không không tự khuyến khích và thúc đẩy bản thân, sẽ không có ai làm như vậy", "Mọi người nghĩ tôi kiêu ngạo và tự phụ nhưng tôi chỉ muốn chiến thắng", "Tôi không phạm sai lầm và điều này là vì tôi là người bền bỉ và mạnh mẽ"], "4": ["Chúng ta phải chối bỏ đam mê", "Có quá nhiều ham muốn trong thế giới của chúng ta", "Tôi luôn tuân theo quyền lực đúng đắn", "Lòng trung thành là thái độ đúng đắn", "Bình thản là trạng thái cao nhất", "Tôi tôn trọng sức mạnh và quyền lực", "Sự an toàn là quan trọng nhất với tôi", "Sự khiêm tốn là đức tính mà mọi người có thể cải thiện", "Tự hi sinh là một lý tưởng vĩ đại", "Kỷ luật và tự kỷ luật là những điều mà tôi làm theo", "Chúng ta cần cưỡng lại sự thỏa mãn ngay các ý thích và khao khát", "Tôi có những tội lỗi", "Chúng ta nên tìm cách vượt qua những khao khát bản năng", "Tôi tránh sự trừu tượng vì chúng làm lộn xộn việc suy nghĩ của tôi", "Tôi nghĩ chúng ta nên làm việc cho lợi ích chung", "Có cách phù hợp để làm mọi thứ", "Mọi thứ đều có chỗ của nó và nên ở chỗ của nó", "Thế giới sẽ tốt hơn nếu một trật tự đúng được thiết lập", "Thế giới cần những giá trị đúng đắn", "Sự ổn định là quan trọng", "Tôi chấp nhận những quyền lực cao hơn ra lệnh", "Chúng ta được kiểm tra nhiều lần để xem liệu chúng ta có xứng đáng với sự bình yên sẽ đến", "Tôi có thể tin tưởng thế giới vì tôi có sự tin chắc vào các giá trị đúng đắn", "Sự an toàn và bảo vệ là những điều chúng ta cần", "Sự tuân thủ luật pháp sẽ giúp chúng ta giải quyết các vấn đề", "Tôi tin rằng bạn nên phục tùng các quyền lực hợp pháp cao hơn", "Đối với tôi, sống một cuộc đời đúng đắn là điều quan trọng", "Tội lỗi có vai trò quan trọng trong cuộc sống của tôi", "Một số người nghĩ rằng tôi cứng nhắc, tôi biết là tôi đúng", "Làm việc chăm chỉ là cách duy nhất", "Tôi chấp nhận những luật lệ cho việc sống đúng đắn vì khi làm những điều này, tôi có thể tự do", "Tôi biết tôi muốn gì nhưng tôi cũng biết rằng nó còn tùy thuộc vào Chúa", "Tôi có thể trở nên tốt nhất khi làm theo những luật lệ", "Tôi tôn trọng trật tự đã được thiết lập trong cuộc sống", "Nếu có điều gì tôi không nên suy nghĩ về, tôi sẽ không để tâm vào nó nữa", "Việc có cảm xúc thái quá là không phù hợp", "Một người đàn ông nên biết vị trí của mình và nên ở đó", "Một người phụ nữ nên biết vị trí của mình và nên ở đó", "Một bản mô tả công việc cứng nhắc và rõ ràng làm việc tốt hơn một bản mô tả công việc lỏng lẻo", "Có những luật lệ và quy định và chúng phải được tuân thủ", "Mỗi người có một lịch trình và nên làm theo nó", "Mọi người nên kiếm tiền dựa vào địa vị của mình", "Chúng ta nên đóng góp cho xã hội", "Việc học là rất tốt, dù cho vì công việc hay là học lên cao hơn", "Mọi người nên làm việc tốt", "Tôi sẽ chiến đấu cho lý tưởng của mình", "Hoặc làm nó theo cách đúng đắn hoặc là đừng làm gì cả", "Những phương pháp đúng đắn và được thử thách đã có tác dụng từ thời xưa, bởi vậy chúng ta nên tiếp tục sử dụng chúng.", "Tôi dùng nhiều năng lượng vào công việc, không phải những thứ vô tích sự như tình dục hoặc nhậu nhẹt", "Tôi tôn trọng nhiệm vụ của mình"], "5": ["Phương pháp khách quan, tích cực, khoa học – hãy chứng minh nó, sau đó chúng ta sẽ thấy chúng đáng giá", "Tôi muốn chiến thắng ngay bây giờ và tôi sẵn sàng đợi đến ngày mai để chiến thắng nhiều hơn", "Tôi tin rằng những người có giá trị là những người chiến thắng", "Việc kiểm tra cẩn thận rất quan trọng để chắc chắn rằng chúng ta sẽ thắng", "Những thành tựu cá nhân là mục tiêu của tôi", "Tôi xem mình là một con người có lý trí", "Khoa học và các phương pháp khoa học là những gì tạo ra sự tiến bộ", "Hãy là một cá thể - Đó là điều quan trọng với tôi", "Uy tín là cái cần có", "Tính hợp logic là điều quan trọng với tôi", "Có sự ảnh hưởng lên người khác sẽ giúp tôi trở nên tốt nhất", "Tôi muốn trở thành một chuyên gia", "Tăng tính hiệu quả là thiết yếu để thành công", "Trở thành người giỏi nhất trong những gì tôi làm là điều quan trọng với tôi", "Tính khách quan có vai trò quan trọng với tôi", "Thôi miên – cơ sở đã được chứng minh – là cách để chiến thắng", "Tôi là một nhà lãnh đạo", "Sự tự đánh giá và sự xứng đáng dựa trên sự thể hiện tôi là ai", "Tự bảo đảm cho bản thân là cách thức của tôi", "Tôi sẽ đạt đến sự thông thạo nhờ vào sử dụng trí tuệ của tôi", "Sự suy luận logic (chứ không phải các suy luận đạo đức) là chính xác nhất", "Điều này có ích cho việc gì? Đó là sự đánh giá tốt nhất", "Năng lực – đó là điều tôi phấn đấu", "Sức mạnh và sự kiểm soát lên môi trường đến từ trí tuệ của tôi", "Sự phân tích – suy nghĩ về điều đó với sức mạnh của trí tuệ", "Niềm vui và hứng thú trong cuộc sống là điều tuyệt vời", "Sự thấu hiểu – Ai có thể thấu hiểu thì sẽ chiến thắng", "Tôi sẵn sàng thay đổi những thứ không có tác dụng", "Sự thay đổi là điều tốt để làm mọi thứ tốt hơn", "Tôi là người tự lập", "Sự tự tin giúp tôi trở nên tốt nhất", "Tôi thích các tiểu xảo và sự cạnh tranh", "Tôi có một thái độ chiến thắng", "Tinh thần doanh chủ và cách tư duy làm chúng ta trở nên vĩ đại", "Tính hiệu quả sẽ cho phép tôi chiến thắng", "Đạt được sự công nhận là điều quan trọng", "Lúc làm việc, hãy giữ mọi thứ đơn giản", "Theo tôi, hãy chấp nhận những nguy cơ đã được tính toán", "Tôi nghĩ dùng mưu mẹo và lôi kéo không sao, nhưng đừng để bị bắt được", "Tôi sử dụng trí tuệ, sự thông minh và sẵn sàng để đạt được sức mạnh", "Sức mạnh và năng lượng luôn vượt qua các rào cản", "Lợi ích là động lực của tôi", "Tôi thích tạo ra điều gì đó mới lạ", "Phản biện và sự hoài nghi là điều tốt. Bạn có cách nào khác để kiểm tra các lựa chọn?", "Hoàn thành các công việc – Đó là chìa khóa thành công", "Đó không phải là sự ba phải – Bạn có thể thay đổi ý kiến khi các điều kiện thay đổi", "Hãy xem thử bạn có thể tránh khỏi các hình phạt và không vi phạm luật pháp?", "Vươn đến tiềm năng tối đa của bản thân", "Tôi thường đặt câu hỏi", "Với tôi, thành công quan trọng hơn kết quả"], "6": ["Tôi nghĩ rằng nếu người xấu có thêm tình yêu trong cuộc sống, họ sẽ trở nên tốt hơn", "Điều chỉnh để phù hợp với người khác là cách chúng ta trưởng thành", "Nếu chúng ta học cách liên kết với người khác, tất cả chúng ta sẽ là một", "Ai trên thế giới này cũng đều tốt cả, chúng ta chỉ cần yêu thương nhau", "Mọi giọng nói cần được lắng nghe như vậy chúng ta sẽ đạt được sự đồng thuận", "Mỗi người đều khác biệt và tất cả chúng ta có thể hòa hợp với nhau", "Được yêu thích và sự thân thuộc là điều quan trọng với nhóm của tôi", "Tôi thích có sự đóng góp quan trọng vào nhóm của tôi", "Tôi tự thấy hòa hợp với bản thân và với những người khác", "Có mối quan hệ tốt với mọi người là điều quan trọng nhất với tôi", "Giao tiếp giữa các cá nhân và sự hợp tác sẽ giúp thế giới phát triển", "Tìm ra điều tốt đẹp ở người khác giúp tôi nhận biết những điều tốt đẹp ở bản thân", "Giữ mối liên hệ với phần nhạy cảm và yếu đuối sẽ giúp chúng ta trở nên tốt hơn", "Tự suy ngẫm là điều mà mọi người nên làm", "Hòa hợp với mọi người quan trọng hơn việc vượt lên người khác", "Kết nối với người khác tạo ra những mối quan hệ cá nhân sâu sắc", "Tôi muốn có sự kết nối yêu thương với người khác", "Tôi ghét việc làm tổn thương người khác", "Các kết luận được dựa trên cảm xúc không phải là lý trí", "Không quan trọng là ai thắng, chúng ta không cần đấu tranh", "Phát triển con người hoặc đồ vật – tất nhiên là con người", "Cộng đồng, sự chia sẻ là những thứ mà chúng ta cần bây giờ", "Không có sự vội vã nào trong ý thức, tất cả có thể đợi", "Sự thân mật giữa tất cả mọi người", "Những kinh nghiệm được chia sẻ là điều mang chúng ta lại với nhau", "Chúng ta cần tạo ra sự kết nối với người khác", "Sự tham gia vào cuộc sống của nhóm tôi là điều quan trọng với tôi", "Mối quan hệ và sự tương hỗ là những gì tôi muốn", "Sự phát triển liên tục và sự tự phát triển là những điều mà tôi muốn", "Cuộc sống sẽ tốt hơn nếu chúng ta có một xã hội cởi mở", "Đạt được sự công nhận của mọi người là mục tiêu của tôi", "Vượt qua khỏi ranh giới của các cộng đồng tự nhiên và trạng thái được tổ chức", "Tôi có những hy vọng lớn nhất cho loài người", "Kỹ thuật nên phục vụ các nhu cầu của con người", "Sự tự tôn bản ngã vượt trên các lý lẽ là điều quan trọng của tôi", "Sự độc nhất là trạng thái tồn tại mà tôi tìm kiếm", "Cách sống không cạnh tranh là điều dẫn đến hòa bình", "Được chấp nhận và được yêu thương là điều tốt đẹp với tôi", "Con đường đến sự bình an bên trong là bằng cách điều tiết phù hợp với người khác", "Tôi tránh sự từ chối từ những người tôi coi trọng", "Tôi là thực thể phát triển có ý thức", "Tôi muốn biết thế giới bên trong mình", "Bạn bè quan trọng hơn tài sản sở hữu", "Tôi cam kết với việc phát triển bản thân", "Tôi luôn cởi mở với những cảm xúc và năng lượng quanh tôi", "Khi tôi bước vào phòng, tôi luôn cảm nhận được những xung động tốt hay xấu quanh tôi", "Tất cả chúng ta là một", "Tôi tìm kiếm sự yên bình bên trong hơn tất cả những thứ khác", "Nhận thức là mục tiêu của tôi", "Mục tiêu nghề nghiệp không quan trọng, những công việc bên trong tôi quan trọng hơn"]};
+const LEVEL7=[["Đối với tôi, việc khám phá bản thân để có thể trở nên tốt nhất là việc rất quan trọng", "Tôi biết tôi là ai và tôi làm việc gì tốt nhất"], ["Về một khía cạnh nào đó, tôi thấy khó để thay đổi", "Tôi cam kết thay đổi và tôi thấy thay đổi là việc dễ làm"], ["Tôi biết cách giải quyết vấn đề và tôi có thể tìm ra các giải pháp một cách dễ dàng", "Không có giải pháp nào đúng cho mọi vấn đề"], ["Khi tôi tranh luận về một luận điểm, tôi thấy những cách nhìn khác cũng tốt như cách nhìn của tôi", "Tôi tranh luận cho quan điểm của mình vì tôi biết nó là tốt nhất"], ["Khi tôi biết vị trí của mình là tốt nhất, tôi sẽ bám lấy nó", "Tôi không có một ví trí thật sự, tôi ủng hộ những gì tốt nhất vào hoàn cảnh đó."], ["Tôi phát triển trên sự mơ hồ, các nghịch lý, sự trái ngược. Chúng rất thú vị để suy nghĩ", "Tôi phát triển trên sự rõ ràng, chắc chắn, chính xác. Tôi không thích sự không chắc chắn"], ["Trong cuộc sống của tôi, tôi có tự do thực sự - Tôi biết cần phải biết điều gì để có sự tự do", "Tôi ước tôi có thể tự do làm những gì tôi muốn"], ["Trong một dự án, tôi thích nắm quyền kiểm soát", "Phải có người nắm quyền kiểm soát, người có nhiều kiến thức nhất nên dẫn dắt, thậm chí nếu người đó không phải là tôi"], ["Trong cuộc sống của tôi, tôi thường quan tâm đến bản thân, gia đình, bạn bè tôi và những người gần trực tiếp bên cạnh tôi", "Trong cuộc sống của tôi, tôi có một cái nhìn rộng lớn hơn, tôi quan tâm mọi thứ xảy ra trên thế giới"], ["Trong cuộc sống, tôi biết ai đó hoặc điều gì đó sẽ luôn để tâm đến tôi", "Trong cuộc sống, tôi biết tôi phải tự chăm sóc bản thân"], ["Tôi cần dựa vào người khác để có sự an toàn và bảo vệ", "Tôi chịu trách nhiệm hoàn toàn với sự an toàn và bảo vệ của chính mình"], ["Tôi sẵn sàng học những bài học tốt nhất để làm chủ và kiểm soát thế giới của tôi", "Tôi sẵn sàng học tập những gì làm tôi thích thú và kích thích tôi", "Tôi học tốt nhất trong môi trường nơi mà mọi người đều quan tâm đến việc phát triển nhận thức chung của nhóm"], ["Trong một dự án, nếu tôi tìm thấy có gì đó giúp làm việc tốt hơn, tôi sẽ thay đổi mọi thứ trong chớp mắt", "Trong một dự án, điều quan trọng là chúng ta đoàn kết và có thể thể hiện bản thân", "Trong một dự án, điều quan trọng là có những người tích cực, tự tin để có thể thành công"], ["Tôi có thể thay đổi mọi thứ khi tôi thấy những chỉ dẫn, bởi vì tôi biết sự tiến bộ của tôi là một phần tự nhiên của cuộc sống", "Tôi biết ơn khoa học vì nó đã tạo ra sự tiến bộ giúp chúng ta có cuộc sống tốt nhất"], ["Tôi nghĩ số liệu rất quan trọng để phân loại xã hội. Chúng ta cần biết chúng ta đang làm như thế nào", "Số liệu là tốt nhưng không quan trọng khi chúng giới hạn tính linh hoạt và sự tự nhiên"], ["Sự nghèo nàn có tính cao quý. Những nhà sư hay những người vĩ đại như mẹ Theresa đều không dựa vào tiền bạc", "Không có sự cao quý nào với sự nghèo nàn cả. Vấn đề là tôi phải biết tôi là ai và tôi muốn trở thành gì"], ["Tôi biết rằng chúng ta cần học để có thể sống với ít hơn", "Lớn hơn, tốt hơn, nhanh hơn – Có nhiều hơn luôn là tốt nhất"], ["Thu nhập của tôi phụ thuộc 100% vào sự linh hoạt để thích nghi chứ không phải vào bất kỳ điều gì khác", "Thu nhập của tôi phụ thuộc vào sức mạnh của trí tuệ tư duy đúng đắn"], ["Tôi là giỏi nhất và tôi có thể chứng minh với bạn điều đó", "Tôi biết tôi giỏi cái gì và tôi không cần chứng minh dù cho bạn nghĩ gì đi nữa"], ["Tôi cảm thấy tốt khi tôi biết tôi thuộc về nhóm người có tư duy giống tôi", "Nhóm nghĩ gì không quan trọng. Điều tôi quan tâm là kết quả của tôi như thế nào"], ["Tự do nhẫn nại giúp hoàn thành công việc", "Tự do tự ý giúp hoàn thành công việc"], ["Tư duy dài hạn là yếu tố quan trọng nhất trong bất kỳ dự án nào", "Trong một dự án bạn phải xem xét tương lai gần và thu nhập có từ nó"], ["Thỉnh thoảng tôi thấy bắt buộc phải thành công và thỉnh thoảng tôi không thể quan tâm ít hơn", "Với tôi thành công không quan trọng bằng việc chấp nhận cuộc sống như bản chất vốn có của nó"], ["Tôi cống hiến bản thân mình cho sự nghiệp loài người", "Tôi cống hiến bản thân mình để làm những gì tôi muốn làm dù cho tôi có thể phải tái đầu tư bản thân"], ["Thế giới sẽ trở nên tốt hơn nếu nó nằm dưới sự kiểm soát của những người biết quan tâm đến người khác", "Thế giới sẽ trở nên tốt hơn nếu nó nằm dưới sự kiểm soát của những người biết quan tâm đến mục tiêu và sự linh hoạt"]];
+const NAMES={2:'Thị tộc / Bộ tộc',3:'Tự quản',4:'Hệ thống',5:'Chủ doanh nghiệp',6:'Mục đích nhóm',7:'Lựa chọn tương hỗ'};
+// Các phát biểu được chú thích GIÁ TRỊ 7 trong tài liệu gốc (chỉ số ô và phát biểu, bắt đầu từ 0).
+const VALUE7_OPTIONS={0:[1],2:[1],3:[0],4:[1],5:[0],7:[1],10:[1],13:[1],15:[0],16:[1],19:[1],20:[1],22:[1]};
+const FACTOR={2:2,3:1,4:1,5:1,6:1,7:2};
+let current=2;
+let answers={};
+for(const l of [2,3,4,5,6]) LEVELS[l].forEach((_,i)=>answers[`${l}-${i}`]='');
+LEVEL7.forEach((g,i)=>g.forEach((_,j)=>answers[`7-${i}-${j}`]='neutral'));
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function levelDone(l){if(l===7)return LEVEL7.every((g,i)=>g.filter((_,j)=>answers[`7-${i}-${j}`]==='toi').length===1&&g.filter((_,j)=>answers[`7-${i}-${j}`]==='not').length===1);return LEVELS[l].every((_,i)=>!!answers[`${l}-${i}`]);}
+function levelProgress(l){if(l===7){let done=LEVEL7.filter((g,i)=>g.filter((_,j)=>answers[`7-${i}-${j}`]==='toi').length===1&&g.filter((_,j)=>answers[`7-${i}-${j}`]==='not').length===1).length;return [done,LEVEL7.length];}let done=LEVELS[l].filter((_,i)=>!!answers[`${l}-${i}`]).length;return [done,LEVELS[l].length];}
+function renderTabs(){document.getElementById('tabs').innerHTML=[2,3,4,5,6,7].map(l=>{let [d,t]=levelProgress(l);return `<button class="${current===l?'active':''}" onclick="setLevel(${l})">Giá trị ${l} · ${d}/${t}</button>`}).join('');}
+function renderQuestions(){let host=document.getElementById('questions');if(current!==7){host.innerHTML=LEVELS[current].map((s,i)=>{let k=`${current}-${i}`;return `<div class="q"><div class="qnum">GIÁ TRỊ ${current} · CÂU ${i+1}/${LEVELS[current].length}</div><div class="statement">${esc(s)}</div><div class="choices">${[['toi','Tôi'],['neutral','Không quan tâm'],['not','Không phải tôi']].map(([v,t])=>`<label class="choice"><input type="radio" name="${k}" value="${v}" ${answers[k]===v?'checked':''} onchange="setAnswer('${k}','${v}')">${t}</label>`).join('')}</div></div>`}).join('');}else{host.innerHTML=`<div class="notice"><b>Lựa chọn bắt buộc:</b> trong mỗi ô, chọn đúng một “Tôi” và một “Không phải tôi”. Một phát biểu không thể đồng thời nhận cả hai lựa chọn.</div>`+LEVEL7.map((g,i)=>{let vals=g.map((_,j)=>answers[`7-${i}-${j}`]);let ok=vals.filter(v=>v==='toi').length===1&&vals.filter(v=>v==='not').length===1;return `<div class="forced"><div class="toprow" style="justify-content:flex-end"><span class="status ${ok?'ok':'warn'}">${ok?'Đã đủ 1 Tôi + 1 Không phải tôi':'Cần chọn 1 Tôi và 1 Không phải tôi'}</span></div>${g.map((s,j)=>{let k=`7-${i}-${j}`;return `<div class="option"><div class="optiontext">${esc(s)}</div><div class="optionchoices">${[['toi','Tôi'],['neutral','Không quan tâm'],['not','Không phải tôi']].map(([v,t])=>`<label class="choice"><input type="radio" name="${k}" value="${v}" ${answers[k]===v?'checked':''} onchange="setForced(${i},${j},'${v}')">${t}</label>`).join('')}</div></div>`}).join('')}</div>`}).join('');}
+ document.getElementById('prev').disabled=current===2;document.getElementById('next').disabled=current===7;}
+function setLevel(l){current=l;renderTabs();renderQuestions();window.scrollTo({top:document.querySelectorAll('.card')[1].offsetTop-10,behavior:'smooth'});}
+function setAnswer(k,v){answers[k]=v;refreshAll();}
+function setForced(i,j,v){let g=LEVEL7[i];if(v==='toi'||v==='not'){g.forEach((_,x)=>{if(x!==j&&answers[`7-${i}-${x}`]===v)answers[`7-${i}-${x}`]='neutral';});}answers[`7-${i}-${j}`]=v;refreshAll();}
+function rawCount(l){let vals=[];if(l===7){Object.entries(VALUE7_OPTIONS).forEach(([i,options])=>options.forEach(j=>vals.push(answers[`7-${i}-${j}`])));}else LEVELS[l].forEach((_,i)=>vals.push(answers[`${l}-${i}`]));return {toi:vals.filter(v=>v==='toi').length,not:vals.filter(v=>v==='not').length,neutral:vals.filter(v=>v==='neutral').length};}
+function score(l){let c=rawCount(l),f=FACTOR[l];return {toi:c.toi*f,not:c.not*f,neutral:c.neutral*f,raw:c,factor:f};}
+function aggregate(ls,key){return ls.reduce((sum,l)=>sum+score(l)[key],0);}
+function rankings(key){return [2,3,4,5,6,7].map(l=>({l,v:score(l)[key]})).sort((a,b)=>b.v-a.v);}
+function renderScores(){
+ const levels=[2,3,4,5,6,7];
+ const values={toi:levels.map(l=>score(l).toi),not:levels.map(l=>score(l).not)};
+ function rankClass(key,value){
+   const unique=[...new Set(values[key])].sort((a,b)=>b-a);
+   const rank=unique.indexOf(value);
+   return rank===0?'rank-high':(rank===1||rank===2?'rank-next':'');
+ }
+ let rows=levels.map(l=>{
+   let s=score(l);
+   return `<tr><td class="value-cell"><b>${l}</b><span>${NAMES[l]}</span></td><td class="num ${rankClass('toi',s.toi)}">${s.toi}</td><td class="num ${rankClass('not',s.not)}">${s.not}</td></tr>`;
+ }).join('');
+ const groups=[['2 + 4 + 6','Nhóm',[2,4,6]],['3 + 5 + 7','Cá nhân',[3,5,7]],['2 + 3','Nông nghiệp',[2,3]],['4 + 5','Công nghiệp',[4,5]],['6 + 7','Thông tin',[6,7]]];
+ rows+=groups.map(([formula,name,ls])=>{
+   let a=aggregate(ls,'toi'),b=aggregate(ls,'not');
+   return `<tr class="group-start"><td class="group-label"><b>${formula}</b><span>${name}</span></td><td class="num">${a}</td><td class="num">${b}</td></tr>`;
+ }).join('');
+ document.getElementById('scoreRows').innerHTML=rows;
+ let r7=levelProgress(7);document.getElementById('level7status').textContent=`Giá trị 7: hoàn thành ${r7[0]}/${r7[1]} ô lựa chọn bắt buộc`;document.getElementById('answeredStatus').textContent=`Giá trị 2–6: ${[2,3,4,5,6].reduce((n,l)=>n+levelProgress(l)[0],0)}/${[2,3,4,5,6].reduce((n,l)=>n+levelProgress(l)[1],0)} phát biểu đã trả lời`;
+ let a=rankings('toi'),n=rankings('not');let filled=[2,3,4,5,6,7].every(l=>levelProgress(l)[0]===levelProgress(l)[1]);
+ function rankPanel(r,titleId,detailId,listId,label){let title=document.getElementById(titleId),detail=document.getElementById(detailId),list=document.getElementById(listId);if(!filled){title.textContent='Chưa đủ dữ liệu';detail.textContent='Hoàn thành toàn bộ bảng hỏi để đọc thứ hạng chính thức.';list.innerHTML='';return;}let max=r[0].v,top=r.filter(x=>x.v===max);title.textContent=top.map(x=>`Giá trị ${x.l}`).join(' / ');detail.textContent=`${label}: ${max} điểm. ${top.length>1?'Đang đồng hạng cao nhất.':'Đây là giá trị có điểm cao nhất.'}`;list.innerHTML=r.slice(1,3).map(x=>`<li>Giá trị ${x.l} – ${NAMES[x.l]}: <b>${x.v}</b> điểm</li>`).join('');}
+ rankPanel(a,'primaryTitle','primaryDetail','primaryRank','Mô hình thế giới');rankPanel(n,'rejectTitle','rejectDetail','rejectRank','Giá trị từ chối cao nhất');
+}
+function updateProgress(){let all=[2,3,4,5,6,7].reduce((a,l)=>{let p=levelProgress(l);return {done:a.done+p[0],total:a.total+p[1]}},{done:0,total:0});let pct=Math.round(all.done/all.total*100);document.getElementById('progressText').textContent=`Đã hoàn thành ${all.done} / ${all.total} câu/ô`;document.getElementById('percent').textContent=pct+'%';document.getElementById('progressBar').style.width=pct+'%';document.getElementById('progressDetail').textContent='Giá trị 7 chỉ được tính hoàn thành khi mỗi ô có đủ một lựa chọn Tôi và một lựa chọn Không phải tôi.';}
+function refreshAll(){updateProgress();renderTabs();renderQuestions();renderScores();}
+function printResults(){
+ const btn=document.querySelector('#results .actions button.gold');
+ const name=document.getElementById('client').value.trim();
+ const meta=document.getElementById('printMeta');
+ const status=document.getElementById('printStatus');
+ if(meta){meta.textContent=name?`Họ và tên người kiểm tra: ${name}`:'Họ và tên người kiểm tra: ........................................';meta.style.display='block';}
+ if(btn){btn.disabled=true;btn.textContent='ĐANG MỞ HỘP THOẠI IN…';}
+ if(status){status.textContent='Đang mở hộp thoại in của trình duyệt…';status.style.display='block';}
+ const cleanup=()=>{
+  document.body.classList.remove('printing-results');
+  if(btn){btn.disabled=false;btn.textContent='In kết quả / Lưu PDF';}
+  if(status){status.textContent='';status.style.display='none';}
+  window.removeEventListener('afterprint',cleanup);
+ };
+ window.addEventListener('afterprint',cleanup,{once:true});
+ document.body.classList.add('printing-results');
+ try{
+  // Gọi đồng bộ ngay trong sự kiện click để tránh mất quyền kích hoạt in của trình duyệt.
+  window.print();
+  // Một số trình duyệt không phát afterprint; khôi phục giao diện khi lệnh print trả về.
+  setTimeout(cleanup,1000);
+ }catch(error){
+  cleanup();
+  if(status){status.textContent='Không thể mở hộp thoại in. Hãy thử nhấn Ctrl + P.';status.style.display='block';}
+  alert('Không thể mở hộp thoại in. Hãy thử nhấn Ctrl + P hoặc kiểm tra cài đặt trình duyệt.');
+ }
+}
+
+function downloadCSV(){let name=document.getElementById('client').value.trim();let rows=[['Họ tên',name],[],['Giá trị','Tên giá trị','Tôi - Chấp nhận','Không phải tôi - Từ chối','Hệ số','Không quan tâm']];[2,3,4,5,6,7].forEach(l=>{let s=score(l);rows.push([l,NAMES[l],s.toi,s.not,s.factor,s.neutral])});rows.push([],['Bức tranh lớn','Công thức','Tôi','Không phải tôi']);[['Nhóm',[2,4,6]],['Cá nhân',[3,5,7]],['Nông nghiệp',[2,3]],['Công nghiệp',[4,5]],['Thông tin',[6,7]]].forEach(([n,ls])=>rows.push([n,ls.join(' + '),aggregate(ls,'toi'),aggregate(ls,'not')]));let csv='\ufeff'+rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');let blob=new Blob([csv],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Bang_tong_hop_He_thong_Gia_tri_Coaching.csv';a.click();URL.revokeObjectURL(url);}
+function resetAll(){if(!confirm('Bạn có chắc muốn xóa toàn bộ câu trả lời?'))return;Object.keys(answers).forEach(k=>answers[k]='');document.getElementById('client').value='';current=2;refreshAll();}
+document.getElementById('prev').onclick=()=>setLevel(current-1);document.getElementById('next').onclick=()=>setLevel(current+1);refreshAll();
+</script></main></body></html>

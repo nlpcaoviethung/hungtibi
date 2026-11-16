@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="vi"><head>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bản đồ giải mã năng lượng ngày sinh</title>
+<style>
+:root{--blue:#1649a5;--cyan:#11c4e6;--red:#FF1744;--gold:#D4B87B;--ink:#172033;--muted:#65748b;--line:#d9e1ec;--bg:#f3f6fb;--cream:#fff8e5}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink)}.wrap{max-width:1360px;margin:18px auto;padding:0 14px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}.brand{font-size:21px;font-weight:850;color:var(--blue)}.sub{font-size:12px;color:var(--muted)}#currentAge{color:#FF1744;font-weight:850}.tag{background:#e3f8fc;color:#087b97;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700}.panel{background:white;border:1px solid var(--line);border-radius:10px;box-shadow:0 3px 15px #203b6510}.form{display:grid;grid-template-columns:2fr 1fr auto;gap:12px;align-items:end;padding:14px;margin-bottom:14px}.field label{display:block;font-size:11px;color:var(--muted);font-weight:800;margin-bottom:5px}.field input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font:inherit}.btn{border:0;border-radius:7px;padding:11px 16px;background:var(--blue);color:white;font:inherit;font-weight:800;line-height:1.5;cursor:pointer;letter-spacing:0}.layout{display:grid;grid-template-columns:32% 1fr;gap:14px}.layout[hidden]{display:none}.left,.right{display:flex;flex-direction:column;gap:14px;min-width:0}.profile{text-align:center;padding:18px}.eyebrow{font-size:12px;font-weight:800;color:#34445e}.circle{margin:12px auto;width:132px;height:132px;border:5px double #D4B87B;outline:3px dotted #D4B87B;outline-offset:4px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:48px;color:#FF1744;font-weight:750}.name{font-size:21px;color:var(--blue);font-weight:850;overflow-wrap:anywhere}.meta{color:#3155a4}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:16px}.stat{background:#f2f7ff;border-radius:7px;padding:9px 4px}.stat b{display:block;color:var(--blue);font-size:18px}.stat span{font-size:10px;color:var(--muted)}.section{padding:13px}.sectionhead{display:flex;justify-content:space-between;align-items:center;font-weight:850;gap:8px;margin-bottom:10px}.grid9{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.cell{min-height:65px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:3px;padding:5px;background:#dff7fb}.cell.empty{background:#fff;color:#9aa5b5}.num{font-size:18px;font-weight:850;color:#174ca3;letter-spacing:1px;overflow-wrap:anywhere}.cell small{width:100%;text-align:center;font-size:10px;color:#64748b}.arrows{font-size:12px;margin-top:9px}.arrowline{padding:4px 0}.peaks{width:100%;overflow:hidden}.pinnacle-svg{display:block;width:100%;height:auto;max-width:680px;margin:0 auto}.pinnacle-svg .pyramid-fill{fill:#edc7ae}.pinnacle-svg .facet-left{fill:#f8eee8;opacity:.88}.pinnacle-svg .facet-center{fill:#f2d8c8;opacity:.82}.pinnacle-svg .facet-right{fill:#f4e0d4;opacity:.9}.pinnacle-svg .pyramid-lines{stroke:#fff;stroke-width:4;fill:none;stroke-linejoin:round}.pinnacle-svg .pyramid-node{fill:#fff;stroke:#e8a17c;stroke-width:1.1}.pinnacle-svg .base-node-white{fill:#fff;stroke:#e8a17c;stroke-width:1.1}.pinnacle-svg .pyramid-number{fill:#FF1744;font-size:29px;font-weight:850;text-anchor:middle;dominant-baseline:middle}.pinnacle-svg .pinnacle-click{cursor:pointer;pointer-events:all}.pinnacle-svg .pinnacle-click:focus{outline:none;filter:drop-shadow(0 0 3px #FF1744)}.pinnacle-svg .base-number{fill:#1649a5;font-size:27px;font-weight:850;text-anchor:middle;dominant-baseline:middle}.pinnacle-svg .range-text{font-size:14px;font-weight:700;text-anchor:middle}.pinnacle-svg .range-number{fill:#FF1744;font-size:14px;font-weight:750}.pinnacle-svg .range-age{fill:#89939d;font-size:13px;font-weight:650}.pinnacle-svg .range-year{fill:#1649a5;font-size:14px;font-weight:750}.pinnacle-svg .base-label{fill:#53606c;font-size:13px;font-weight:750;text-anchor:middle}.bars{display:grid;gap:4px;margin-top:10px}.bar{padding:8px 10px;text-align:right;font-size:12px;font-weight:750}.red{background:var(--red);color:white}.cyan{background:var(--cyan);color:#064e63}.gold{background:var(--gold);color:#D4B87B}.cream{background:var(--cream);color:#D4B87B;border:1px solid #f0e7cd}
+
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.tab{border:1px solid #a9b4c4;border-radius:6px;background:white;padding:8px 10px;color:#53647a;cursor:pointer;font:inherit;font-size:13px}.tab.active{background:var(--blue);color:white;border-color:var(--blue)}.detail{border:1px solid var(--line);border-radius:8px;padding:14px;min-height:155px}.numtag{display:inline-block;border-radius:18px;background:#e5f7fb;padding:4px 10px;font-size:12px;color:#08799a;font-weight:800}.detail h3{margin:8px 0;font-size:18px}.detail p{margin:7px 0}.question{display:none;margin-top:10px;padding:10px 12px;border-left:3px solid var(--cyan);background:#f6fafc;border-radius:0 6px 6px 0}.notice{font-size:11px;color:#68768b;margin-top:12px}.chart-note{font-size:12px;color:#526176;line-height:1.55;margin:10px 0 0}.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}.metric-card{border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center;background:#f8fbff}.metric-card b{display:block;font-size:22px;color:var(--blue)}.metric-card span{font-size:11px;color:var(--muted)}.footer{text-align:center;color:#6b778a;font-size:11px;padding:15px}.pill{display:inline-block;border:1px solid var(--line);border-radius:20px;padding:3px 8px;font-size:11px;color:var(--muted)}@media(max-width:850px){.layout{grid-template-columns:1fr}.form{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.pinnacle-svg{max-width:100%}.pinnacle-svg .range-text{font-size:13px}.pinnacle-svg .range-number{font-size:13px;fill:#FF1744}.pinnacle-svg .range-year{font-size:13px}.circle{width:115px;height:115px;font-size:42px}}
+.muted-inline{font-size:.82em;font-weight:400;color:#8190a5;}
+.muted-inline{font-size:.82em;font-weight:400;color:#8190a5;}
+
+.insight-label{color:#1769c2;font-weight:700}
+
+
+.offer-box{margin-top:14px;padding:15px 16px;background:linear-gradient(135deg,#D4B87B 0%,#D4B87B 100%);border:2px solid #D4B87B;border-radius:11px;color:#17233b;font-size:14px;line-height:1.7;box-shadow:0 3px 12px rgba(25,35,59,.12)}
+.offer-box p{margin:3px 0}
+.offer-box strong{color:#17233b;font-size:15px}.offer-box p strong{color:#FF1744}.offer-box .offer-contact{margin-top:9px;padding-top:8px;border-top:1px solid rgba(23,35,59,.2);color:#17233b}.offer-box .offer-contact strong{color:#D4B87B;font-size:14px}
+.donation-box{margin:14px auto 0;padding-top:12px;border-top:1px solid var(--line);max-width:720px;line-height:1.7}
+.donation-box p{margin:5px 0}
+
+
+.donation-layout{display:block;max-width:720px;margin:0 auto;text-align:left}
+.donation-box{width:100%;min-width:0;text-align:left}
+.donation-qr{width:170px;max-width:45%;margin:8px 0 10px}
+.donation-qr img{display:block;width:100%;height:auto;border:0;border-radius:0;box-shadow:none}
+@media(max-width:600px){.donation-layout{width:100%}.donation-box{width:100%}.donation-qr{width:160px;max-width:65%}}
+
+[hidden]{display:none!important}
+
+.donation-details{display:flex;align-items:center;gap:22px;margin-top:8px}
+.donation-qr{width:170px;max-width:42%;margin:0;flex:0 0 170px}
+.donation-bank{line-height:1.8;text-align:left}
+.donation-bank p{margin:0}
+@media(max-width:600px){.donation-details{gap:14px;align-items:center}.donation-qr{width:135px;flex:0 0 135px;max-width:42%}.donation-bank{font-size:12px}}
+
+.donate-highlight{color:#FF1744;font-weight:400}
+.date-hint{display:block;margin-top:5px;color:#65748b;font-size:11px}
+
+@media screen {
+ :root{--hio-navy:#13293d;--hio-navy2:#1c3b52;--hio-panel:#1b354a;--hio-panel2:#24465d;--hio-gold:#D4B87B;--hio-gold2:#D4B87B;--hio-cream:#fff7ea;--hio-text:#fff7ea;--hio-muted:#b9c8d0;--hio-line:#35566b;--hio-bg:#13293d;--navy:#13293d;--navy2:#1c3b52;--blue:#D4B87B;--gold:#D4B87B;--gold2:#D4B87B;--cream:#1c3b52;--bg:#13293d;--ink:#fff7ea;--muted:#b9c8d0;--line:#35566b;--white:#1b354a}
+ html,body{background:#13293d!important;color:#fff7ea!important}
+ body{font-family:'Be Vietnam Pro','Chakra Petch',system-ui,sans-serif!important}
+ h1,h2,h3,h4,.brand,.eyebrow,.sectionhead,.metric b,.type,.name{font-family:'Chakra Petch','Be Vietnam Pro',system-ui,sans-serif!important}
+ header,.top,.hero{background:linear-gradient(135deg,#13293d 0%,#1c3b52 100%)!important;color:#fff7ea!important;border-color:#35566b!important}
+ header p,.sub,.eyebrow,.small,.hint,.note,.notice,.muted,.meta,.legend,.scale,.footer,.legal,.pdf-hint{color:#b9c8d0!important}
+ .panel,.card,.metric,.section,.profile,.quiz,.results,.result,.detail,.metric-card,.analysis-card,.source-section,.score,.resultbox,.forced,.question-panel,.mini-radar-card,.inline-mini-radar,.area-content,.full-profile,.deep-grid>div,.insight,.summary,.profile-lead,.source-text,.deep-block,.offer-box,.donation-box{background:#1b354a!important;color:#fff7ea!important;border-color:#35566b!important;box-shadow:0 8px 24px rgba(0,0,0,.16)!important}
+ .panel h2,.panel h3,.card h2,.card h3,.analysis h3,.analysis-card h4,.source-section h4,.detail-heading h2,.mini-radar-title,.mini-radar-heading,.area-name,.value-cell b,.group-label b,.resultbox strong,.score,.metric strong,.dim b,.type{color:#fff7ea!important}
+ p,li,label,span,small,td,.q-text,.statement,.career-points,.analysis-card p,.analysis-card ul,.source-section p,.source-text,.value-cell span,.group-label span{color:inherit}
+ .muted,.small,.hint,.notice,.qnum,.q-number,.score-scale,.source-note,.chart-note,.date-hint{color:#b9c8d0!important}
+ input:not([type=radio]):not([type=checkbox]):not([type=range]),select,textarea,.q-number,.field input{background:#102638!important;color:#fff7ea!important;border:1px solid #45647a!important}
+ input::placeholder,textarea::placeholder{color:#9eb0bb!important}
+ input[type=radio],input[type=checkbox],input[type=range]{accent-color:#D4B87B!important}
+ button,.btn,.primary,.tab.active,.tabs button.active{background:#D4B87B!important;color:#13293d!important;border-color:#D4B87B!important}
+ button:hover,.btn:hover,.primary:hover{background:#D4B87B!important;color:#13293d!important}
+ .secondary,.tab,.tabs button{background:#24465d!important;color:#fff7ea!important;border:1px solid #45647a!important}
+ .option,.choice,.source-traits li,.source-careers li,.dim,.stat,.tag,.pill,.numtag,.detail,.resultbox,.score,.forced,.full-profile summary,.source-section,.question,.q-list,.area-content,.area-content>*,details.area,summary{background:#1c3b52!important;color:#fff7ea!important;border-color:#35566b!important}
+ .option.selected,.choice:has(input:checked),.tab.active{background:#24465d!important;border-color:#D4B87B!important}
+ .progress,.progress-wrap,.progressline,.track,.bartrack,.bar{background:#35566b!important}
+ .progress>span,.progressfill,.barfill,.leftbar,.bar i{background:#D4B87B!important}
+ .winner,.qnum,.letter,.numtag,.insight-label,.score-value,.rank-next{color:#D4B87B!important}
+ table th,th{background:#24465d!important;color:#fff7ea!important}
+ table td,table th{border-color:#35566b!important}
+ .gridline,.axis{stroke:#45647a!important}
+ .chart-label,.mini-label{fill:#d5dfe5!important}
+ .chart-scale{fill:#9eb0bb!important}
+ .radar-dot,.mini-dot{fill:#D4B87B!important;stroke:#13293d!important}
+ .radar-fill,.mini-fill{fill:rgba(212,184,123,.25)!important;stroke:#D4B87B!important}
+ a{color:#D4B87B}
+ .offer-box{background:linear-gradient(135deg,#24465d,#1c3b52)!important;color:#fff7ea!important;border:1px solid #D4B87B!important}
+ .offer-box strong,.offer-box p strong,.offer-box .offer-contact strong{color:#D4B87B!important}
+ .offer-box .offer-contact{color:#fff7ea!important;border-color:#45647a!important}
+ .donate-highlight{color:#D4B87B!important}
+}
+
+@media screen{
+ .cell{background:#24465d!important;color:#fff7ea!important;border-color:#45647a!important}
+ .cell.empty{background:#13293d!important;color:#9eb0bb!important}
+ .num,.pinnacle-svg .base-number,.pinnacle-svg .range-year{fill:#D4B87B!important;color:#D4B87B!important}
+ .pinnacle-svg .pyramid-number,.pinnacle-svg .range-number{fill:#D4B87B!important}
+ .pinnacle-svg .pyramid-fill{fill:#24465d!important}.pinnacle-svg .facet-left{fill:#1c3b52!important}.pinnacle-svg .facet-center{fill:#24465d!important}.pinnacle-svg .facet-right{fill:#2b4b60!important}
+ .pinnacle-svg .pyramid-lines{stroke:#45647a!important}.pinnacle-svg .pyramid-node,.pinnacle-svg .base-node-white{fill:#1b354a!important;stroke:#D4B87B!important}
+ .pinnacle-svg .base-label,.pinnacle-svg .range-age{fill:#b9c8d0!important}
+ .circle{background:#1c3b52!important;border-color:#D4B87B!important;outline-color:#D4B87B!important;color:#D4B87B!important}
+ .stats .stat{background:#24465d!important}.stat b,.metric-card b{color:#D4B87B!important}
+ .question{background:#24465d!important;border-left-color:#D4B87B!important}
+ .red,.cyan,.gold,.cream{background:#24465d!important;color:#fff7ea!important;border:1px solid #45647a!important}
+ .insight-label{color:#D4B87B!important}
+ .donation-qr img{background:#fff!important}
+}
+
+/* ===== CVH TYPOGRAPHY SYSTEM · CONSISTENT ACROSS HUMAN INSIGHT OS ===== */
+:root{--font-body:"Be Vietnam Pro",sans-serif;--font-heading:"Chakra Petch","Be Vietnam Pro",sans-serif}
+html{font-size:16px}
+body,button,input,select,textarea{font-family:var(--font-body)!important;font-size:15px}
+h1,h2,h3,h4,h5,h6,.brand,.tool-name,.section-title,.sectionhead,.panel-title,.card-title,.question-title{font-family:var(--font-heading)!important}
+h1{font-size:clamp(32px,4.2vw,50px)!important;line-height:1.2!important;font-weight:700!important}
+h2{font-size:clamp(25px,3vw,32px)!important;line-height:1.3!important;font-weight:700!important}
+h3{font-size:clamp(20px,2.2vw,24px)!important;line-height:1.35!important;font-weight:650!important}
+h4{font-size:18px!important;line-height:1.4!important;font-weight:650!important}
+p,li,label,.description,.desc,.subtitle,.tool-desc,.section-desc{font-size:15px;line-height:1.65}
+small,.muted,.helper,.hint,.caption,.eyebrow,.section-kicker{font-size:13px}
+@media(max-width:640px){
+ body,button,input,select,textarea{font-size:14px}
+ h1{font-size:clamp(28px,7vw,36px)!important}
+ h2{font-size:24px!important}
+ h3{font-size:20px!important}
+ p,li,label,.description,.desc,.subtitle,.tool-desc,.section-desc{font-size:14px}
+}
+/* ===== END SHARED TYPOGRAPHY SYSTEM ===== */
+
+/* ===== NUMEROLOGY APPLICATION GUIDE ===== */
+.numerology-guide{margin:14px 0 20px;padding:22px 24px;background:#1c3b52;border:1px solid #35566b;border-radius:12px;color:#fff7ea;line-height:1.7}
+.numerology-guide[hidden]{display:none!important}
+.numerology-guide .guide-intro{font-size:15px;color:#d5dfe5}
+.numerology-guide .guide-intro p{margin:0 0 10px}
+.numerology-guide .guide-intro strong,.numerology-guide li strong{color:#D4B87B}
+.numerology-guide .guide-items{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.numerology-guide .guide-item{padding:16px 18px;border:1px solid #35566b;border-radius:10px;background:#132f45;min-width:0}
+.numerology-guide .guide-item h3{margin:0 0 10px;color:#D4B87B;font-size:18px!important;line-height:1.4!important}
+.numerology-guide .guide-item ul{margin:0;padding-left:20px}
+.numerology-guide .guide-item li{padding-left:2px;margin:0 0 9px;color:#d5dfe5;font-size:14px;line-height:1.65}
+.numerology-guide .guide-item li:last-child{margin-bottom:0}
+@media(max-width:850px){.numerology-guide{padding:17px}.numerology-guide .guide-items{grid-template-columns:1fr}.numerology-guide .guide-item{padding:14px}}
+/* ===== END NUMEROLOGY APPLICATION GUIDE ===== */
+
+
+/* ===== NUMEROLOGY PYRAMID VISUAL REFINEMENTS ===== */
+/* Giữ nhãn chỉ số chủ đạo theo màu vàng thương hiệu; chỉ số bên trong vòng tròn dùng đỏ tươi. */
+#results .profile .eyebrow{
+  color:#D4B87B!important;
+}
+#results .profile .circle{
+  background:#13293d!important;
+  color:#FF1744!important;
+}
+
+/* Số tại bốn đỉnh kim tự tháp giữ màu đỏ tươi. */
+#results .pinnacle-svg .pyramid-number{
+  fill:#FF1744!important;
+}
+/* Ba con số ngày/tháng/năm sinh và nhãn chân đế dùng màu vàng hệ thống. */
+#results .pinnacle-svg .base-number{
+  fill:#D4B87B!important;
+}
+#results .pinnacle-svg .base-label{
+  fill:#b9c8d0!important;
+}
+/* Tuổi hiện tại được nhấn bằng màu đỏ tươi. */
+#results #currentAge{
+  color:#FF1744!important;
+}
+/* Các vùng bên trong kim tự tháp để trong suốt, đồng nhất với nền ô chứa. */
+#results .pinnacle-svg .pyramid-fill,
+#results .pinnacle-svg .facet-left,
+#results .pinnacle-svg .facet-center,
+#results .pinnacle-svg .facet-right{
+  fill:transparent!important;
+  opacity:0!important;
+}
+/* Nét khung giữ màu viền hệ thống, độ dày mảnh. */
+#results .pinnacle-svg .pyramid-lines{
+  stroke:#35566b!important;
+  stroke-width:2.4!important;
+}
+#results .pinnacle-svg .pyramid-node,
+#results .pinnacle-svg .base-node-white{
+  fill:#13293d!important;
+  stroke:#D4B87B!important;
+}
+/* Nhãn chân đế giữ kiểu chữ thường, không bôi đậm và nhỏ hơn 20%. */
+#results .pinnacle-svg .base-label{
+  font-size:10.4px!important;
+  font-weight:400!important;
+  text-transform:none!important;
+}
+/* ===== END NUMEROLOGY PYRAMID VISUAL REFINEMENTS ===== */
+
+</style>
+<style id="hios-transparent-tool-title">
+/* HIOs: title area sits directly on the page background */
+@media screen {
+  header, .top, .topline {
+    background: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  header { padding: 14px 0 16px !important; }
+  .top { padding: 0 !important; }
+  .topline { padding: 0 !important; }
+}
+</style>
+</head><body><main class="wrap"><div class="top"><div><div class="brand">BẢN ĐỒ GIẢI MÃ NĂNG LƯỢNG NGÀY SINH</div></div><div class="tag">Xây dựng dựa trên · Thần số học <strong>Pythagoras</strong></div></div>
+<form class="panel form" id="form"><div class="field"><label for="fullname">HỌ VÀ TÊN (theo giấy khai sinh hoặc CCCD)</label><input id="fullname" value="" placeholder="Nhập họ và tên" required></div><div class="field"><label for="dob">NGÀY SINH DƯƠNG LỊCH</label><input id="dob" type="text" inputmode="numeric" autocomplete="bday" maxlength="20" placeholder="Nhập ngày tháng năm (VD: 15081990)" aria-describedby="dobHint" required></div><button class="btn" id="createMap" type="button">Tạo bản đồ</button><div id="formMessage" role="status" aria-live="polite" style="grid-column:1/-1;font-size:12px;color:#65748b"></div></form>
+
+<section class="panel numerology-guide" id="numerologyGuide" aria-label="Ứng dụng của Thần số học">
+  <div class="guide-intro">
+    <p>Trong thực tế, <strong>Thần số học được ứng dụng chủ yếu làm công cụ tham chiếu tâm lý để tự nhận thức, định hướng phát triển cá nhân và tối ưu hóa các mối quan hệ</strong>. Thay vì dùng để tiên tri tương lai chính xác tuyệt đối, người thực hành hiện đại sử dụng các chỉ số này như một bản đồ gợi ý để ra quyết định.</p>
+    <p>Dưới đây là 5 ứng dụng cụ thể và phổ biến nhất của Thần số học trong đời sống:</p>
+  </div>
+  <div class="guide-items">
+    <article class="guide-item">
+      <h3>1. Thấu hiểu và phát triển bản thân</h3>
+      <ul>
+        <li><strong>Nhận diện điểm mạnh và điểm mù:</strong> Các chỉ số giúp gọi tên những xu hướng tính cách bẩm sinh (ví dụ: người số 4 mạnh về quy trình nhưng dễ cứng nhắc; người số 5 linh hoạt nhưng dễ thiếu kiên nhẫn). Từ đó, cá nhân biết cách phát huy thế mạnh và tiết chế khuyết điểm.</li>
+        <li><strong>Giải mã mâu thuẫn nội tâm:</strong> Thông qua sự đối chiếu giữa <strong>Chỉ số Đường đời</strong> (hành động bên ngoài) và <strong>Chỉ số Linh hồn</strong> (khao khát bên trong), người dùng hiểu được lý do tại sao đôi khi họ cảm thấy chênh vênh dù đang làm đúng chuyên môn.</li>
+      </ul>
+    </article>
+    <article class="guide-item">
+      <h3>2. Định hướng nghề nghiệp và quản trị nhân sự</h3>
+      <ul>
+        <li><strong>Lựa chọn môi trường làm việc:</strong> Dựa vào năng lượng của các con số để chọn tính chất công việc phù hợp. Ví dụ, nhóm số 1, 8 thường hợp với vai trò quản lý hoặc kinh doanh độc lập; nhóm số 3 hợp với truyền thông, nghệ thuật; nhóm số 7 hợp với nghiên cứu chuyên sâu, phân tích dữ liệu.</li>
+        <li><strong>Phân công nhân sự trong đội nhóm:</strong> Một số nhà quản lý sử dụng biểu đồ ngày sinh để nhìn ra năng lực bổ trợ của từng thành viên, từ đó sắp xếp người giỏi sáng tạo (số 3) đi cùng người giỏi thực thi, chi tiết (số 4).</li>
+      </ul>
+    </article>
+    <article class="guide-item">
+      <h3>3. Cải thiện giao tiếp và mối quan hệ</h3>
+      <ul>
+        <li><strong>Giảm bớt xung đột gia đình và tình cảm:</strong> Hiểu được "ngôn ngữ" và nhu cầu cốt lõi của người khác giúp bạn bao dung hơn. Ví dụ, hiểu rằng người mang số 7 cần không gian riêng tư để nạp năng lượng sẽ giúp đối phương không hiểu lầm là họ đang lạnh nhạt.</li>
+        <li><strong>Định hướng giáo dục con cái:</strong> Phụ huynh dùng thần số học để quan sát thiên hướng tự nhiên của trẻ (trẻ thích vận động trải nghiệm hay thích quan sát tĩnh lặng), tránh áp đặt phương pháp học tập rập khuôn.</li>
+      </ul>
+    </article>
+    <article class="guide-item">
+      <h3>4. Lập kế hoạch theo chu kỳ thời gian (Năm cá nhân)</h3>
+      <ul>
+        <li><strong>Xác định nhịp điệu hành động:</strong> Thần số học chia cuộc đời thành các chu kỳ 9 năm lặp lại, mỗi năm mang một chủ đề riêng.</li>
+        <li><strong>Quản trị kỳ vọng:</strong> Người thực hành dựa vào <strong>Chỉ số Năm cá nhân</strong> để điều chỉnh mục tiêu. Chẳng hạn, năm số 1 thường được khuyên nên khởi sự dự án mới, trong khi năm số 4 tập trung củng cố nền tảng, còn năm số 7 ưu tiên học tập và chiêm nghiệm thay vì mở rộng đầu tư mạo hiểm.</li>
+      </ul>
+    </article>
+    <article class="guide-item">
+      <h3>5. Đặt tên thương hiệu hoặc đặt tên cho con</h3>
+      <ul>
+        <li><strong>Cân bằng năng lượng chữ cái:</strong> Vì mỗi chữ cái tương ứng với một con số, nhiều người ứng dụng nguyên tắc quy đổi này để đặt tên con hoặc tên doanh nghiệp với mong muốn bổ sung những yếu tố còn thiếu trong biểu đồ ngày sinh gốc.</li>
+      </ul>
+    </article>
+  </div>
+</section>
+
+<div class="layout" id="results" hidden>
+<section class="left"><div class="panel profile"><div class="eyebrow">SỐ CHỦ ĐẠO - CHỈ SỐ QUAN TRỌNG NHẤT</div><div class="circle" id="life">1</div><div class="name" id="displayName">CAO VIET HUNG</div><div class="meta" id="displayDob">13/01/1994</div><div class="stats"><div class="stat"><b id="universalYear">1</b><span>Năm thế giới</span></div><div class="stat"><b id="personalYear">5</b><span>Năm cá nhân</span></div><div class="stat"><b id="personalMonth">6</b><span>Tháng cá nhân</span></div></div></div>
+<div class="panel section"><div class="sectionhead">BIỂU ĐỒ NGÀY SINH <span class="pill">Số 1–9</span></div><div class="grid9" id="grid"></div></div><div class="panel section"><div class="sectionhead">BIỂU ĐỒ TÊN <span class="pill">Số 1–9</span></div><div class="grid9" id="nameGrid"></div></div><div class="panel section"><div class="sectionhead">BIỂU ĐỒ TỔNG HỢP <span class="pill">Ngày sinh + Tên</span></div><div class="grid9" id="combinedGrid"></div><div class="offer-box"><p>Nhận bản PDF xâu chuỗi các chỉ số để tìm ra hướng đi cuộc đời: <strong>99k</strong></p><p>60 phút Zoom đặt câu hỏi + PDF: <strong>199k</strong></p><p class="offer-contact"><strong>Liên hệ: <a href="https://zalo.me/0977683282" target="_blank" rel="noopener noreferrer">Zalo</a> · <a href="https://t.me/+84977683282" target="_blank" rel="noopener noreferrer">Telegram</a></strong></p></div></div></section>
+<section class="right"><div class="panel section"><div class="sectionhead">BỐN CHẶNG ĐƯỜNG ĐỜI <span class="sub" id="currentAge">Tuổi hiện tại</span></div><p class="chart-note">Bấm vào từng đỉnh để xem chi tiết.</p><div class="peaks" id="peaks"></div></div><div class="panel section"><div class="sectionhead">KHÁM PHÁ CÁC CHỈ SỐ <span class="sub">Chọn từng nút để xem</span></div><div class="tabs" id="tabs"></div><div class="detail" id="detail"></div></div></section></div></main>
+<script>
+const letterMap={A:1,J:1,S:1,B:2,K:2,T:2,C:3,L:3,U:3,D:4,M:4,V:4,E:5,N:5,W:5,F:6,O:6,X:6,G:7,P:7,Y:7,H:8,Q:8,Z:8,I:9,R:9};
+const info={
+'Chủ đạo':['Số chủ đạo','Chủ đề trung tâm để bạn suy ngẫm về cách mình chủ động lựa chọn, hành động và phát triển trong cuộc sống.','Trong những trải nghiệm khác nhau, cách bạn lựa chọn và phản ứng nào thường lặp lại?'],
+'Ngày sinh':['Con số ngày sinh','Một góc nhìn bổ sung để suy ngẫm về những khuynh hướng và cách thể hiện bản thân mà bạn có thể tự quan sát.','Những kỹ năng nào bạn thường thấy mình sử dụng khá tự nhiên?'],
+'Biểu đồ':['Biểu đồ ngày sinh','Bản đồ trực quan các chữ số xuất hiện và vắng mặt, dùng để khám phá những chủ đề phát triển cá nhân.','Bạn nhận ra điều gì từ biểu đồ này? Điều gì chưa khớp với trải nghiệm thật của bạn?'],
+'Bốn đỉnh':['Bốn đỉnh cao cuộc đời','Mỗi đỉnh gồm một con số và một giai đoạn tuổi theo phương pháp kim tự tháp. Phần diễn giải dưới đây dùng con số như chủ đề suy ngẫm, không phải dự báo chắc chắn về sự kiện tương lai.','Trong giai đoạn này, bạn muốn phát triển điều gì và có thể chủ động làm gì?'],
+'Đỉnh 1':['Đỉnh 1 — Giai đoạn đầu','Đỉnh đầu thường được xem như chủ đề để suy ngẫm về giai đoạn nền tảng và những trải nghiệm ban đầu của cuộc đời. Hãy đối chiếu với hoàn cảnh, lựa chọn và trải nghiệm thật của mình.','Những trải nghiệm nào đã góp phần hình thành cách bạn nhìn nhận bản thân?'],
+'Đỉnh 2':['Đỉnh 2 — Giai đoạn phát triển tiếp theo','Đỉnh thứ hai là một chủ đề suy ngẫm cho giai đoạn tiếp theo, khi bạn có thể xem xét cách mình xây dựng quan hệ, kỹ năng và hướng đi cá nhân.','Bạn muốn tiếp tục phát huy điều gì, và điều gì cần thay đổi trong giai đoạn này?'],
+'Đỉnh 3':['Đỉnh 3 — Giai đoạn trưởng thành sau đó','Đỉnh thứ ba có thể được dùng để suy ngẫm về cách bạn vận dụng kinh nghiệm, điều chỉnh ưu tiên và lựa chọn điều có ý nghĩa với mình.','Kinh nghiệm đã tích lũy giúp bạn đưa ra lựa chọn nào khác trước?'],
+'Đỉnh 4':['Đỉnh 4 — Giai đoạn về sau','Đỉnh thứ tư là một chủ đề nhìn lại và định hướng cho giai đoạn về sau. Không nên hiểu đây là lời tiên đoán; giá trị của nó nằm ở việc giúp bạn đặt câu hỏi về lựa chọn và mục tiêu.','Bạn muốn duy trì, đóng góp hoặc xây dựng điều gì trong những năm tới?'],
+'Sứ mệnh':['Sứ mệnh','Gợi mở suy ngẫm về cách bạn muốn thể hiện năng lực, đóng góp và tạo ra giá trị cho người khác. Đây là chất liệu tự khám phá, không phải kết luận cố định về sứ mệnh của bạn.','Điều bạn muốn đóng góp hoặc tạo ra cho người khác là gì? Tên gọi này có phản ánh cách bạn muốn thể hiện bản thân không?'],
+'Nội tâm':['Nội tâm','Gợi mở suy ngẫm về những điều có ý nghĩa sâu sắc với bạn, các giá trị bạn trân trọng và điều thúc đẩy lựa chọn của mình.','Điều gì thực sự quan trọng với bạn, kể cả khi người khác không nhìn thấy?'],
+'Trưởng thành':['Số trưởng thành','Chỉ số trưởng thành được diễn giải như sự kết hợp giữa Số chủ đạo và Sứ mệnh, gợi ý những phẩm chất và hướng phát triển có thể được nuôi dưỡng theo thời gian. Đây không phải dự báo chắc chắn về độ tuổi hay thành tựu.','Bạn muốn phát triển phẩm chất nào trong giai đoạn tiếp theo?'],
+'Năm cá nhân':['Năm cá nhân','Một chủ đề để bạn lựa chọn trọng tâm phát triển trong năm nay; không phải dự báo sự kiện.','Trong năm nay, bạn muốn dành sự chú ý cho lĩnh vực nào?'],
+'Tháng cá nhân':['Tháng cá nhân','Một lời nhắc để xác định trọng tâm và hành động nhỏ mà bạn muốn ưu tiên trong tháng.','Một bước nhỏ nào sẽ giúp tháng này có ý nghĩa hơn với bạn?']};
+info['Biểu đồ ngày sinh']=info['Biểu đồ'];
+info['Ngày cá nhân']=['Ngày cá nhân','Một chủ đề gợi ý để bạn chọn thái độ hoặc hành động có ý thức trong ngày hôm nay. Hãy dùng như lời nhắc tự phản tư, không phải dự báo.','Hôm nay, hành động cụ thể nào sẽ giúp bạn tiến gần hơn tới điều quan trọng?'];
+info['Bốn đỉnh cao cuộc đời']=info['Bốn đỉnh'];
+function sumDigits(v){return String(v).replace(/\D/g,'').split('').reduce((a,c)=>a+Number(c),0)}
+function reduce(n,keepMaster=false){n=Number(n);while(n>9&&!(keepMaster&&[11,22,33].includes(n)))n=sumDigits(n);return n}
+function reduceLife(n){while(n>9)n=sumDigits(n);return n}
+// Số chủ đạo: giữ các số bậc thầy 11/22/33 và giữ 10 theo quy ước của công cụ.
+function reduceLifeKeepMaster(n){
+  n=Number(n);
+  while(n>9 && ![10,11,22,33].includes(n)) n=sumDigits(n);
+  return n;
+}
+function lifePathDisplay(n){
+  // Hiển thị số bậc thầy kèm nền tảng rút gọn, ví dụ 11/2.
+  if([11,22,33].includes(Number(n))) return `${n}/${reduceLife(n)}`;
+  return String(n);
+}
+let chartDecode={counts:{},digits:[]};
+function normalizeName(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[Đđ]/g,'D').toUpperCase().replace(/[^A-Z ]/g,'').replace(/\s+/g,' ').trim()}
+function nameNumbers(name,kind='all'){let clean=normalizeName(name).replace(/ /g,'');const vowels='AEIOU';return [...clean].reduce((a,c)=>a+((kind==='all'||(kind==='vowel'&&vowels.includes(c))||(kind==='consonant'&&!vowels.includes(c)))?(letterMap[c]||0):0),0)}
+// Theo sách: trong tiếng Việt, chữ Y được tính là nguyên âm. Giữ 10 và 11; 22 được ghi riêng là 22/4.
+function reduceNameMetric(n,allow22=true){n=Number(n);while(n>11&&!(allow22&&n===22))n=sumDigits(n);return n}
+function displayNameMetric(n){return Number(n)===22?'22/4':String(n)}
+function axisOf(n){n=Number(n);if(n===22)return 'Thể chất và Tinh thần';if([4,7,10].includes(n))return 'Thể chất';if([2,5,8,11].includes(n))return 'Tinh thần';if([3,6,9].includes(n))return 'Trí não';if(n===1)return 'Biểu đạt cá nhân';return 'Chưa xác định'}
+
+
+const soulObserve={
+1:'Bạn có đang dành đủ không gian và thời gian cho bản thân, sự tự do và nhu cầu sáng tạo không?',
+2:'Bạn có đang duy trì sự hài hòa, công bằng trong các mối quan hệ và lắng nghe trực giác của mình không?',
+3:'Khi đánh giá một người hoặc tình huống, bạn đang kết hợp cảm nhận với suy nghĩ hay vội kết luận?',
+4:'Bạn có đang quá bám vào nguyên tắc, truyền thống hoặc kìm nén cảm xúc trước những thay đổi không?',
+5:'Bạn có đang cho phép mình cảm nhận và bộc lộ cảm xúc, hay đang tự hạn chế vì sợ không được chấp nhận?',
+6:'Tình yêu thương và sự sáng tạo đang nuôi dưỡng bạn, hay nỗi lo đang khiến bạn dễ chán nản?',
+7:'Bạn có dễ hỗ trợ người khác nhưng lại khó tiếp nhận sự hỗ trợ từ họ không?',
+8:'Sự độc lập của bạn đang giúp bạn tự chủ hay khiến bạn xa cách cộng đồng?',
+9:'Lý tưởng và trách nhiệm cộng đồng của bạn đang phục vụ lợi ích chung hay đôi khi bị cái tôi chi phối?',
+10:'Bạn đang sử dụng trực giác và những cảm nhận tinh tế một cách tỉnh táo, khôn ngoan và đúng mực như thế nào?',
+11:'Bạn có nhận ra và nuôi dưỡng trực giác, lòng trắc ẩn cũng như khả năng thấu cảm của mình không?'
+};
+const soulApply={
+1:'Chủ động dành thời gian riêng để nghỉ ngơi và chọn một hình thức sáng tạo phù hợp để biểu đạt bản thân.',
+2:'Ưu tiên cách ứng xử công bằng, tìm tiếng nói chung và tạo sự hài hòa trong các mối quan hệ.',
+3:'Vận dụng khả năng quan sát và đánh giá con người, tình huống trong công việc chuyên môn hoặc kinh doanh; đồng thời kiểm chứng nhận định bằng dữ kiện.',
+5:'Tìm môi trường và mối quan hệ an toàn để bộc lộ cảm xúc, đồng thời tôn trọng nhu cầu tự do và được chấp nhận.',
+6:'Đưa tình yêu thương và sáng tạo vào công việc, gia đình hoặc sở thích; chú ý điều chỉnh lo lắng trước khi nó làm suy giảm tinh thần.',
+7:'Thực hành cả hai chiều: hỗ trợ người khác và cởi mở đón nhận sự hỗ trợ từ họ.',
+8:'Giữ quyền tự chủ nhưng chủ động duy trì kết nối, hợp tác và hòa nhập với cộng đồng.',
+9:'Hướng năng lực và lý tưởng vào những đóng góp thiết thực, vô vụ lợi cho cộng đồng.',
+10:'Nếu quan tâm đến đời sống tinh thần hoặc trực giác, tiếp cận thận trọng, tỉnh táo và sử dụng những trải nghiệm ấy đúng mực.',
+11:'Rèn luyện khả năng lắng nghe, thấu cảm và dùng trực giác để hiểu người khác mà vẫn giữ sự cân bằng.'
+};
+const expressionObserve={
+1:'Bạn có làm việc tốt hơn khi tự chủ và được làm theo nhịp độ riêng không?',
+2:'Bạn có phát huy tốt hơn trong môi trường nhóm vui vẻ, thoải mái và có tổ chức không?',
+3:'Bạn có thường mang lại niềm vui, tiếng cười và năng lượng tích cực cho người xung quanh không?',
+4:'Bạn có thường chọn cách học qua thực hành, vận động, lắp ráp hoặc trực tiếp tạo ra sản phẩm không?',
+5:'Bạn có đang tự hạn chế cách biểu đạt vì ngại ngùng, sợ hiểu lầm hoặc môi trường quá gò bó không?',
+6:'Bạn có dành quá nhiều năng lượng cho gia đình đến mức chiều chuộng người thân mà bỏ qua nhu cầu thực sự của họ không?',
+7:'Bạn có thường muốn tự trải nghiệm, tự học và tự đạt thành tựu thay vì tiếp nhận hướng dẫn từ người khác không?',
+8:'Bạn có thể hiện cá tính độc lập mà vẫn tôn trọng sự khác biệt và duy trì hợp tác với người khác không?',
+9:'Bạn có đang quá nghiêm túc, ít dành chỗ cho niềm vui và sự thư giãn trong cuộc sống không?',
+10:'Bạn có đang nghiêng quá nhiều về vui vẻ, thoải mái mà xem nhẹ trách nhiệm và việc hoàn thành vai trò của mình không?',
+11:'Bạn có giữ được sự hài hòa cảm xúc và lan tỏa điều đó trong môi trường xung quanh không?',
+22:'Năng lực tổ chức của bạn đang phục vụ việc tạo giá trị hay đang khiến bạn quá tập trung vào tiền bạc và thương mại?'
+};
+const expressionApply={
+1:'Có thể bố trí những khoảng làm việc độc lập, mục tiêu cá nhân và nhịp độ phù hợp để phát huy sự tự chủ.',
+2:'Ưu tiên môi trường cộng tác tích cực, hoạt động nhóm có tổ chức và không khí làm việc thoải mái.',
+3:'Chủ động dùng sự nhanh nhẹn, hoạt bát để kết nối và tạo bầu không khí tích cực cho tập thể.',
+4:'Chọn những hoạt động thực hành như thể thao, xây dựng, lắp ráp hoặc sửa chữa để phát huy sự khéo léo.',
+5:'Tìm công việc linh hoạt và những người đồng hành dễ tương tác; luyện cách diễn đạt rõ ràng để hạn chế hiểu lầm.',
+6:'Cân bằng việc chăm lo gia đình với việc tìm hiểu nhu cầu thực sự của từng thành viên, tránh nuông chiều quá mức.',
+7:'Tạo cơ hội tự học, tự trải nghiệm và tự chịu trách nhiệm với kết quả; vẫn cởi mở với những bài học hữu ích từ người khác.',
+8:'Phát huy chính kiến và sự độc lập nhưng tránh khép mình trong tư duy cá nhân; duy trì tinh thần hợp tác.',
+9:'Chủ động dành chỗ cho niềm vui nhẹ nhàng, thư giãn và hoạt động giúp phục hồi năng lượng.',
+10:'Đặt mục tiêu và cam kết hoàn thành vai trò, đồng thời giữ sự linh hoạt và vui vẻ trong cách thực hiện.',
+11:'Thực hành điều hòa cảm xúc, tạo môi trường hài hòa và chia sẻ hiểu biết một cách xây dựng.',
+22:'Vận dụng khả năng tổ chức trong cả lĩnh vực kinh doanh lẫn hoạt động phi thương mại, thiện nguyện; giữ cân bằng để không bị cuốn vào việc kiếm tiền.'
+};
+function renderReflection(kind,n){ return ''; }
+
+const soulMeanings={
+1:'Có nhu cầu tự do biểu đạt bản thân, dành thời gian cho chính mình và thể hiện bản thân qua những hình thức sáng tạo hoặc nghệ thuật.',
+2:'Thường hướng đến sự cân bằng và hài hòa; có trực giác khá tốt, coi trọng sự tự nhiên, công bằng trong quan hệ và mong nhận lại sự công bằng.',
+3:'Có xu hướng kết hợp cảm nhận với suy nghĩ và đánh giá; thường có khả năng nhận định con người, tình huống, hữu ích trong kinh doanh và công việc chuyên môn.',
+4:'Nghiêng về thực tế, quan điểm truyền thống và nguyên tắc; thường kiểm soát cảm xúc, thận trọng với những vấn đề tinh thần, tình cảm và cuộc sống.',
+5:'Có cảm xúc sâu sắc, nhu cầu tự do và được chấp nhận; thường muốn bộc lộ cảm xúc mạnh mẽ trong những lĩnh vực mình quan tâm.',
+6:'Được thôi thúc bởi tình yêu thương và sáng tạo; muốn thể hiện bản thân sáng tạo trong công việc, gia đình hoặc sở thích. Cần chú ý khi lo lắng quá mức vì dễ chuyển thành tuyệt vọng, chán nản.',
+7:'Có xu hướng muốn hướng dẫn, hỗ trợ người khác nhưng lại muốn tự trải nghiệm cuộc sống; bài học là nhận ra sự hỗ trợ giữa người với người cần có tính tương hỗ.',
+8:'Coi trọng tính độc lập, thường không muốn làm theo những thói quen mà mình thấy vô lý; cần cân bằng cá tính riêng với khả năng hòa nhập cộng đồng.',
+9:'Khi tích cực, hướng sức lực vào việc cải thiện cuộc sống chung và trách nhiệm cộng đồng; khi tiêu cực, có thể trở nên tham vọng, vị kỷ. Sức mạnh này cần được sử dụng đúng mực và vô vụ lợi.',
+10:'Có độ linh hoạt trong nhận thức về các vấn đề siêu hình và nguồn lực tinh thần phong phú. Sách nhấn mạnh việc sử dụng những khả năng này một cách khôn ngoan, đúng mực để mở rộng nhận thức.',
+11:'Gắn với sức mạnh trực giác và lòng trắc ẩn; có thể tăng khả năng thấu cảm với cảm xúc của người khác.'
+};
+const expressionMeanings={
+1:'Thường thích hoạt động cá nhân hoặc làm việc một mình, muốn tự do làm việc theo nhịp độ riêng để đạt sự hài lòng và xây dựng sự tự tin.',
+2:'Thích làm việc nhóm trong môi trường vui vẻ, hoạt bát và thoải mái; có khả năng tận hưởng niềm vui từ những hoạt động có tổ chức.',
+3:'Thích mang niềm vui và tiếng cười đến cho người xung quanh; thường thể hiện vẻ thông minh, nhanh nhẹn, hoạt bát và có khả năng khuấy động không khí.',
+4:'Thiên về thực tế, khéo tay và thích hoạt động thể chất như thể thao, xây dựng, lắp ráp hoặc sửa chữa.',
+5:'Có nhu cầu tự do biểu đạt và thoát khỏi ràng buộc; đôi khi sự hiểu lầm hoặc ngại ngùng cản trở việc thể hiện. Phù hợp với môi trường linh hoạt và những mối quan hệ tương tác thoải mái.',
+6:'Có xu hướng dành nhiều năng lượng và tâm trí cho mái ấm; cần cân bằng giữa sự chiều chuộng và việc quan tâm đến nhu cầu thực sự của người thân.',
+7:'Thích làm việc độc lập, tự trải nghiệm và học hỏi theo cách riêng; thường tìm thấy sự thỏa mãn khi tự mình khám phá và đạt thành tựu.',
+8:'Khao khát thể hiện sự độc lập, thích tự làm và không ngại khác biệt; coi trọng phát triển bản thân thay vì chạy theo tư duy đám đông.',
+9:'Có xu hướng nghiêng về sự nghiêm túc, suy ngẫm, tư duy phân tích và lý tưởng sống; cần cân bằng bằng những niềm vui nhẹ nhàng để phục hồi năng lượng.',
+10:'Thường thiên về khía cạnh vui vẻ, nhẹ nhàng và có thể xem nhẹ tính nghiêm túc; thế mạnh là thích nghi với nhiều hoàn cảnh. Cần cân bằng hai mặt để hoàn thành vai trò của mình.',
+11:'Coi trọng sự hài hòa và cân bằng cảm xúc, tinh thần; có xu hướng lan tỏa sự hài hòa, kiểm soát cảm xúc và chia sẻ hiểu biết sâu sắc về cuộc sống.',
+22:'Có năng lực tổ chức, đặc biệt trong kinh doanh và thương mại; cần tránh quá tập trung vào kiếm tiền, đồng thời có thể vận dụng năng lực tổ chức cho các hoạt động cộng đồng, phi thương mại.'
+};
+function nameIndicatorMeaning(kind,n){
+ const map=kind==='soul'?soulMeanings:expressionMeanings;
+ return map[Number(n)]||'Sách không nêu phần giải nghĩa riêng cho con số này trong chỉ số đang xét.';
+}
+
+function countNameDigits(name){const counts={};for(const c of normalizeName(name).replace(/ /g,'')){const n=letterMap[c];if(n)counts[n]=(counts[n]||0)+1;}return counts}
+function chartArrows(counts){const lines=[['Mũi tên 1–2–3',[1,2,3]],['Mũi tên 4–5–6',[4,5,6]],['Mũi tên 7–8–9',[7,8,9]],['Mũi tên 1–4–7',[1,4,7]],['Mũi tên 2–5–8',[2,5,8]],['Mũi tên 3–6–9',[3,6,9]],['Mũi tên 1–5–9',[1,5,9]],['Mũi tên 3–5–7',[3,5,7]]];return lines.map(([label,ns])=>({label,full:ns.every(n=>counts[n]),missing:ns.filter(n=>!counts[n])}));}
+const numberMeaning={
+1:{title:'Chủ động và độc lập',strength:'Khuynh hướng chủ động bắt đầu, tự quyết định và muốn tìm con đường riêng. Khi được rèn luyện tốt, điều này có thể hỗ trợ khả năng đặt mục tiêu, chịu trách nhiệm và dẫn dắt một việc từ ý tưởng đến hành động.',watch:'Có thể cần chú ý xu hướng ôm việc, nóng vội hoặc khó tiếp nhận góc nhìn khác khi quá quyết tâm.',ask:'Khi nào sự chủ động giúp bạn tiến lên, và khi nào bạn nên dừng lại để lắng nghe? '},
+2:{title:'Hợp tác và tinh tế',strength:'Khuynh hướng để ý đến sắc thái cảm xúc, lắng nghe nhiều góc nhìn và tìm cách phối hợp. Khi được sử dụng cân bằng, sự tinh tế này có thể giúp xây dựng lòng tin, hòa giải khác biệt và làm việc cùng người khác.',watch:'Có thể cần chú ý sự do dự, nhạy cảm với phản hồi hoặc đặt nhu cầu của người khác lên trước mình.',ask:'Bạn có thể vừa tôn trọng người khác vừa nói rõ nhu cầu của bản thân như thế nào?'},
+3:{title:'Biểu đạt và sáng tạo',strength:'Khuynh hướng diễn đạt, kể chuyện, kết nối qua ngôn từ hoặc hình thức sáng tạo. Nếu được luyện tập và có môi trường phù hợp, khả năng này có thể giúp bạn chia sẻ ý tưởng, học hỏi qua trao đổi và truyền đạt điều mình hiểu.',watch:'Có thể cần chú ý phân tán sự chú ý, bắt đầu nhiều việc hoặc chưa theo đuổi đến cùng.',ask:'Ý tưởng nào đáng để bạn chọn và kiên trì hoàn thành trong giai đoạn này?'},
+4:{title:'Cấu trúc và bền bỉ',strength:'Khuynh hướng coi trọng nền tảng, trật tự và cách làm rõ ràng. Tính kiên trì, chú ý chi tiết và khả năng chia việc thành từng bước có thể hỗ trợ việc xây dựng quy trình ổn định và hoàn thành mục tiêu dài hạn.',watch:'Có thể cần chú ý sự cứng nhắc, quá thận trọng hoặc khó thích nghi khi kế hoạch thay đổi.',ask:'Quy trình nào đang hỗ trợ bạn, và điều gì cần linh hoạt hơn?'},
+5:{title:'Trải nghiệm và thích nghi',strength:'Khuynh hướng tò mò, muốn khám phá nhiều góc nhìn và học qua trải nghiệm trực tiếp. Khi có định hướng rõ, sự linh hoạt có thể giúp bạn thích nghi với hoàn cảnh mới, thử cách làm khác và tìm ra cơ hội trong thay đổi.',watch:'Có thể cần chú ý sự bồn chồn, tìm kiếm điều mới liên tục hoặc khó duy trì cam kết dài hạn.',ask:'Làm sao để bạn có trải nghiệm mới mà vẫn giữ được điều quan trọng?'},
+6:{title:'Quan tâm và trách nhiệm',strength:'Khuynh hướng quan tâm đến chất lượng quan hệ, sự an toàn và nhu cầu của người xung quanh. Khi có ranh giới phù hợp, tinh thần trách nhiệm và sự chăm sóc có thể giúp bạn tạo môi trường hỗ trợ, đáng tin cậy và hài hòa.',watch:'Có thể cần chú ý ôm đồm, cầu toàn hoặc cảm thấy mình phải chịu trách nhiệm cho cảm xúc của mọi người.',ask:'Bạn có thể quan tâm người khác mà vẫn giữ ranh giới lành mạnh ra sao?'},
+7:{title:'Chiêm nghiệm và tìm hiểu',strength:'Khuynh hướng muốn hiểu bản chất vấn đề, dành thời gian quan sát và suy ngẫm trước khi kết luận. Điều này có thể hỗ trợ việc nghiên cứu, học sâu và rút ra bài học, nhất là khi kết hợp với trao đổi và thử nghiệm thực tế.',watch:'Có thể cần chú ý thu mình, suy nghĩ quá lâu hoặc giữ khoảng cách khi gặp điều khó nói.',ask:'Điều gì bạn cần tìm hiểu sâu hơn, và khi nào nên thử nghiệm thay vì chỉ suy nghĩ?'},
+8:{title:'Tổ chức và thành tựu',strength:'Khuynh hướng chú ý đến kết quả, nguồn lực, tính hiệu quả và cách tổ chức công việc. Khi đi cùng sự công bằng và khả năng lắng nghe, đây có thể là nền tảng để quản lý dự án, đưa ra quyết định thực tế và theo dõi tiến độ.',watch:'Có thể cần chú ý quá tập trung vào thành tích, kiểm soát hoặc đánh giá bản thân bằng kết quả bên ngoài.',ask:'Thành công có ý nghĩa gì với bạn ngoài con số và sự công nhận?'},
+9:{title:'Bao quát và phụng sự',strength:'Khuynh hướng nhìn vấn đề trong bối cảnh rộng hơn, quan tâm đến ý nghĩa và tác động đối với người khác. Khi kết hợp lý tưởng với hành động khả thi, điều này có thể hỗ trợ tinh thần đóng góp, học từ nhiều trải nghiệm và làm việc vì mục tiêu chung.',watch:'Có thể cần chú ý lý tưởng hóa, cho đi quá sức hoặc khó khép lại điều đã đến lúc kết thúc.',ask:'Bạn muốn đóng góp cho điều gì, và đâu là giới hạn để sự đóng góp bền vững?'},
+11:{title:'Trực giác và truyền cảm hứng',strength:'Trong một số trường phái, 11 được xem là số bậc thầy gắn với trực giác, cảm hứng và khả năng khơi mở ý tưởng.',watch:'Đừng xem đây là bảo đảm về năng lực đặc biệt; hãy kiểm tra bằng hành động, kỹ năng và phản hồi thực tế.',ask:'Ý tưởng nào khiến bạn có cảm hứng và bạn có thể biến nó thành hành động cụ thể nào?'},
+22:{title:'Tầm nhìn và kiến tạo',strength:'Một số trường phái diễn giải 22 như biểu tượng của việc biến tầm nhìn lớn thành kế hoạch thực tế.',watch:'Không nên tự tạo áp lực phải làm điều phi thường; cần chia mục tiêu thành bước nhỏ và nguồn lực khả thi.',ask:'Tầm nhìn nào có thể được chuyển thành một bước nhỏ trong tuần này?'},
+33:{title:'Chăm sóc và đóng góp',strength:'Một số trường phái gắn 33 với lòng trắc ẩn, hướng dẫn và tinh thần phục vụ.',watch:'Không nên mặc định mình phải hy sinh hay cứu giúp mọi người; ranh giới cá nhân vẫn quan trọng.',ask:'Bạn có thể giúp người khác theo cách nào vừa hữu ích vừa bền vững với mình?'}
+};
+const masterNumberMeaning={
+  11:{title:'Trực giác, cảm hứng và khả năng truyền cảm hứng',strength:'Trong cách diễn giải thần số học, 11/2 thường được xem là số bậc thầy gắn với việc phát triển trực giác, độ nhạy cảm và khả năng khơi gợi cảm hứng. Nền tảng 2 nhấn mạnh sự hợp tác và tinh tế; bài học không chỉ là hòa hợp với người khác mà còn là học cách tin cậy nhận thức của mình, kiểm chứng bằng thực tế và chuyển cảm hứng thành hành động hữu ích.',watch:'Độ nhạy cảm có thể khiến bạn dễ quá tải, lý tưởng hóa trực giác hoặc dao động trước ý kiến xung quanh. Trực giác không thay thế dữ kiện, trao đổi rõ ràng và quyết định có cân nhắc.',ask:'Làm thế nào để lắng nghe trực giác mà vẫn kiểm chứng bằng thực tế, giữ ranh giới cá nhân và biến cảm hứng thành một hành động cụ thể?'},
+  22:{title:'Tầm nhìn lớn và năng lực kiến tạo thực tế',strength:'Trong cách diễn giải thần số học, 22/4 thường được xem là số bậc thầy gắn với việc biến tầm nhìn dài hạn thành hệ thống, công trình hoặc kết quả có ích. Nền tảng 4 nhấn mạnh tính kỷ luật và cấu trúc; bài học của 22/4 là kết hợp tầm nhìn rộng với kế hoạch thực tế, chia nhỏ mục tiêu và xây dựng từng bước bền vững.',watch:'Mục tiêu lớn có thể tạo áp lực, xu hướng kiểm soát hoặc cầu toàn; cũng có thể khiến bạn trì hoãn khi thấy khoảng cách giữa ý tưởng và kết quả quá xa. Hãy bắt đầu từ quy mô phù hợp với nguồn lực hiện có.',ask:'Tầm nhìn nào thật sự quan trọng với bạn, và bạn có thể chuyển nó thành một bước nhỏ, đo lường được trong tuần này như thế nào?'},
+  33:{title:'Lòng trắc ẩn, phụng sự và trách nhiệm có ranh giới',strength:'Trong cách diễn giải thần số học, 33/6 thường được xem là số bậc thầy gắn với lòng trắc ẩn, chăm sóc, hướng dẫn và đóng góp cho cộng đồng. Nền tảng 6 nhấn mạnh trách nhiệm và sự hài hòa; bài học của 33/6 là hỗ trợ người khác bằng năng lực thực tế mà không đánh mất nhu cầu, giới hạn và trách nhiệm với chính mình.',watch:'Mong muốn giúp đỡ có thể chuyển thành gánh vác quá mức, hy sinh bản thân hoặc cảm giác phải cứu chữa mọi người. Sự chăm sóc lành mạnh cần có sự đồng thuận, giới hạn rõ ràng và khả năng để người khác tự chịu trách nhiệm.',ask:'Bạn đang giúp đỡ từ sự tự nguyện hay từ cảm giác mình phải gánh vác? Làm thế nào để vừa đóng góp cho người khác vừa chăm sóc bản thân và tôn trọng quyền tự chủ của họ?'}
+};
+function meaningFor(value){const n=Number(String(value).match(/\d+/)?.[0]);return numberMeaning[n===10?1:n]||null}
+function displayTitle(key){
+ const labels={
+  'Chủ đạo':'Ý nghĩa của số chủ đạo','Ngày sinh':'Ý nghĩa của con số ngày sinh',
+  'Biểu đồ':'Ý nghĩa của biểu đồ ngày sinh','Biểu đồ ngày sinh':'Ý nghĩa của biểu đồ ngày sinh',
+  'Bốn đỉnh':'Ý nghĩa của bốn đỉnh cao cuộc đời','Bốn đỉnh cao cuộc đời':'Ý nghĩa của bốn đỉnh cao cuộc đời',
+  'Đỉnh 1':'Ý nghĩa của đỉnh 1','Đỉnh 2':'Ý nghĩa của đỉnh 2','Đỉnh 3':'Ý nghĩa của đỉnh 3','Đỉnh 4':'Ý nghĩa của đỉnh 4',
+  'Sứ mệnh':'Ý nghĩa của sứ mệnh','Nội tâm':'Ý nghĩa của nội tâm','Trưởng thành':'Ý nghĩa của số trưởng thành',
+  'Năm cá nhân':'Ý nghĩa của năm cá nhân','Tháng cá nhân':'Ý nghĩa của tháng cá nhân','Ngày cá nhân':'Ý nghĩa của ngày cá nhân'
+ };
+ return labels[key]||('Ý nghĩa của '+key.toLowerCase());
+}
+function tabLabel(key,value){
+ const labels={
+  'Chủ đạo':`Chủ đạo: ${lifePathDisplay(value)}`,'Ngày sinh':`Ngày sinh: ${value}`,
+  'Biểu đồ ngày sinh':'Biểu đồ ngày sinh','Biểu đồ tên':'Giải mã biểu đồ tên','Biểu đồ tổng hợp':'Giải mã biểu đồ tổng hợp','Bốn đỉnh cao cuộc đời':'Bốn đỉnh cao cuộc đời',
+  'Đỉnh 1':`Đỉnh 1: ${value}`,'Đỉnh 2':`Đỉnh 2: ${value}`,'Đỉnh 3':`Đỉnh 3: ${value}`,'Đỉnh 4':`Đỉnh 4: ${value}`,
+  'Sứ mệnh':`Sứ mệnh: ${value}`,'Nội tâm':`Nội tâm: ${value}`,'Trưởng thành':`Trưởng thành: ${value}`,'Linh hồn':`Linh hồn: ${value}`,'Nhân cách':`Nhân cách: ${value}`,'Tên riêng':`Tên riêng: ${value}`,
+  'Năm cá nhân':`Năm cá nhân: ${value}`,'Tháng cá nhân':`Tháng cá nhân: ${value}`,'Ngày cá nhân':`Ngày cá nhân: ${value}`
+ };
+ return labels[key] ?? key;
+}
+function renderDetail(key,value){
+ const infoKey=key==='Biểu đồ ngày sinh'?'Biểu đồ':(key==='Bốn đỉnh cao cuộc đời'?'Bốn đỉnh':key);
+ const d=info[infoKey]||info['Chủ đạo'];
+ const heading=displayTitle(key);
+ const master=(key==='Chủ đạo'||key==='Sứ mệnh'||key==='Trưởng thành')?masterNumberMeaning[Number(value)]:null;
+ const m=master||meaningFor(value);
+ let extra='';
+ if(/^Đỉnh [1-4]$/.test(key)){
+   const idx=Number(key.split(' ')[1])-1;
+   const stageNames=['giai đoạn đầu đời','giai đoạn phát triển tiếp theo','giai đoạn trưởng thành sau đó','giai đoạn về sau'];
+   const peakNumber=String(value).split('·')[0].trim();
+   const pm=meaningFor(peakNumber);
+   extra=`<p>${d[1]}</p><p><b>Con số của đỉnh này: ${peakNumber}</b> — ${pm?pm.title:'hãy xem con số như một chủ đề suy ngẫm.'}</p><p><b class="insight-label">Điểm mạnh có thể phát huy:</b> ${pm?pm.strength:'Chưa có nội dung diễn giải riêng trong nguồn hiện tại.'}</p><p><b class="insight-label">Điểm yếu / khía cạnh cần cải thiện:</b> ${pm?pm.watch:'Mốc tuổi và diễn giải chỉ mang tính tham khảo.'}</p><div class="question"><b>Câu hỏi tự khám phá</b><br>${d[2]}${pm?'<br><br>'+pm.ask:''}</div>`;
+ } else if(m){
+   extra=`<p>${d[1]}</p><h3>${m.title}</h3><p><b class="insight-label">Điểm mạnh có thể phát huy:</b> ${m.strength}</p><p><b class="insight-label">Điểm yếu / khía cạnh cần cải thiện:</b> ${m.watch}</p><div class="question"><b>Câu hỏi tự khám phá</b><br>${d[2]}<br><br>${m.ask}</div>`;
+ } else {
+   extra=`<p>${d[1]}</p><div class="question"><b>Câu hỏi tự khám phá</b><br>${d[2]}</div>`;
+ }
+ if(key==='Biểu đồ ngày sinh' || key==='Biểu đồ'){const counts=chartDecode.counts||{};const present=Object.keys(counts).filter(k=>counts[k]>0).sort((a,b)=>Number(a)-Number(b));const absent=Array.from({length:9},(_,i)=>String(i+1)).filter(k=>!counts[k]);const decode=present.length?present.map(k=>{const m=numberMeaning[Number(k)];return `<p><b>Số ${k} · xuất hiện ${counts[k]} lần${counts[k]>1?' (lặp lại)':''} — ${m?m.title:'diễn giải số'}.</b><br><b class="insight-label">Điểm mạnh có thể phát huy:</b> ${m?m.strength:'Hãy đối chiếu con số với quy tắc diễn giải của hệ thống.'}<br><b class="insight-label">Điểm yếu / khía cạnh cần cải thiện:</b> ${m?m.watch:'Nguồn hiện có chưa đủ nội dung để xác định mặt cần cải thiện.'} ${counts[k]>1?'Sự lặp lại là điểm cần quan sát thêm, không phải bằng chứng rằng đặc điểm này chắc chắn mạnh hơn.':''}</p>`}).join(''):'<p>Chưa có dữ liệu để giải mã biểu đồ.</p>';extra=`<p>${d[1]}</p><h3>Giải mã biểu đồ ngày sinh của bạn</h3><p><b>Các số xuất hiện:</b> ${present.length?present.map(k=>`${k} (${counts[k]} lần)`).join(' · '):'Không có số từ 1–9'}.</p><p><b>Các số vắng mặt:</b> ${absent.length?absent.join(', '):'Không có'}.</p><h3>Giải nghĩa các số xuất hiện</h3>${decode}<h3>Gợi ý tự quan sát với các số vắng mặt</h3>${absent.length?absent.map(k=>{const m=numberMeaning[Number(k)];return `<p><b>Số ${k} không xuất hiện</b>${m?` — cần quan sát và học cách bổ sung hiểu biết, kỹ năng liên quan đến ${m.title.toLowerCase()} để phát triển cân bằng hơn.`:' — cần quan sát và tìm hiểu thêm những kỹ năng liên quan để phát triển cân bằng hơn.'}</p>`}).join(''):'<p>Cả chín chữ số đều xuất hiện ít nhất một lần trong biểu đồ.</p>'}`;}
+ if(key==='Bốn đỉnh cao cuộc đời' || key==='Bốn đỉnh')extra=`<p>${d[1]}</p><p><b>Bốn đỉnh trong bản đồ gồm:</b> ${value||'xem các con số ở bảng phía trên'}. Mỗi đỉnh gắn với một con số và một mốc tuổi tương ứng.</p><p>Bấm trực tiếp vào một trong bốn con số trong sơ đồ Bốn chặng đường đời để xem ý nghĩa của đỉnh tương ứng. Mốc tuổi là quy ước của phương pháp, không phải lời dự báo chắc chắn.</p><div class="question"><b>Câu hỏi tự khám phá</b><br>${d[2]}</div>`;
+ if(key==='Linh hồn'){const x=window.nameMetrics||{};const obs=(soulObserve||{})[Number(x.soul)];extra=`<p><b>Con số linh hồn: ${displayNameMetric(x.soul)}</b></p><p>Chỉ số này gợi mở nhu cầu, động lực và sức mạnh bên trong về mặt tinh thần, tâm linh.</p><h3 class="insight-label">Điểm mạnh có thể phát huy</h3><p>${nameIndicatorMeaning('soul',x.soul)}</p><h3 class="insight-label">Điểm yếu / khía cạnh cần cải thiện</h3><p>${obs||'Phần nội dung nguồn hiện có không nêu mặt hạn chế riêng cho con số này. Hãy đối chiếu với trải nghiệm thực tế để tự xác định điều cần điều chỉnh, không mặc định đây là điểm yếu.'}</p>${renderReflection('soul',x.soul)}<div class="question"><b>Câu hỏi tự khám phá</b><br>Điều gì thực sự thôi thúc bạn từ bên trong? Những mong muốn nào thường dẫn dắt lựa chọn của bạn?</div>`;}
+ if(key==='Nhân cách'){const x=window.nameMetrics||{};const obs=(expressionObserve||{})[Number(x.expression)];extra=`<p><b>Con số biểu đạt: ${displayNameMetric(x.expression)}</b></p><p>Chỉ số này gợi mở cách bạn biểu đạt bản thân thông qua lối sống và cách hành xử hằng ngày.</p><h3 class="insight-label">Điểm mạnh có thể phát huy</h3><p>${nameIndicatorMeaning('expression',x.expression)}</p><h3 class="insight-label">Điểm yếu / khía cạnh cần cải thiện</h3><p>${obs||'Phần nội dung nguồn hiện có không nêu mặt hạn chế riêng cho con số này. Hãy đối chiếu với trải nghiệm thực tế để tự xác định điều cần điều chỉnh, không mặc định đây là điểm yếu.'}</p>${renderReflection('expression',x.expression)}<div class="question"><b>Câu hỏi tự khám phá</b><br>Cách bạn hành động và thể hiện ra bên ngoài có phản ánh điều bạn mong muốn từ bên trong không?</div>`;}
+ if(key==='Tên riêng'){const x=window.nameMetrics||{};const a=axisOf(x.nameNumber),b=axisOf(x.life);let relation=x.nameNumber===x.life?'Trùng với Số chủ đạo, có thể củng cố những khuynh hướng của con số chủ đạo.':a===b?'Khác số nhưng cùng thuộc trục '+a+', có thể góp phần cân bằng sức mạnh đặc trưng của trục này.':'Nằm trên trục '+a+', khác trục của Số chủ đạo ('+b+'), có thể mở rộng phạm vi những khuynh hướng được biểu đạt.';extra=`<p><b>Con số tên riêng: ${displayNameMetric(x.nameNumber)}</b></p><p>Con số tên riêng có ý nghĩa khi đặt trong mối quan hệ với Con số chủ đạo, không nên chỉ diễn giải độc lập.</p><p><b>So sánh với Số chủ đạo ${displayNameMetric(x.life)}:</b> ${relation}</p><p class="notice">Con số tên riêng chỉ tính từ cuối cùng trong họ tên bạn nhập (ví dụ: Nguyễn Văn An → chỉ tính “An”).</p><div class="question"><b>Câu hỏi tự khám phá</b><br>Tên gọi bạn thường sử dụng đang hỗ trợ, củng cố hay mở rộng cách bạn thể hiện những khuynh hướng của mình?</div>`;}
+ if(key==='Biểu đồ tên'){const c=window.nameChartCounts||{};const present=Object.keys(c).filter(k=>c[k]).sort((a,b)=>a-b);const absent=Array.from({length:9},(_,i)=>String(i+1)).filter(k=>!c[k]);const arrows=chartArrows(c);const full=arrows.filter(a=>a.full);const partial=arrows.filter(a=>!a.full);extra=`<p>Biểu đồ tên được đọc cùng Biểu đồ ngày sinh. Trọng tâm là xem tên có bù đắp điểm yếu, làm tăng khuynh hướng đã có hay không tạo ảnh hưởng đáng kể.</p><p><b>Các số xuất hiện:</b> ${present.length?present.map(k=>`${k} (${c[k]} lần)`).join(' · '):'Không có'}.</p><p><b>Các số vắng mặt trong biểu đồ tên:</b> ${absent.join(', ')||'Không có'}.</p><h3>Mũi tên trong biểu đồ tên</h3><p><b>Mũi tên đầy đủ:</b> ${full.length?full.map(a=>a.label).join('; '):'Không có mũi tên đầy đủ theo các hàng, cột và đường chéo của biểu đồ.'}</p><p><b>Các trục/mũi tên còn thiếu số:</b> ${partial.map(a=>a.label+' (thiếu '+a.missing.join(', ')+')').join('; ')}</p><h3>Đối chiếu với biểu đồ ngày sinh</h3><p>${window.nameChartComparison||'Hãy xem biểu đồ tổng hợp để nhận diện số được bổ sung và số được gia tăng.'}</p><div class="question"><b>Câu hỏi tự khám phá</b><br>Tên gọi hiện tại đang bổ sung điểm nào cho biểu đồ ngày sinh? Có con số nào bị lặp lại quá nhiều cần quan sát để giữ cân bằng không?</div>`;}
+ if(key==='Biểu đồ tổng hợp'){const c=window.combinedChartCounts||{};const present=Object.keys(c).filter(k=>c[k]).sort((a,b)=>a-b);extra=`<p>Đây là biểu đồ ghép các chữ số của ngày sinh và tên đang xét. Nó giúp quan sát tác động bổ sung của tên lên biểu đồ ngày sinh.</p><p><b>Các số xuất hiện sau khi kết hợp:</b> ${present.map(k=>`${k} (${c[k]} lần)`).join(' · ')||'Không có'}.</p><p><b>Những số được tên bổ sung:</b> ${(window.nameAddedDigits||[]).join(', ')||'Không có số mới được bổ sung'}.</p><p><b>Những số tăng số lượng nhờ tên:</b> ${(window.nameBoostedDigits||[]).join(', ')||'Không có'}.</p><p><b>Những số vẫn vắng mặt:</b> ${Array.from({length:9},(_,i)=>String(i+1)).filter(k=>!c[k]).join(', ')||'Không có'}.</p><div class="question"><b>Câu hỏi tự khám phá</b><br>Sau khi kết hợp tên và ngày sinh, biểu đồ có cân bằng hơn không? Có khuynh hướng nào được nhấn mạnh quá mức?</div>`;}
+ document.getElementById('detail').innerHTML=`<h3>${heading}</h3>${extra}`;
+}
+
+const dobInput=document.getElementById('dob');
+dobInput.addEventListener('input',()=>{
+  // Giữ vị trí con trỏ theo số chữ số, không để dấu phân cách làm lệch thao tác gõ/xóa.
+  const oldValue=dobInput.value;
+  const oldCursor=dobInput.selectionStart ?? oldValue.length;
+  const digitsBeforeCursor=oldValue.slice(0,oldCursor).replace(/\D/g,'').length;
+  const digits=oldValue.replace(/\D/g,'').slice(0,8);
+  let formatted=digits;
+  if(digits.length>4) formatted=digits.slice(0,2)+'/'+digits.slice(2,4)+'/'+digits.slice(4);
+  else if(digits.length>2) formatted=digits.slice(0,2)+'/'+digits.slice(2);
+  dobInput.value=formatted;
+  let newCursor=0, seenDigits=0;
+  while(newCursor<formatted.length && seenDigits<digitsBeforeCursor){
+    if(/\d/.test(formatted[newCursor])) seenDigits++;
+    newCursor++;
+  }
+  if(digitsBeforeCursor>=2 && formatted.length>2 && newCursor===2) newCursor++;
+  if(digitsBeforeCursor>=4 && formatted.length>5 && newCursor===5) newCursor++;
+  dobInput.setSelectionRange(newCursor,newCursor);
+});
+function calc(){const name=document.getElementById('fullname').value.trim(),dob=document.getElementById('dob').value;const message=document.getElementById('formMessage');if(!name||!dob){if(message)message.textContent='Vui lòng nhập họ tên và ngày sinh đầy đủ.';return;}let parts;if(/^\d{4}-\d{2}-\d{2}$/.test(dob)){parts=dob.split('-').map(Number).map((v,i)=>i===0?v:v);}else if(/^\d{2}\/\d{2}\/\d{4}$/.test(dob)){const q=dob.split('/').map(Number);parts=[q[2],q[1],q[0]];}else{parts=[];}if(parts.length!==3||parts.some(n=>!Number.isFinite(n))){if(message)message.textContent='Ngày sinh chưa hợp lệ. Vui lòng chọn ngày sinh dương lịch.';return;}const [y,m,d]=parts;const dateCheck=new Date(y,m-1,d);if(dateCheck.getFullYear()!==y||dateCheck.getMonth()!==m-1||dateCheck.getDate()!==d){if(message)message.textContent='Ngày sinh không tồn tại. Vui lòng kiểm tra lại.';return;}if(message)message.textContent='Đã tạo bản đồ thành công.';document.getElementById('results').hidden=false;document.getElementById('numerologyGuide').hidden=true;const life=reduceLifeKeepMaster(sumDigits(`${y}${m}${d}`));const dayNum=reduceLife(d);const monthNum=reduceLife(m);const yearNum=reduceLife(y);const now=new Date();const thisYear=now.getFullYear();const currentMonth=now.getMonth()+1;const activeYear=thisYear+(currentMonth>=10?1:0);const universal=reduceLife(sumDigits(activeYear));const py=reduceLife(d+m+sumDigits(activeYear));/* Chu kỳ chuyển tiếp 01/10–30/09: tháng cá nhân chạy từ tháng 1 ở tháng 10 dương lịch đến tháng 12 ở tháng 9 năm sau. */const cycleMonth=((currentMonth+2)%12)+1;const pm=reduceLife(py+cycleMonth);
+ let actualAge=now.getFullYear()-y;document.getElementById('currentAge').textContent='Tuổi hiện tại: '+actualAge;document.getElementById('life').textContent=lifePathDisplay(life);document.getElementById('displayName').textContent=name.toLocaleUpperCase('vi-VN');document.getElementById('displayDob').textContent=`${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}/${y}`;document.getElementById('universalYear').textContent=universal;document.getElementById('personalYear').textContent=py;document.getElementById('personalMonth').textContent=pm;
+ const digits=`${String(d).padStart(2,'0')}${String(m).padStart(2,'0')}${y}`;const counts={};for(const c of digits)if(c!=='0')counts[c]=(counts[c]||0)+1;chartDecode={counts,digits:[...digits].filter(c=>c!=='0')};const positions=[3,6,9,2,5,8,1,4,7];document.getElementById('grid').innerHTML=positions.map(n=>`<div class="cell ${counts[n]?'':'empty'}"><div class="num">${counts[n]?String(n).repeat(counts[n]):'—'}</div><small>${n} · ${counts[n]?counts[n]+' lần':'vắng mặt'}</small></div>`).join('');
+  const nameCounts=countNameDigits(name);window.nameChartCounts=nameCounts;document.getElementById('nameGrid').innerHTML=positions.map(n=>`<div class="cell ${nameCounts[n]?'':'empty'}"><div class="num">${nameCounts[n]?String(n).repeat(nameCounts[n]):'—'}</div><small>${n} · ${nameCounts[n]?nameCounts[n]+' lần':'vắng mặt'}</small></div>`).join('');
+  const combinedCounts={...counts};for(const k in nameCounts)combinedCounts[k]=(combinedCounts[k]||0)+nameCounts[k];window.combinedChartCounts=combinedCounts;window.nameAddedDigits=Object.keys(nameCounts).filter(k=>!counts[k]).sort((a,b)=>a-b);window.nameBoostedDigits=Object.keys(nameCounts).filter(k=>counts[k]).sort((a,b)=>a-b);document.getElementById('combinedGrid').innerHTML=positions.map(n=>`<div class="cell ${combinedCounts[n]?'':'empty'}"><div class="num">${combinedCounts[n]?String(n).repeat(combinedCounts[n]):'—'}</div><small>${n} · ${combinedCounts[n]?combinedCounts[n]+' lần':'vắng mặt'}</small></div>`).join('');
+  const cleanName=normalizeName(name).replace(/ /g,'');const vowels='AEIOUY';const vowelLetters=[...cleanName].filter(c=>vowels.includes(c));const consonantLetters=[...cleanName].filter(c=>!vowels.includes(c));const vowelSum=vowelLetters.reduce((a,c)=>a+(letterMap[c]||0),0);const consonantSum=consonantLetters.reduce((a,c)=>a+(letterMap[c]||0),0);const soul=reduceNameMetric(vowelSum,false);const expression=reduceNameMetric(consonantSum,true);const givenName=normalizeName(name).split(' ').filter(Boolean).slice(-1)[0]||'';const nameSum=nameNumbers(givenName);const nameNumber=reduceNameMetric(nameSum,true);window.nameMetrics={givenName,vowelLetters:vowelLetters.join(' + '),consonantLetters:consonantLetters.join(' + '),vowelSum,consonantSum,soul,expression,nameSum,nameNumber,life};
+const common=Object.keys(nameCounts).filter(k=>counts[k]).sort((a,b)=>a-b);const added=window.nameAddedDigits;window.nameChartComparison=`Tên bổ sung các số ${added.join(', ')||'không có số mới'}; làm tăng số lượng các số ${common.join(', ')||'không có số trùng'} đã xuất hiện trong biểu đồ ngày sinh.`;
+ const p1=reduceLife(monthNum+dayNum),p2=reduceLife(dayNum+yearNum),p3=reduceLife(p1+p2),p4=reduceLife(monthNum+yearNum);const pinnacleLife=reduceLife(life);const ages=[36-pinnacleLife,45-pinnacleLife,54-pinnacleLife,63-pinnacleLife];const nums=[p1,p2,p3,p4];const ageRanges=[`0–${ages[0]}`,`${ages[0]+1}–${ages[1]}`,`${ages[1]+1}–${ages[2]}`,`${ages[2]+1}–${ages[3]}`];document.getElementById('peaks').innerHTML=`<svg class="pinnacle-svg" viewBox="0 0 560 590" role="img" aria-label="Kim tự tháp bốn đỉnh cuộc đời"><polygon class="pyramid-fill" points="280,55 55,465 505,465"/><polygon class="pyramid-facet facet-left" points="55,465 280,55 280,465"/><polygon class="pyramid-facet facet-center" points="280,55 280,465 170,335 390,335"/><polygon class="pyramid-facet facet-right" points="280,55 505,465 280,465"/><path class="pyramid-lines" d="M55 465 L280 55 L505 465 Z M55 465 L170 335 L280 465 L390 335 L505 465 M170 335 L280 205 L390 335 M280 205 L280 55"/><text class="range-text" x="165" y="395"><tspan class="range-number">${ageRanges[0]}</tspan><tspan class="range-age"> tuổi </tspan><tspan class="range-year">(${y+ages[0]})</tspan></text><text class="range-text" x="395" y="395"><tspan class="range-number">${ageRanges[1]}</tspan><tspan class="range-age"> tuổi </tspan><tspan class="range-year">(${y+ages[1]})</tspan></text><text class="range-text" x="280" y="265"><tspan class="range-number">${ageRanges[2]}</tspan><tspan class="range-age"> tuổi </tspan><tspan class="range-year">(${y+ages[2]})</tspan></text><text class="range-text" x="280" y="105"><tspan class="range-number">${ageRanges[3]}</tspan><tspan class="range-age"> tuổi </tspan><tspan class="range-year">(${y+ages[3]})</tspan></text><circle class="pyramid-node base-node-white" cx="55" cy="465" r="27"/><circle class="pyramid-node base-node-white" cx="280" cy="465" r="27"/><circle class="pyramid-node base-node-white" cx="505" cy="465" r="27"/><circle class="pyramid-node" cx="170" cy="335" r="27"/><circle class="pyramid-node" cx="390" cy="335" r="27"/><circle class="pyramid-node" cx="280" cy="205" r="27"/><circle class="pyramid-node" cx="280" cy="55" r="27"/><text class="base-number" x="55" y="465">${monthNum}</text><text class="base-number" x="280" y="465">${dayNum}</text><text class="base-number" x="505" y="465">${yearNum}</text><text class="pyramid-number pinnacle-click" x="170" y="335" data-pinnacle="1" role="button" tabindex="0" aria-label="Xem ý nghĩa đỉnh 1">${p1}</text><text class="pyramid-number pinnacle-click" x="390" y="335" data-pinnacle="2" role="button" tabindex="0" aria-label="Xem ý nghĩa đỉnh 2">${p2}</text><text class="pyramid-number pinnacle-click" x="280" y="205" data-pinnacle="3" role="button" tabindex="0" aria-label="Xem ý nghĩa đỉnh 3">${p3}</text><text class="pyramid-number pinnacle-click" x="280" y="55" data-pinnacle="4" role="button" tabindex="0" aria-label="Xem ý nghĩa đỉnh 4">${p4}</text><text class="base-label" x="55" y="515">Tháng sinh</text><text class="base-label" x="280" y="515">Ngày sinh</text><text class="base-label" x="505" y="515">Năm sinh</text></svg>`;
+ document.querySelectorAll('.pinnacle-click').forEach(node=>{
+   const openPeak=()=>{
+     document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+     const idx=Number(node.dataset.pinnacle)-1;
+     renderDetail('Đỉnh '+(idx+1),String(nums[idx]));
+     document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'nearest'});
+   };
+   node.addEventListener('click',openPeak);
+   node.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openPeak();}});
+ });
+ const totalName=nameNumbers(name),vow=nameNumbers(name,'vowel');
+  // Trưởng thành = Số chủ đạo rút gọn + Sứ mệnh rút gọn; giữ 11/22/33 nếu tổng đạt số bậc thầy.
+  const destiny=reduceLife(totalName);
+  const maturity=reduce(reduceLife(life)+destiny,true);
+ const personalDay=reduceLife(pm+now.getDate());const tabs=[['Chủ đạo',life],['Ngày sinh',dayNum],['Sứ mệnh',destiny],['Trưởng thành',maturity],['Linh hồn',displayNameMetric(soul)],['Nhân cách',displayNameMetric(expression)],['Biểu đồ ngày sinh',''],['Biểu đồ tên',''],['Biểu đồ tổng hợp',''],['Tên riêng',displayNameMetric(nameNumber)],['Năm cá nhân',py],['Tháng cá nhân',pm],['Ngày cá nhân',personalDay]];document.getElementById('tabs').innerHTML=tabs.map(([k,v],i)=>`<button type="button" class="tab ${i===0?'active':''}" data-index="${i}">${tabLabel(k,v)}</button>`).join('');document.querySelectorAll('.tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const [k,v]=tabs[Number(btn.dataset.index)];renderDetail(k,String(v))}));renderDetail('Chủ đạo',String(life));}
+const mapForm=document.getElementById('form');
+function safeGenerate(){const message=document.getElementById('formMessage');try{calc();}catch(err){console.error('Không thể tạo bản đồ:',err);if(message)message.textContent='Không thể tạo bản đồ: '+(err&&err.message?err.message:'lỗi không xác định')+'. Hãy kiểm tra dữ liệu rồi thử lại.';}}
+document.getElementById('createMap').addEventListener('click',safeGenerate);
+mapForm.addEventListener('submit',function(e){e.preventDefault();safeGenerate();});
+for(const id of ['fullname','dob']){document.getElementById(id).addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();safeGenerate();}})}
+// Chờ người dùng nhập thông tin rồi mới tạo bản đồ; không hiển thị dữ liệu mẫu khi mở trang.
+</script></body></html>

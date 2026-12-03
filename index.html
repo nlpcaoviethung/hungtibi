@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hưng tibi · Human Insight OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#091722;--navy:#13293d;--navy2:#1c3b52;--gold:#d4b87b;--bronze:#b68a43;--cream:#fff7ea;--muted:#a9bac5;--line:rgba(212,184,123,.28)}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--cream);font-family:"Be Vietnam Pro",sans-serif;line-height:1.6;min-height:100vh}
+a{color:var(--gold)}
+header{display:flex;align-items:center;gap:12px;padding:16px 20px;max-width:760px;margin:0 auto}
+header img{width:36px;height:36px;border-radius:8px}
+header a{color:var(--cream);text-decoration:none;font-family:"Chakra Petch",sans-serif;font-weight:600;letter-spacing:.02em}
+header .lib{margin-left:auto;font-size:14px;color:var(--muted)}
+.bar{height:3px;background:var(--navy);max-width:720px;margin:0 auto 8px;border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+main{max-width:720px;margin:0 auto;padding:12px 20px 56px}
+.step{font-size:14px;color:var(--muted);margin:20px 0 6px}
+h1,h2{font-family:"Chakra Petch",sans-serif;line-height:1.25;margin:0 0 12px}
+h1{font-size:clamp(28px,6vw,42px)}h2{font-size:clamp(22px,4.5vw,28px)}
+p{margin:0 0 14px;color:#e8dfd0}.muted{color:var(--muted);font-size:15px}
+.map{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 24px;padding:0;list-style:none}
+.map li{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--navy);font-size:14px}
+.map li.side{border-style:dashed;color:var(--muted)}
+.road{position:relative;width:100%;max-width:400px;margin:8px auto 0;aspect-ratio:340/680}
+.road svg{position:absolute;inset:0;width:100%;height:100%}
+.nd{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid var(--gold);background:var(--navy);color:var(--gold);font:600 18px "Chakra Petch",sans-serif;display:grid;place-items:center;padding:0}
+.nd.open{background:var(--gold);color:#13293d;animation:pl 2.2s infinite}
+.nd.sel{box-shadow:0 0 0 4px rgba(212,184,123,.35)}
+.nd.soon{border-style:dashed;color:var(--muted);border-color:var(--muted)}
+@keyframes pl{0%,100%{box-shadow:0 0 0 0 rgba(212,184,123,.55)}60%{box-shadow:0 0 0 12px rgba(212,184,123,0)}}
+@media (prefers-reduced-motion:reduce){.nd.open{animation:none}}
+.lb{position:absolute;width:56%;transform:translateY(-50%);font-size:12.5px;line-height:1.2;color:var(--muted);background:rgba(9,23,34,.88);padding:4px 6px;border-radius:8px;text-align:left}
+.lb.r{text-align:right}.lb b{display:block;text-wrap:balance;font:600 28px "Chakra Petch",sans-serif;color:var(--cream)}
+.lb em{display:inline-block;font-style:normal;font-size:12px;color:#13293d;background:var(--gold);border-radius:999px;padding:1px 8px;margin-top:3px}
+.lb em.s{background:none;border:1px solid var(--muted);color:var(--muted)}
+.pt{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:linear-gradient(135deg,var(--navy),var(--navy2))}
+.pt small{display:block;color:var(--gold);font:600 12px "Chakra Petch",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.pt p{margin:4px 0 0;font-size:15px}
+.pt.end{text-align:center;border-color:var(--gold);padding:18px 16px}.pt.end small{font-size:24px;letter-spacing:.04em;margin-bottom:6px}.pt.end p{font-size:16px}
+.det{border:1px solid var(--gold);border-radius:14px;padding:16px;background:var(--navy);margin:16px 0}
+.det h3{font:600 19px "Chakra Petch",sans-serif;margin:0 0 6px}.det p{margin:0 0 8px;font-size:15px}.det q{color:var(--gold)}
+.side2{border:1px dashed var(--muted);border-radius:14px;padding:12px 16px;color:var(--muted);font-size:14px;margin:12px 0}
+.side2 b{color:var(--cream)}
+.cta{margin:18px 0 6px}
+.opts{display:grid;gap:10px;margin:18px 0}
+button{font:inherit;color:inherit;cursor:pointer}
+.opt{text-align:left;padding:14px 16px;background:var(--navy);border:1px solid var(--line);border-radius:12px}
+.opt:hover{border-color:var(--gold)}
+.opt.on{background:var(--navy2);border-color:var(--gold);box-shadow:inset 3px 0 0 var(--gold)}
+.btn{padding:13px 22px;border:0;border-radius:10px;background:var(--gold);color:#13293d;font-weight:600}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.ghost{background:none;border:1px solid var(--line);color:var(--cream)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:18px}
+textarea,input[type=text]{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--navy);color:var(--cream);font:inherit}
+textarea{min-height:84px;resize:vertical}label{display:block;margin:16px 0 6px;font-weight:500}
+.card{background:var(--navy);border:1px solid var(--line);border-radius:14px;padding:20px;margin:16px 0}
+iframe.rf{height:600px;border:0;background:transparent}
+iframe{width:100%;height:72vh;border:1px solid var(--line);border-radius:12px;background:#fff}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}h1:focus-visible,h2:focus-visible{outline:none}
+.chip{display:inline-block;margin:2px 4px 2px 0;padding:3px 10px;border-radius:999px;font-weight:600;font-size:14px}.chip.lo{background:rgba(255,155,138,.18);color:#ff9b8a;border:1px solid #ff9b8a}.chip.hi{background:rgba(126,224,168,.16);color:#7ee0a8;border:1px solid #7ee0a8}
+#psum{display:none}
+@media print{body{background:#fff!important}body>*:not(#psum){display:none!important}#psum{display:block;color:#111;font:14px/1.55 "Be Vietnam Pro",Arial,sans-serif;padding:8px}#psum .wrow{display:flex;gap:14px;align-items:flex-start}#psum .wrad{flex:0 0 56%}#psum .wlist{flex:1}#psum .wlist p{margin:0 0 5px;font-size:12.5px}#psum .wrow,#psum p{break-inside:avoid}#psum h1{font-size:22px;color:#111}#psum h2{font-size:16px;margin:16px 0 4px;color:#111;border-bottom:1px solid #999}#psum p{color:#111;margin:2px 0 8px}#psum .lo{color:#b3261e;font-weight:700}#psum .st{border:0;color:#111;padding:0}#psum .hi{color:#1b7a43;font-weight:700}}
+.err{color:#f0b3a8;font-size:14px;margin-top:8px}
+/* intro style */
+
+main svg.i{width:26px;height:26px;stroke:#D4B87B;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main .sub2{margin:0 0 4px;color:#b9c8d0!important}
+main .secH{display:flex;align-items:center;gap:10px;margin:26px 0 8px;padding-top:18px;border-top:1px solid rgba(212,184,123,.25)}
+main .secH:first-of-type{border-top:0;padding-top:0;margin-top:16px}
+main .secH i{flex:none;width:30px;height:30px;border-radius:50%;background:#D4B87B;color:#13293d;font:700 15px 'Chakra Petch',sans-serif;display:grid;place-items:center;font-style:normal}
+main .secH h3{margin:0!important;font-size:19px!important;color:#fff7ea!important}
+main p.big{font-size:17px;color:#fff7ea!important;padding:10px 14px;border-left:4px solid #D4B87B;background:rgba(212,184,123,.1);border-radius:0 10px 10px 0}
+main figure.ill{margin:16px auto;max-width:380px;text-align:center}
+main figure.ill svg{width:100%;height:auto;display:block}
+main figcaption{margin-top:6px;font-size:13px;line-height:1.5;color:#b9c8d0!important}
+main .cbox{display:flex;gap:14px;align-items:center}
+main .cbox .compass{flex:none;width:104px;height:104px}
+main .cbox h3{margin:0 0 4px!important;font-size:16px!important}
+main .cbox p{margin:0}
+main .icards{display:grid;gap:8px;margin:8px 0}
+main .icd{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid rgba(212,184,123,.25);border-radius:12px;background:rgba(255,255,255,.04);font-size:14.5px;line-height:1.55;color:#e8dfd0}
+main .icd>svg.i{margin-top:1px}
+main .icd b{color:#fff7ea}
+main .trio{display:flex;align-items:stretch;gap:6px;margin:10px 0}
+main .trio .tile{flex:1;min-width:0;padding:12px 8px;border:1px solid rgba(212,184,123,.3);border-radius:12px;background:rgba(255,255,255,.04);text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}
+main .trio .tile svg.i{width:34px;height:34px}
+main .trio .tile b{font-size:13.5px;color:#fff7ea;line-height:1.3}
+main .trio .tile small{font-size:11.5px;line-height:1.35;color:#b9c8d0!important}
+main .trio .op{align-self:center;font:700 22px 'Chakra Petch',sans-serif;color:#D4B87B}
+main .tagline{text-align:center;margin-top:14px;color:#D4B87B!important;font-size:17px}
+main .tagline small{color:#b9c8d0!important;letter-spacing:1.5px;font-size:11.5px}
+@media(max-width:480px){main .cbox{flex-direction:column;text-align:center}main .trio{flex-direction:column}main .trio .op{display:none}}
+
+svg.i{width:26px;height:26px;stroke:#d4b87b;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+main .secH{display:flex;align-items:center;gap:10px;margin:28px 0 8px;padding-top:18px;border-top:1px solid rgba(212,184,123,.25)}
+main .secH h3{margin:0;font:600 19px "Chakra Petch",sans-serif;color:#fff7ea}
+main .secH i{flex:none;width:30px;height:30px;border-radius:50%;background:#d4b87b;color:#13293d;font:700 15px 'Chakra Petch',sans-serif;display:grid;place-items:center;font-style:normal}
+.chip.mid{background:rgba(212,184,123,.16);color:#d4b87b;border:1px solid #d4b87b}
+.stp{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.04);font-size:15px;line-height:1.55;color:#e8dfd0}
+.stp>i{flex:none;width:28px;height:28px;border-radius:8px;background:#d4b87b;color:#13293d;font:700 15px 'Chakra Petch',sans-serif;display:grid;place-items:center;font-style:normal}
+.steps{display:grid;gap:10px;margin:8px 0}
+.sumline{padding:8px 0;border-top:1px solid var(--line)}.sumline:first-child{border-top:0}
+.st{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600}.st.ok{background:rgba(126,224,168,.16);color:#7ee0a8;border:1px solid #7ee0a8}.st.wip{background:rgba(212,184,123,.16);color:#d4b87b;border:1px solid #d4b87b}.st.no{border:1px dashed var(--muted);color:var(--muted)}
+
+@media(max-width:480px){main .trio .op{display:block!important;text-align:center;line-height:1}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol>
+<symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9 0 5 2 5 5"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 4 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.5 1 2 2 2 0-3-1-5 1-8z"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 9c2.5-3 5-3 7.5 0s5 3 7.5 0 3-2 5-1M2 16c2.5-3 5-3 7.5 0s5 3 7.5 0 3-2 5-1"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="#D4B87B"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 4.5 9-4.5"/></symbol>
+<symbol id="i-checkx" viewBox="0 0 24 24"><path d="M2 14l4 4 7-8M15 8l7 7M22 8l-7 7"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5" fill="rgba(212,184,123,.35)"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="rgba(212,184,123,.35)"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol>
+<symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></symbol>
+<symbol id="i-split" viewBox="0 0 24 24"><path d="M12 20v-7M12 13L5 5M12 13l7-8M5 5h4M5 5v4M19 5h-4M19 5v4"/></symbol>
+<symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol>
+<symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h7a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h7"/></symbol>
+<symbol id="i-wheel" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 3v7M12 14v7M3 12h7M14 12h7M5.6 5.6l4.9 4.9M13.5 13.5l4.9 4.9M18.4 5.6l-4.9 4.9M10.5 13.5l-4.9 4.9"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5z" fill="rgba(212,184,123,.35)"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol><symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-one" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9l2-1.5V16"/></symbol></defs></svg>
+<header><img src="assets/logo-hung-tibi.png" alt="Logo Hưng tibi"><a href="index.html">Hưng tibi · Human Insight OS</a><a class="lib" href="thu-vien.html">Thư viện công cụ</a></header>
+<div class="bar" aria-hidden="true"><i id="pb"></i></div>
+<main id="app" aria-live="polite"></main>
+<div id="psum" aria-hidden="true"></div>
+<script>
+const KEY='hios_start_v1';
+let S={a:{},stage:'welcome',done:false};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+S.tc=S.tc||{};S.tdone=S.tdone||{};S.prog=S.prog||{banh:{d:0,t:100},gia:{d:0,t:250}};S.order=S.order||[];S.idx=S.idx||0;
+if(S.c&&!Object.keys(S.tc).length){const k=S.tool||'banh';S.tc[k]=k==='gia'?{g1:S.c.c1,g2:'',g3:S.c.c3,g4:S.c.c4}:S.c;if(S.done)S.tdone[k]=true;if(S.t2done)S.tdone[k==='banh'?'gia':'banh']=true}
+if(!S.order.length&&S.tool){S.order=[S.tool,S.tool==='banh'?'gia':'banh']}
+if(S.resume==='tool2'){S.resume='tool';S.idx=1}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const TOT={banh:100,gia:250},UNIT={banh:' câu',gia:''};
+function cur(){return S.order[S.idx]||S.tool||'banh'}
+window.addEventListener('message',e=>{const d=e.data;if(d&&d.type==='hios-height'){const rf=$('rf');if(rf&&e.source===rf.contentWindow&&d.h>0)rf.style.height=(d.h+8)+'px';return}if(!d||!d.type)return;const fr=$('fr');if(!fr||e.source!==fr.contentWindow)return;
+ if(d.type==='hios-wheel'){S.prog.banh={d:+d.done||0,t:100};S.wheelLows=d.lows||[];S.wheelHighs=d.highs||[];if(d.done>=100&&d.scores)S.wheelScores=d.scores;else delete S.wheelScores;save();gate()}
+ if(d.type==='hios-values'){S.prog.gia={d:+d.done||0,t:+d.total||250};if(d.result)S.vres=d.result;else delete S.vres;save();gate()}});
+function gate(){const k=cur();const b=$('dn');if(!b)return;const p=S.prog[k]||{d:0,t:TOT[k]};const ok=p.d>=p.t;b.disabled=!ok;const w=$('wst');if(w)w.textContent=ok?'Bạn đã làm đủ '+p.t+UNIT[k]+'. Bạn có thể sang điểm dừng của công cụ này.':'Đã làm '+p.d+'/'+p.t+UNIT[k]+'. Cần làm đủ '+p.t+UNIT[k]+' mới sang được bước tiếp theo.'}
+const ZALO='https://zalo.me/0977683282';
+const TOOLS={banh:{u:'tools/banh-xe-cuoc-doi.html',n:'Bánh xe cuộc đời',d:'Bạn tự chấm 100 câu ngắn thuộc 10 khía cạnh cuộc sống, khoảng 20–30 phút, có thể dừng và quay lại. Kết quả hiện thành một biểu đồ để bạn thấy mình đang đứng ở đâu và cần quan tâm điều gì trước. Cần chấm đủ 100 câu mới sang bước tiếp.'},gia:{u:'tools/he-thong-gia-tri.html',n:'Hệ thống giá trị',d:'Bạn làm 6 phần (250 lần chạm chọn), khoảng 25–30 phút, có thể dừng và quay lại. Bạn nhìn ra điều thật sự quan trọng với mình, làm nền để chọn hướng đi và nói "không" với điều không hợp. Cần làm đủ mới sang bước tiếp.'}};
+const Q=[
+{id:'q1',t:'Lúc này, điều bạn muốn nhất là gì?',o:[['Mình đang loay hoay, chưa biết mình muốn gì','banh'],['Có điều cứ đè nặng trong lòng, mình muốn nhẹ đi','banh'],['Mình hay tự nghi ngờ bản thân, trong khi mình có thể làm được','gia'],['Mình đã biết mình muốn gì, và cần một kế hoạch rõ ràng','gia'],['Mình đang mệt, cần cơ thể và tinh thần ổn lại trước','banh'],['Mình muốn có tiền, thu nhập tốt hơn','gia'],['Mình muốn có người yêu, một mối quan hệ tốt','banh'],['Mình muốn một công việc tốt hơn','gia'],['Mình muốn thay đổi nhưng chưa biết bắt đầu từ đâu','banh']],other:true,ol:'Bạn đang mong muốn điều gì?'},
+{id:'q2',t:'Cảm giác này đã lặp đi lặp lại với bạn bao lâu rồi?',o:['Mới gần đây thôi, sau một vài thay đổi trong công việc hoặc cuộc sống.','Vài tháng nay, cứ lúc rảnh hoặc tối về là lại thấy chênh vênh.','Cả năm nay hoặc hơn, mình đã quen với việc "gồng" và sống chung với nó.','Nó cứ trồi sụt: lúc bận rộn thì quên đi, lúc chậm lại là ập về.'],other:true,ol:'Bạn mô tả theo cách của mình nhé:'},
+{id:'imp',t:'Hiện nó ảnh hưởng đến việc ăn, ngủ, làm việc của bạn đến mức nào?',o:['Gần như không ảnh hưởng','Ảnh hưởng nhẹ','Khá nhiều','Rất nhiều, mình thấy khó chịu đựng']},
+{id:'q3',t:'Điều gì đang giữ chân bạn nhiều nhất lúc này?',sub:'Chọn tối đa 2.',multi:2,o:['Áp lực tài chính và trách nhiệm gia đình, mình không dám mạo hiểm.','Tiếc công sức nhiều năm xây dựng, sợ bước ra rồi lại sai.','Hết ngày là cạn năng lượng, không còn sức để ngồi nghĩ sâu hay làm thêm gì.','Mình không biết bắt đầu từ đâu, nhìn đâu cũng thấy mù mờ.','Xung quanh không có ai cùng tần số để chia sẻ thật lòng mà không bị phán xét.'],other:true,ol:'Còn điều gì khác đang giữ chân bạn?'},
+{id:'q4',t:'Trước đây, bạn đã từng thử cách nào để tự gỡ rối chưa?',sub:'Bạn có thể bỏ qua câu này.',skip:true,o:['Đọc sách, xem video phát triển bản thân, nhưng chỉ thấy ổn được vài hôm.','Cố lao vào làm việc nhiều hơn hoặc đổi chỗ làm để tìm cảm hứng mới.','Đi học vài khóa học/workshop, nhưng chưa áp dụng được vào thực tế của mình.','Tâm sự với người thân, bạn bè, nhưng cảm giác họ không thực sự hiểu.','Chưa làm gì cả, chủ yếu mình tự giữ trong lòng và tự chịu đựng.','Vùi đầu vào game để tìm niềm vui, quên đi hiện tại.','Vuốt điện thoại xem đủ thứ, vui được tí lại thấy có lỗi vì giết thời gian.','Đi du lịch để thoải mái hơn.','Tìm đến Phật Pháp hoặc đặt niềm tin vào một tôn giáo nào đó.'],other:true,ol:'Bạn đã thử cách nào khác?'},
+{id:'q5',t:'Nếu được chọn một bước đi đầu tiên ngay lúc này, bạn thấy mình cần gì nhất?',o:['Một bộ tài liệu/công cụ rõ ràng để mình tự ngồi xuống nhìn lại bản thân.','Một không gian an toàn, chất lượng để nói ra suy nghĩ thật và nghe góc nhìn mới.','Một buổi trò chuyện 1-1 sâu sắc để giúp mình gọi tên đúng nút thắt.','Một lộ trình bài bản, có người đồng hành để từng bước thay đổi mà vẫn an toàn.'],other:true,ol:'Bạn cần điều gì nhất?'}];
+const OPEN=['Bạn đã đọc và xem khá nhiều, nhưng chỉ thấy ổn được vài hôm.','Bạn đã thử làm nhiều hơn và đổi môi trường để tìm cảm hứng.','Bạn đã đi học vài khóa nhưng chưa áp dụng được vào đời mình.','Bạn đã tâm sự nhưng chưa thấy ai thực sự hiểu.','Giữ trong lòng và tự chịu đựng một mình là rất mệt, và việc bạn đến đây đã là một bước.','Bạn đã tìm niềm vui trong game để tạm quên hiện tại.','Bạn đã lướt điện thoại cho khuây khoả, nhưng vui được một lúc lại thấy có lỗi vì mất thời gian. Điều đó rất con người.','Bạn đã đi đây đó để thấy thoải mái hơn.','Bạn đã tìm đến Phật Pháp hoặc một niềm tin để có chỗ dựa.'];
+const BAR=['Áp lực tài chính và gia đình khiến bạn khó mạo hiểm, nên mình bắt đầu bằng việc nhỏ, không đòi bạn thay đổi gì lớn.','Bạn tiếc công sức đã bỏ ra, nên bước đầu chỉ là nhìn lại, chưa phải quyết định bỏ hay ở.','Cuối ngày bạn cạn sức, nên cứ làm từng phần, lúc nào dừng cũng được.','Bạn đang thấy mù mờ, nên việc đầu tiên là nhìn cho rõ mình đang đứng ở đâu.','Bạn chưa có ai để nói thật lòng. Kết quả ở đây được lưu trên trình duyệt của bạn, chia sẻ với ai là do bạn quyết định.'];
+const NEXT=['Khi sẵn sàng, bạn có thể thử thêm các công cụ khác trong Thư viện.','Nhắn Hưng qua Zalo để biết các buổi chia sẻ nhóm sắp tới.','Bạn có thể đặt một buổi trò chuyện 1-1 với Hưng qua Zalo.','Nhắn Hưng qua Zalo để tìm hiểu lộ trình đồng hành theo từng chặng.'];
+const ORDER=['q1','q2','imp','q3','q4','q5'];
+const show=(h,p)=>{$('app').innerHTML=h;$('pb').style.width=(p||0)+'%';window.scrollTo(0,0);const f=$('app').querySelector('h1,h2');if(f){f.setAttribute('tabindex','-1');f.focus({preventScroll:true})}};
+const go=s=>{S.stage=s;save();render()};
+function render(){const s=S.stage;if(s==='welcome')return welcome();if(ORDER.includes(s))return ask(s);if(s==='safe')return safe();if(s==='rec')return rec();if(s==='tool')return tool();if(s==='check')return check();if(s==='saved')return saved();if(s==='done')return done()}
+const jp=ph=>{const N=Math.max(S.order.length,2);return Math.round((S.idx*3+ph)/(N*3)*100)};
+function openZalo(){const w=window.open(ZALO,'_blank','noopener');if(!w){const h=$('zlh');if(h)h.innerHTML='Trình duyệt chặn cửa sổ mới. <a href="'+ZALO+'" target="_blank" rel="noopener">Bấm vào đây để mở Zalo của Hưng</a>, rồi đính kèm file PDF vừa lưu.'}}
+window.addEventListener('afterprint',()=>{if(window.__zl){window.__zl=0;openZalo()}});
+function resetAll(){if(!confirm('Làm lại từ đầu sẽ xóa các câu trả lời, điểm đã chấm ở cả hai công cụ trên máy này. Bạn chắc chứ?'))return;try{localStorage.removeItem('hios_wheel_v1');localStorage.removeItem('hios-values-v1')}catch(e){}S={a:{},stage:'welcome',done:false,tc:{},tdone:{},prog:{banh:{d:0,t:100},gia:{d:0,t:250}},order:[],idx:0};save();render()}
+const STEPS=[
+{n:'Hiểu mình',q:'Mình không biết mình đang đứng ở đâu.',g:'Bạn nhìn rõ mình đang ở đâu và chọn một việc nhỏ làm trong 7 ngày tới.',t:'Công cụ: Bánh xe cuộc đời, Hệ thống giá trị.',st:'open',x:90,y:150},
+{n:'Nhẹ lòng',q:'Có chuyện cứ đè nặng, lặp đi lặp lại.',g:'Điều đang đè nặng được gỡ ra, bạn thấy lòng nhẹ hơn và phản ứng khác đi.',t:'Sắp mở. Trong lúc chờ, bạn có thể nhắn Hưng qua Zalo.',st:'soon',x:250,y:250},
+{n:'Tin vào mình',q:'Mình hay nghi ngờ, tự cản bước mình.',g:'Những suy nghĩ cản bước được thay bằng niềm tin giúp bạn đi tiếp.',t:'Sắp mở.',st:'soon',x:90,y:350},
+{n:'Chọn hướng đi',q:'Mình có nhiều lựa chọn nhưng chưa biết chọn gì.',g:'Bạn có một mục tiêu rõ ràng, của chính bạn.',t:'Sắp mở.',st:'soon',x:250,y:450},
+{n:'Bắt tay làm',q:'Mình biết rồi, nhưng chưa bắt đầu.',g:'Có kế hoạch và bước đi đầu tiên cho công việc, kinh doanh hoặc cuộc sống bạn muốn.',t:'Đã có công cụ trong Thư viện (ví dụ Mô hình kinh doanh).',st:'lib',x:110,y:550}];
+function welcome(){
+const W=340,H=680,Y0=70;
+const nodes=STEPS.map((p,i)=>{const L=p.x<170;const tag=p.st==='open'?'<em>Bạn bắt đầu từ đây</em>':p.st==='lib'?'<em class="s">Có trong Thư viện</em>':'<em class="s">Sắp mở</em>';
+return `<button class="nd ${p.st==='open'?'open':p.st==='soon'?'soon':''}${i===0?' sel':''}" data-i="${i}" style="left:${p.x/W*100}%;top:${(p.y-Y0)/H*100}%" aria-label="Chặng ${i+1}: ${p.n}">${i+1}</button>
+<div class="lb ${L?'':'r'}" style="top:${(p.y-Y0)/H*100}%;${L?`left:${(p.x+28)/W*100}%`:`right:${(W-p.x+28)/W*100}%`}"><b>${p.n}</b>${tag}</div>`}).join('');
+const IC=(n,t)=>`<div class="icd"><svg class="i" aria-hidden="true"><use href="#${n}"/></svg><div>${t}</div></div>`;
+const FT='font-family="\'Be Vietnam Pro\',sans-serif"';
+show(`<h1>Bạn không cần biết mình phải bắt đầu từ đâu. Mình sẽ đi cùng bạn từng bước.</h1>
+<p>Human Insight OS giúp bạn hiểu rõ mình, gỡ những điều đang vướng, rồi bước tiếp về phía mình muốn. Mỗi lần chỉ một việc nhỏ.</p>
+<div class="row cta"><button class="btn" id="go">${S.resume?'Tiếp tục hành trình':'Bắt đầu (khoảng 2 phút)'}</button>${S.started?'<button class="btn ghost" id="rs">Làm lại từ đầu</button>':''}</div>
+<p class="muted">Sáu câu hỏi ngắn để chọn việc đầu tiên phù hợp với bạn. Không có đáp án đúng hay sai.</p>
+
+<div class="secH"><i>1</i><h3>Hành trình này dành cho ai?</h3></div>
+<p>Dành cho bạn nếu bên ngoài mọi thứ vẫn chạy: bạn đi làm, lo việc nhà, gặp bạn bè, nhưng bên trong có chỗ chênh vênh mà chưa gọi tên được.</p>
+<figure class="ill"><svg viewBox="0 0 340 230" role="img" aria-label="Hình tảng băng: bề ngoài là đi làm, lo việc nhà; bên trong là chênh vênh, mông lung">
+<rect x="0" y="95" width="340" height="135" fill="rgba(90,149,230,.12)"/>
+<path d="M0 95q20-6 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0" fill="none" stroke="#5a95e6" stroke-width="1.5"/>
+<polygon points="140,95 165,42 192,95" fill="rgba(212,184,123,.25)" stroke="#D4B87B" stroke-width="1.8" stroke-linejoin="round"/>
+<path d="M110 95L222 95L262 135L236 188L170 212L108 190L76 140Z" fill="rgba(90,149,230,.22)" stroke="#5a95e6" stroke-width="1.8" stroke-linejoin="round"/>
+<text x="204" y="58" ${FT} font-size="12" fill="#e8dfd0">Điều người ngoài thấy:</text><text x="204" y="73" ${FT} font-size="12" fill="#e8dfd0">đi làm, lo việc nhà</text>
+<text x="169" y="143" text-anchor="middle" ${FT} font-size="13" font-weight="700" fill="#D4B87B">BÊN TRONG</text>
+<text x="169" y="162" text-anchor="middle" ${FT} font-size="12" fill="#e8dfd0">chênh vênh, mông lung</text>
+<text x="10" y="75" ${FT} font-size="10" letter-spacing="1" fill="#9eb0bb">BỀ NỔI</text><text x="10" y="126" ${FT} font-size="10" letter-spacing="1" fill="#9eb0bb">BÊN DƯỚI</text>
+</svg><figcaption>Điều người khác thấy chỉ là phần nổi. Hành trình này bắt đầu từ phần bên dưới.</figcaption></figure>
+<p>Có thể bạn đang nói với mình một trong những câu này:</p>
+<div class="icards">${IC('i-target','Mình không biết mình đang đứng ở đâu.')}${IC('i-wave','Có chuyện cứ đè nặng, lặp đi lặp lại.')}${IC('i-shield','Mình hay nghi ngờ, tự cản bước mình.')}${IC('i-route','Mình biết rồi, nhưng chưa bắt đầu.')}</div>
+
+<div class="secH"><i>2</i><h3>Con đường phía trước</h3></div>
+<div class="pt"><small>Hôm nay</small><p>Bạn vẫn đi làm, vẫn lo việc nhà, nhưng trong lòng có chỗ chênh vênh.</p></div>
+<div class="road" role="group" aria-label="Lộ trình 5 chặng">
+<svg viewBox="0 ${Y0} ${W} ${H}" aria-hidden="true"><path d="M170 70 L170 90 C170 120 90 110 90 150 C90 200 250 200 250 250 C250 300 90 300 90 350 C90 400 250 400 250 450 C250 500 110 500 110 550 C110 610 170 600 170 650 L170 740" fill="none" stroke="#a9bac5" stroke-opacity=".5" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+<path d="M170 70 L170 90 C170 120 90 110 90 150" fill="none" stroke="#d4b87b" stroke-width="4" stroke-linecap="round"/></svg>${nodes}</div>
+<div class="pt end"><small>Phiên bản bạn muốn</small><p>Bớt mông lung, tự tin làm những điều mình muốn, tự thiết kế được lộ trình cho chính mình, sống một cuộc đời đáng sống.</p></div>
+<div class="side2"><b>Khi cần nghỉ lại:</b> nếu bạn đang mệt, có thể dừng để chăm cơ thể và tinh thần (vận động, thiền, trò chuyện với người tin cậy) rồi quay lại bất cứ lúc nào.</div>
+<p class="muted" style="margin-top:18px">Chạm vào một chặng để xem:</p>
+<div class="det" id="det" aria-live="polite"></div>
+
+<div class="secH"><i>3</i><h3>Hành trình dẫn bạn đi như thế nào?</h3></div>
+<p>Bạn không phải chọn giữa nhiều công cụ. Hệ thống nghe câu trả lời của bạn, rồi đề xuất đúng việc cần làm trước. Mỗi lần chỉ một việc.</p>
+<div class="steps">
+<div class="stp"><i>A</i><div><b>Trả lời 6 câu hỏi ngắn.</b> Khoảng 2 phút, không có đáp án đúng hay sai.</div></div>
+<div class="stp"><i>B</i><div><b>Làm công cụ đầu tiên</b> được đề xuất riêng cho bạn.</div></div>
+<div class="stp"><i>C</i><div><b>Điểm dừng:</b> xem kết quả, ghi lại điều rút ra và việc nhỏ sẽ làm. Có nút tải kết quả về máy.</div></div>
+<div class="stp"><i>D</i><div><b>Làm công cụ thứ hai,</b> rồi lại có điểm dừng riêng.</div></div>
+<div class="stp"><i>E</i><div><b>Hoàn thành Chặng 1</b> và mở bước tiếp theo.</div></div>
+</div>
+<div class="icards">${IC('i-lock','<b>Làm đủ mới đi tiếp.</b> Mỗi công cụ cần hoàn thành hết câu hỏi thì mới sang bước sau, vì thiếu một phần thì kết quả không còn đúng.')}${IC('i-flag','<b>Mỗi công cụ có một điểm dừng</b> để bạn ghi lại kết quả và điều cần nhớ.')}${IC('i-down','<b>Tải kết quả bất cứ lúc nào.</b> Nếu công cụ đang làm dở, bản tải sẽ ghi rõ bạn đang trong hành trình công cụ đó.')}</div>
+
+<div class="secH"><i>★</i><h3>Một điều bạn nên nhớ</h3></div>
+<div class="trio"><div class="tile"><svg class="i" aria-hidden="true"><use href="#i-wheel"/></svg><b>Nhìn rõ mình</b><small>đang đứng ở đâu</small></div><span class="op">→</span><div class="tile"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg><b>Chọn một việc nhỏ</b><small>đúng chỗ, vừa sức</small></div><span class="op">→</span><div class="tile"><svg class="i" aria-hidden="true"><use href="#i-route"/></svg><b>Bước tiếp</b><small>từng chặng một</small></div></div>
+<p>Bạn không cần đi nhanh, chỉ cần đi đúng thứ tự. Câu trả lời của bạn được lưu ngay trên máy bạn, không gửi đi đâu nếu bạn chưa chủ động gửi.</p>
+<p class="tagline"><b>Hiểu mình sâu sắc. Kiến tạo phiên bản tốt hơn.</b><br><small>HƯNG TIBI · HUMAN INSIGHT OS</small></p>
+<div class="row"><button class="btn" id="go2">${S.resume?'Tiếp tục hành trình':'Bắt đầu từ Chặng 1'}</button></div>`,0);
+const det=i=>{const p=STEPS[i];$('det').innerHTML=`<h3>Chặng ${i+1} · ${p.n}</h3><p><q>${p.q}</q></p><p><b>Xong chặng này:</b> ${p.g}</p><p class="muted" style="margin:0">${p.t}</p>`;document.querySelectorAll('.nd').forEach(n=>n.classList.toggle('sel',+n.dataset.i===i))};
+det(0);document.querySelectorAll('.nd').forEach(n=>n.onclick=()=>det(+n.dataset.i));
+const st=()=>{S.started=1;go(S.resume||'q1')};
+$('go').onclick=st;$('go2').onclick=st;
+if($('rs'))$('rs').onclick=resetAll}
+function ask(id){const q=Q.find(x=>x.id===id),i=ORDER.indexOf(id);const cur=S.a[id];const multi=!!q.multi;let sel=multi?(Array.isArray(cur)?cur.slice():[]):(cur===undefined?null:cur);let other=S.a[id+'other']||'';const hasO=()=>multi?sel.includes('o'):sel==='o';
+const draw=()=>{show(`<p class="step">Câu ${i+1}/${ORDER.length}</p><h2>${q.t}</h2>${q.sub?`<p class="muted">${q.sub}</p>`:''}<div class="opts" role="group">${q.o.map((o,k)=>`<button class="opt${(multi?sel.includes(k):sel===k)?' on':''}" data-k="${k}" aria-pressed="${multi?sel.includes(k):sel===k}">${Array.isArray(o)?o[0]:o}</button>`).join('')}${q.other?`<button class="opt${hasO()?' on':''}" data-k="o" aria-pressed="${hasO()}">Khác, mình tự viết (lý do của riêng bạn)</button>`:''}</div>${q.other&&hasO()?`<label for="ot">${q.ol}</label><textarea id="ot" placeholder="Viết thoải mái, không có đúng sai. Chỉ bạn thấy dòng này.">${other}</textarea>`:''}<div class="row"><button class="btn" id="nx" ${(multi?sel.length:sel!==null)?'':'disabled'}>Tiếp tục</button>${i>0?'<button class="btn ghost" id="bk">Quay lại</button>':''}${q.skip?'<button class="btn ghost" id="sk">Bỏ qua</button>':''}</div>`,((i)/ORDER.length)*100);
+document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const k=b.dataset.k==='o'?'o':+b.dataset.k;if(multi){const p=sel.indexOf(k);if(p>=0)sel.splice(p,1);else if(sel.length<q.multi)sel.push(k)}else sel=k;draw()});
+if($('ot'))$('ot').oninput=e=>{other=e.target.value};
+$('nx').onclick=()=>{if(hasO()){S.a[id+'other']=other.trim()}S.a[id]=sel;nxt(id)};
+if($('bk'))$('bk').onclick=()=>go(ORDER[i-1]);if($('sk'))$('sk').onclick=()=>{S.a[id]=null;nxt(id)}};draw()}
+function nxt(id){if(id==='imp'&&S.a.imp===3)return go('safe');const i=ORDER.indexOf(id);go(i<ORDER.length-1?ORDER[i+1]:'rec')}
+function safe(){show(`<h2>Cảm ơn bạn đã nói thật.</h2><p>Điều bạn đang trải qua nghe khá nặng, và công cụ này chưa đủ để đồng hành ở mức đó. Mình khuyên bạn trò chuyện sớm với bác sĩ hoặc chuyên gia tâm lý, hoặc với một người thân bạn tin cậy.</p><p>Nếu bạn thấy không an toàn, hãy liên hệ ngay người ở gần bạn hoặc cơ sở y tế gần nhất.</p><div class="row"><button class="btn ghost" id="bk">Quay lại câu trước</button></div>`,0);$('bk').onclick=()=>go('imp')}
+function rec(){const a=S.a;const t=a.q1==='o'||a.q1===undefined||a.q1===null?TOOLS.banh:TOOLS[Q[0].o[a.q1][1]];S.tool=t===TOOLS.gia?'gia':'banh';if(!S.order.length||S.order[0]!==S.tool){S.order=[S.tool,S.tool==='banh'?'gia':'banh'];S.idx=0}save();
+const l1=(a.q4!=null&&OPEN[a.q4])||'Cảm ơn bạn đã chia sẻ.';const k3=Array.isArray(a.q3)?a.q3.find(x=>x!=='o'):undefined;const q3=k3!==undefined?BAR[k3]:'';
+const WISH={5:'Bạn muốn thu nhập tốt hơn. ',6:'Bạn muốn có một mối quan hệ tốt. ',7:'Bạn muốn một công việc tốt hơn. '};const wl=WISH[a.q1]||'';const long=a.q2===2?'<p>Vì cảm giác này đã đi cùng bạn khá lâu, sau bài này mình khuyên bạn trò chuyện cùng một người đồng hành.</p>':'';
+show(`<p class="step">Chặng 1 · Hiểu mình</p><h2>Việc đầu tiên của bạn: ${t.n}</h2><p>${wl}${l1} ${q3}</p><div class="card"><strong>${t.n}</strong><p class="muted" style="margin:6px 0 0">${t.d}</p></div>${long}<div class="row"><button class="btn" id="st">Làm ngay</button><button class="btn ghost" id="bk">Sửa câu trả lời</button></div>`,100);
+$('st').onclick=()=>{S.idx=0;go('tool')};$('bk').onclick=()=>go('q5')}
+
+function tool(){const key=cur();const t=TOOLS[key];const n=S.idx+1,N=S.order.length||2;show(`<p class="step">Chặng 1 · Công cụ ${n}/${N} · ${t.n}</p><iframe id="fr" src="${t.u}" title="${t.n}"></iframe><p class="muted" id="wst" role="status"></p><div class="row"><button class="btn" id="dn">Tôi đã làm xong</button><button class="btn ghost" id="bk">Quay lại</button></div><div class="card"><b>Lưu kết quả bất cứ lúc nào</b><p class="muted" style="margin:6px 0 12px">Nếu công cụ này chưa xong, bản tải sẽ ghi rõ bạn đang trong hành trình công cụ này (đã làm bao nhiêu).</p><div class="row" style="margin:0"><button class="btn ghost" id="pdf">Lưu thành PDF</button><button class="btn ghost" id="txt">Tải file văn bản</button></div></div>`,jp(0));
+gate();$('dn').onclick=()=>go('check');$('bk').onclick=()=>{if(S.idx>0){S.idx--;go('saved')}else go('rec')};$('pdf').onclick=printSum;$('txt').onclick=dlSum}
+const CHK={banh:[['c1','Nhìn vào bánh xe của bạn, bạn nhận ra điều gì rõ nhất?',8],['c2','Khía cạnh nào bạn muốn quan tâm trước, và vì sao?',4],['c3','Một việc nhỏ, cụ thể bạn sẽ làm trong 7 ngày tới (làm gì, vào lúc nào)?',12],['c4','Nếu bạn làm được, người thân quanh bạn có thể thấy điều gì khác ở bạn?',8]],
+gia:[['g1','Nhìn vào kết quả, điều gì bạn thấy đúng nhất, hoặc ngạc nhiên nhất, về cách bạn chọn và hành động?',8],['g2','Có điều bạn đang theo đuổi mà chưa thật sự khớp với điều bạn coi trọng không? Đó là gì?',8],['g3','Một việc nhỏ, cụ thể bạn sẽ làm trong 7 ngày tới để sống đúng hơn với điều quan trọng với mình (làm gì, vào lúc nào)?',12],['g4','Nếu bạn làm được, người thân quanh bạn có thể thấy điều gì khác ở bạn?',8]]};
+const ACT={banh:'c3',gia:'g3'};
+const chipH=(a,c)=>(a||[]).map(n=>`<span class="chip ${c}">${esc(n)}</span>`).join('');
+const vn=l=>'Giá trị '+l+' · '+((S.vres&&S.vres.names&&S.vres.names[l])||'');
+function resultCard(k,note){
+ if(k==='banh'&&S.wheelLows&&S.wheelLows.length)return `<div class="card"><p style="margin:0 0 6px"><b>Hai khía cạnh điểm thấp nhất</b> (cần được quan tâm):<br>${chipH(S.wheelLows,'lo')}</p><p style="margin:0 0 6px"><b>Hai khía cạnh điểm cao nhất</b> (điểm tựa của bạn):<br>${chipH(S.wheelHighs,'hi')}</p>${note?'<p class="muted" style="margin:0">Bạn có thể cân nhắc chọn một trong hai khía cạnh thấp ở câu thứ hai, và dựa vào điểm tựa của mình ở câu thứ ba.</p>':''}</div>`;
+ if(k==='gia'&&S.vres)return `<div class="card"><p style="margin:0 0 6px"><b>Mô hình thế giới của bạn</b> (điểm "Tôi" cao nhất):<br>${chipH(S.vres.top.map(vn),'hi')}</p><p style="margin:0 0 6px"><b>Giá trị dự trữ:</b><br>${chipH(S.vres.res.map(vn),'mid')||'<span class="muted">Không có</span>'}</p><p style="margin:0 0 6px"><b>Từ chối nhiều nhất:</b><br>${chipH(S.vres.rej.map(vn),'lo')}</p>${note?'<p class="muted" style="margin:0">Cấp độ cao hơn không có nghĩa là tốt hơn. Đây là cách nhìn bạn dùng nhiều nhất, để tự nhìn lại, không phải kết luận về con người bạn.</p>':''}</div>`;
+ return''}
+function check(){const key=cur();const F=CHK[key];const C=S.tc[key]||{};const t=TOOLS[key];const n=S.idx+1,N=S.order.length||2;
+show(`<p class="step">Điểm dừng · Công cụ ${n}/${N} · ${t.n}</p><h2>Trước khi sang bước tiếp, bạn ghi lại vài điều.</h2><p class="muted">Viết ngắn gọn và cụ thể. Chỉ bạn thấy những dòng này.</p>${resultCard(key,true)}${key==='gia'?'<h3 style="margin:18px 0 8px">Bảng tổng hợp điểm, 8 cấp độ ý thức và Bức tranh lớn</h3><iframe id="rf" class="rf" src="tools/he-thong-gia-tri.html?view=results" title="Kết quả Hệ thống giá trị"></iframe>':''}${F.map(f=>`<label for="${f[0]}">${f[1]}</label><textarea id="${f[0]}">${esc(C[f[0]]||'')}</textarea>`).join('')}<div id="er" class="err" role="alert"></div><div class="row"><button class="btn" id="ok">Ghi nhận kết quả công cụ này</button><button class="btn ghost" id="bk">Quay lại công cụ</button></div><div class="card"><b>Lưu kết quả</b><div class="row" style="margin-top:8px"><button class="btn ghost" id="pdf">Lưu thành PDF</button><button class="btn ghost" id="txt">Tải file văn bản</button></div></div>`,jp(1));
+const grab=()=>{const o={};F.forEach(f=>{o[f[0]]=$(f[0]).value.trim()});S.tc[key]=o;save();return o};
+$('pdf').onclick=()=>{grab();printSum()};$('txt').onclick=()=>{grab();dlSum()};
+$('ok').onclick=()=>{const o=grab();let bad=[];F.forEach(f=>{if(o[f[0]].length<f[2])bad.push(f[1])});
+ if(bad.length){$('er').textContent='Còn '+bad.length+' ý cần viết cụ thể hơn một chút. Bạn thử viết rõ hơn, hoặc nhắn Hưng qua Zalo nếu chưa biết viết gì.';return}
+ S.tdone[key]=true;go('saved')};$('bk').onclick=()=>{grab();go('tool')}}
+function saved(){const key=cur();const t=TOOLS[key];const N=S.order.length||2;const last=S.idx>=N-1;const nk=S.order[S.idx+1];const act=((S.tc[key]||{})[ACT[key]]||'');
+show(`<p class="step">Công cụ ${S.idx+1}/${N} · đã ghi nhận</p><h2>Bạn đã hoàn thành ${t.n}.</h2><p>Những điều cần ghi nhớ:</p>${resultCard(key,false)}<div class="card"><b>Việc nhỏ bạn chọn cho 7 ngày tới</b><p style="margin:6px 0 0">${esc(act)}</p></div><div class="card"><b>Lưu kết quả của bạn</b><p class="muted" style="margin:6px 0 12px">Bản tóm tắt gồm câu trả lời định hướng, kết quả công cụ và điểm dừng. Bạn có thể gửi cho Hưng qua Zalo để Hưng hiểu bạn hơn. Chỉ gửi khi bạn muốn.</p><div class="row" style="margin:0"><button class="btn ghost" id="pdf">Lưu thành PDF</button><button class="btn ghost" id="txt">Tải file văn bản</button><button class="btn ghost" id="zl">Gửi Zalo cho Hưng</button></div><p class="muted" style="margin:10px 0 0" id="zlh">Bấm "Gửi Zalo cho Hưng": trang sẽ lưu PDF, rồi mở tin nhắn Zalo với Hưng. Bạn đính kèm file PDF vừa lưu và bấm gửi. Chỉ gửi khi bạn muốn.</p></div>${last?'<div class="row"><button class="btn" id="fin">Hoàn thành Chặng 1</button></div>':`<div class="card"><b>Tiếp theo: ${TOOLS[nk].n}</b>${nk==='gia'?`<div class="trio" style="margin:14px 0 8px"><div class="tile"><svg class="i" aria-hidden="true"><use href="#i-wheel"/></svg><b>Bánh xe cuộc đời</b><small>giúp bạn nhìn thấy cuộc sống hiện tại</small></div><span class="op">+</span><div class="tile"><svg class="i" aria-hidden="true"><use href="#i-compass"/></svg><b>Hệ thống giá trị</b><small>khám phá điều bên trong đang định hình cuộc sống đó</small></div><span class="op">=</span><div class="tile"><svg class="i" aria-hidden="true"><use href="#i-route"/></svg><b>Hướng đi phù hợp</b><small>điều bạn thực sự muốn thay đổi, và vì sao</small></div></div><p class="muted" style="margin:0 0 12px">Khi hiểu rõ hơn cả hai, bạn sẽ có thêm cơ sở để lựa chọn điều mình thực sự muốn thay đổi, lý do mình muốn thay đổi và hướng đi phù hợp với bản thân.</p>`:''}<p class="muted" style="margin:6px 0 12px">${TOOLS[nk].d}</p><div class="row" style="margin:0"><button class="btn" id="nx2">Làm tiếp ${TOOLS[nk].n}</button></div></div>`}<div class="row"><button class="btn ghost" id="bk">Sửa điểm dừng</button></div>`,jp(2));
+$('pdf').onclick=printSum;$('txt').onclick=dlSum;$('bk').onclick=()=>go('check');$('zl').onclick=()=>{window.__zl=1;printSum()};
+if($('nx2'))$('nx2').onclick=()=>{S.idx++;go('tool')};if($('fin'))$('fin').onclick=()=>{S.done=true;go('done')}}
+
+const esc=x=>String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function ansOf(q){const v=S.a[q.id];const out=[];const lab=k=>{const o=q.o[k];return Array.isArray(o)?o[0]:o};
+ if(v==null)return['(bỏ qua)'];
+ (Array.isArray(v)?v:[v]).forEach(k=>{if(k==='o')out.push('Khác: '+(S.a[q.id+'other']||'(không viết)'));else out.push(lab(k))});return out}
+function stat(k){const p=S.prog[k]||{d:0,t:TOT[k]};if(S.tdone[k])return['Đã hoàn thành','ok'];if(p.d>=p.t)return['Đã làm xong công cụ, chưa ghi nhận điểm dừng','wip'];if(p.d>0)return[`Đang trong hành trình công cụ này (đã làm ${p.d}/${p.t}${UNIT[k]})`,'wip'];return['Chưa bắt đầu','no']}
+function sumData(){const d=new Date();const pad=n=>String(n).padStart(2,'0');const ord=S.order.length?S.order:[];
+ const sections=[{h:'Câu trả lời ở phần định hướng',items:Q.map(q=>({q:q.t,a:ansOf(q)}))}];
+ const allDone=ord.length>0&&ord.every(k=>S.tdone[k]);
+ const status=allDone?'Đã hoàn thành Chặng 1':(ord.length?'Đang trong hành trình · công cụ hiện tại: '+TOOLS[cur()].n:'Mới ở phần định hướng, chưa bắt đầu công cụ');
+ if(ord.length)sections.push({h:'Các công cụ trong Chặng 1',items:ord.map((k,i)=>({q:`Công cụ ${i+1}: ${TOOLS[k].n}`,a:[stat(k)[0]]}))});
+ ord.forEach(k=>{const t=TOOLS[k],p=S.prog[k]||{d:0,t:TOT[k]};
+  if(k==='banh'){
+   if(p.d>=100&&S.wheelScores){const v=S.wheelScores.map(x=>x.v);const o=v.map((x,i)=>[x,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const lo=o.slice(0,2).map(x=>x[1]),hi=o.slice(-2).map(x=>x[1]);
+    sections.push({h:'Kết quả Bánh xe cuộc đời (điểm trung bình /10)',wheel:S.wheelScores,items:S.wheelScores.map((x,i)=>({q:x.n,a:[x.v.toFixed(1)],tag:lo.includes(i)?'Thấp':hi.includes(i)?'Cao':''}))})}
+   else if(p.d>0)sections.push({h:'Bánh xe cuộc đời · đang trong hành trình',items:[{q:'Tiến độ',a:[`Đã chấm ${p.d}/100 câu. Chưa có kết quả tổng vì chưa chấm đủ.`]}]})}
+  if(k==='gia'){
+   if(p.d>=p.t&&S.vres){const V=S.vres;sections.push({h:'Kết quả Hệ thống giá trị',items:[{q:'Mô hình thế giới của bạn',a:[V.top.map(vn).join('; ')]},{q:'Giá trị dự trữ',a:[V.res.length?V.res.map(vn).join('; '):'Không có']},{q:'Từ chối nhiều nhất',a:[V.rej.map(vn).join('; ')]}].concat(V.rows.map(r=>({q:vn(r.l),a:[`Tôi: ${r.toi} · Không phải tôi: ${r.not}`],tag:V.top.includes(r.l)?'Chính':V.res.includes(r.l)?'Dự trữ':V.rej.includes(r.l)?'Từ chối':''})))})}
+   else if(p.d>0)sections.push({h:'Hệ thống giá trị · đang trong hành trình',items:[{q:'Tiến độ',a:[`Đã làm ${p.d}/${p.t}. Chưa có kết quả tổng vì chưa làm đủ.`]}]})}
+  const C=S.tc[k]||{};const F=CHK[k];if(F.some(f=>(C[f[0]]||'').trim()))sections.push({h:`Điểm dừng · ${t.n}`+(S.tdone[k]?'':' (chưa ghi nhận)'),items:F.map(f=>({q:f[1],a:[C[f[0]]||'']}))})});
+ return{date:`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()}`,file:`hios-ket-qua-${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,status,sections}}
+function sumText(){const D=sumData();let t=`HUMAN INSIGHT OS - KẾT QUẢ CHẶNG 1\nNgày: ${D.date}\nTrạng thái: ${D.status}\n`;D.sections.forEach(s=>{t+=`\n== ${s.h} ==\n`;s.items.forEach(i=>{t+=`- ${i.q}\n  ${i.a.join('; ')}${i.tag?' ['+i.tag+']':''}\n`})});return t}
+
+const ICO=["<path d=\"M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11\"/>", "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M8.5 14.3a4.2 4.2 0 0 0 7 0M9 9.6h.01M15 9.6h.01\"/>", "<path d=\"m3 10 9-7 9 7v10H3z\"/><path d=\"M12 17s-3.2-1.9-3.2-4a1.8 1.8 0 0 1 3.2-1.1 1.8 1.8 0 0 1 3.2 1.1c0 2.1-3.2 4-3.2 4Z\"/>", "<circle cx=\"9\" cy=\"8\" r=\"3\"/><path d=\"M3 20v-1a6 6 0 0 1 12 0v1M16 5a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v1\"/>", "<path d=\"M6 3h12M6 21h12M8 3c0 5 4 6 4 9s-4 4-4 9M16 3c0 5-4 6-4 9s4 4 4 9\"/>", "<rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18M11 13v2h2v-2\"/>", "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M14.6 9.6c-.5-1-1.5-1.6-2.6-1.6-1.5 0-2.6.8-2.6 2s1.1 1.7 2.6 2 2.6.8 2.6 2-1.1 2-2.6 2c-1.1 0-2.1-.6-2.6-1.6M12 6v2M12 16v2\"/>", "<path d=\"M12 21v-9M12 14C5 14 4 9 4 5c5 0 8 2 8 7M12 12c0-5 3-8 8-8 0 5-2 9-8 9\"/>", "<rect x=\"2\" y=\"7\" width=\"20\" height=\"11\" rx=\"5.5\"/><path d=\"M7 10v4M5 12h4M16 11h.01M18.5 13.5h.01\"/>", "<path d=\"M12 4c-2.6 3-2.6 8 0 11 2.6-3 2.6-8 0-11Z\"/><path d=\"M9.7 13.4C6.6 13 4.4 11 4 8c3 0 5.2 1.5 6.2 3.6\"/><path d=\"M14.3 13.4c3.1-.4 5.3-2.4 5.7-5.4-3 0-5.2 1.5-6.2 3.6\"/><path d=\"M12 18c-3.6 0-6.6-1.4-8.4-4.2M12 18c3.6 0 6.6-1.4 8.4-4.2M6 21h12\"/>"];
+function radarSVG(sc){const cx=230,cy=220,R=105,n=10;const pt=(r,i)=>{const a=(-90+i*36)*Math.PI/180;return[cx+Math.cos(a)*r,cy+Math.sin(a)*r]};
+ const v=sc.map(x=>x.v),o=v.map((x,i)=>[x,i]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]),lo=o.slice(0,2).map(x=>x[1]),hi=o.slice(-2).map(x=>x[1]);let g='';
+ for(let k=2;k<=10;k+=2)g+=`<polygon points="${sc.map((_,i)=>pt(R*k/10,i).join(',')).join(' ')}" fill="none" stroke="#c9ced6" stroke-width="1"/>`;
+ sc.forEach((x,i)=>{const[a,b]=pt(R,i);g+=`<line x1="${cx}" y1="${cy}" x2="${a}" y2="${b}" stroke="#c9ced6"/>`;
+  const col=lo.includes(i)?'#b3261e':hi.includes(i)?'#1b7a43':'#222';const[lx,ly]=pt(R+30,i);const w=x.n.split(/\s+/);const L=[];let l='';w.forEach(q=>{const t=l?l+' '+q:q;if(t.length>12&&l){L.push(l);l=q}else l=t});if(l)L.push(l);
+  g+=`<text x="${lx}" y="${ly-((L.length-1)*7)+4}" text-anchor="middle" font-size="11.5" font-weight="${col==='#222'?400:700}" fill="${col}">${L.map((q,k)=>`<tspan x="${lx}" dy="${k?14:0}">${esc(q)}</tspan>`).join('')}</text>`;
+  const[ix,iy]=pt(R+84,i);g+=`<g transform="translate(${ix-11},${iy-11})" fill="none" stroke="#9a7424" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><svg width="22" height="22" viewBox="0 0 24 24">${ICO[i]}</svg></g>`});
+ g+=`<polygon points="${v.map((q,i)=>pt(R*q/10,i).join(',')).join(' ')}" fill="rgba(212,184,123,.35)" stroke="#b68a43" stroke-width="2.5" stroke-linejoin="round"/>`;
+ v.forEach((q,i)=>{const[a,b]=pt(R*q/10,i);g+=`<circle cx="${a}" cy="${b}" r="3.5" fill="#13293d"/>`});
+ return `<svg viewBox="0 -10 460 460" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">${g}</svg>`}
+function printSum(){const D=sumData();$('psum').innerHTML=`<h1>Human Insight OS · Kết quả Chặng 1</h1><p>Ngày: ${D.date}<br>Trạng thái: <b>${esc(D.status)}</b></p>`+D.sections.map(s=>{const body=s.items.map(i=>`<p><b>${esc(i.q)}</b><br>${esc(i.a.join('; ')).replace(/\n/g,'<br>')}${i.tag?` <span class="${i.tag==='Thấp'||i.tag==='Từ chối'?'lo':'hi'}">[${i.tag}]</span>`:''}</p>`).join('');return `<h2>${esc(s.h)}</h2>`+(s.wheel?`<div class="wrow"><div class="wrad">${radarSVG(s.wheel)}</div><div class="wlist">${body}</div></div>`:body)}).join('');window.print()}
+function dlSum(){const D=sumData();const b=new Blob(['﻿'+sumText()],{type:'text/plain;charset=utf-8'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=D.file+'.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function done(){const n=S.a.q5==='o'?'Bạn có thể nhắn Hưng qua Zalo để mình hiểu thêm điều bạn cần.':NEXT[S.a.q5!=null?S.a.q5:0];const link=(S.a.q5>0||S.a.q5==='o')?`<a class="btn" href="${ZALO}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Nhắn Hưng qua Zalo</a>`:`<a class="btn" href="thu-vien.html" style="text-decoration:none;display:inline-block">Mở Thư viện công cụ</a>`;
+const acts=S.order.map(k=>`<p style="margin:0 0 8px"><b>${TOOLS[k].n}:</b> ${esc((S.tc[k]||{})[ACT[k]]||'')}</p>`).join('');
+show(`<h2>Chặng 1 hoàn thành.</h2><p>Bạn đã làm đủ cả hai công cụ và ghi lại điểm dừng cho từng công cụ. Những việc nhỏ bạn chọn cho 7 ngày tới:</p><div class="card">${acts}</div><p>${n}</p><div class="card"><b>Lưu kết quả của bạn</b><p class="muted" style="margin:6px 0 12px">Bản tóm tắt gồm câu trả lời của bạn, kết quả hai công cụ và hai điểm dừng. Bạn lưu lại và gửi cho Hưng qua Zalo để Hưng hiểu bạn hơn. Chỉ gửi khi bạn muốn.</p><div class="row" style="margin:0"><button class="btn" id="pdf">Lưu thành PDF</button><button class="btn ghost" id="txt">Tải file văn bản</button></div></div><p class="muted">Chặng 2 · Nhẹ lòng đang được xây dựng. Khi sẵn sàng, mình sẽ mở nó ở đây.</p><div class="row">${link}<button class="btn ghost" id="bk">Xem lại điểm dừng</button><button class="btn ghost" id="rs">Làm lại từ đầu</button></div>`,100);$('pdf').onclick=printSum;$('txt').onclick=dlSum;$('rs').onclick=resetAll;$('bk').onclick=()=>{S.idx=Math.max(S.order.length-1,0);go('saved')}}
+if(S.stage&&S.stage!=='welcome'&&S.stage!=='safe'){S.resume=S.stage;}S.stage='welcome';save();render()
+</script>
+</body>
+</html>

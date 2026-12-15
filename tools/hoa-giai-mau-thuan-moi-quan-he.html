@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hóa giải mâu thuẫn Mối quan hệ · Hưng tibi Human Insight OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#091722;--navy:#13293d;--navy2:#1c3b52;--navy3:#24465d;--gold:#D4B87B;--bronze:#B68A43;--cream:#fff7ea;--muted:#a9bac5;--teal:#7bb5b0;--line:rgba(212,184,123,.25)}
+*{box-sizing:border-box}body{margin:0;color:var(--cream);font:15px/1.65 "Be Vietnam Pro",sans-serif;background:radial-gradient(ellipse at 50% 0,rgba(46,91,116,.34),transparent 50%),var(--bg)}
+h1,h2,h3,.hd{font-family:"Chakra Petch","Be Vietnam Pro",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:6px 0 8px}h1 em{color:var(--gold);font-style:normal}
+.lead{color:var(--muted);max-width:720px;margin:0 0 20px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
+.st{background:var(--navy);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--muted);text-align:left;font:inherit}
+.st b{display:block;font-family:"Chakra Petch";color:var(--gold);font-size:12px;letter-spacing:.1em}.st span{font-size:13px;font-weight:600}
+.st.on{background:var(--navy2);border-color:var(--gold);color:var(--cream)}
+.bar{height:4px;background:var(--navy);border-radius:4px;margin-bottom:18px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--bronze),var(--gold));border-radius:4px;transition:width .4s}
+.panel{display:none;animation:f .35s}.panel.on{display:block}@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.card{background:var(--navy);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:22px;color:var(--gold)}.card p{margin:6px 0;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+svg{width:100%;height:auto;display:block}
+.how{margin:10px 0 0;padding-left:18px;color:var(--cream)}.how li{margin:4px 0}
+label{font-size:12px;color:var(--gold);font-weight:600;display:block;margin:10px 0 3px}
+input[type=text],input[type=number],textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;color:var(--cream);padding:8px 10px;font:inherit}
+textarea{resize:vertical;min-height:70px;font-size:13px}
+.bmc{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:auto auto auto;gap:8px}
+.b{background:var(--navy2);border:1px solid var(--line);border-radius:12px;padding:10px;position:relative}
+.b h3{margin:0 0 4px;font-size:13px;color:var(--gold);letter-spacing:.03em}.b h3 i{font-style:normal;color:var(--bronze);margin-right:4px}
+.b textarea{background:transparent;border:0;padding:0;min-height:96px;color:var(--cream)}
+.b.k1{grid-column:1/3;grid-row:1/3}.b.k2{grid-column:3/5;grid-row:1}.b.k3{grid-column:5/7;grid-row:1/3;border-color:var(--gold)}
+.b.k4{grid-column:7/9;grid-row:1}.b.k5{grid-column:9/11;grid-row:1/3}.b.k6{grid-column:3/5;grid-row:2}.b.k7{grid-column:7/9;grid-row:2}
+.b.k8{grid-column:1/6;grid-row:3}.b.k9{grid-column:6/11;grid-row:3}
+.ladder{display:grid;gap:10px}.rung{display:grid;grid-template-columns:70px 1fr;gap:12px;background:var(--navy2);border:1px solid var(--line);border-radius:14px;padding:12px;align-items:center}
+.rung .n{font-family:"Chakra Petch";font-size:30px;color:var(--gold);text-align:center;line-height:1}.rung .n small{display:block;font-size:10px;color:var(--muted);letter-spacing:.1em}
+.rung input[type=text]{margin-top:4px}.row{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.res div{background:var(--navy2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.res b{display:block;font-family:"Chakra Petch";font-size:20px;color:var(--gold)}.res span{font-size:12px;color:var(--muted)}
+.res .big{background:linear-gradient(135deg,var(--bronze),var(--gold));border:0}.res .big b,.res .big span{color:var(--bg)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+button.btn{background:var(--gold);color:var(--bg);border:0;border-radius:10px;padding:10px 18px;font:700 14px "Chakra Petch";cursor:pointer;letter-spacing:.04em}
+button.btn.g{background:transparent;color:var(--gold);border:1px solid var(--line)}
+.tip{border-left:3px solid var(--gold);padding:6px 12px;background:rgba(212,184,123,.08);border-radius:0 8px 8px 0;margin-top:12px;font-size:13px}
+@media(max-width:820px){.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.bmc{display:flex;flex-direction:column}.rung{grid-template-columns:50px 1fr}}
+</style>
+<style id="hios-intro">
+.intro-panel{max-width:760px;margin:0 auto;box-sizing:border-box;color:#e8dfd0}
+.intro-panel .ip-eyebrow{letter-spacing:.18em;color:#D4B87B!important;font:700 12px 'Chakra Petch','Be Vietnam Pro',sans-serif;margin:0 0 6px}
+.intro-panel h1{margin:6px 0 10px}
+.intro-panel .ip-sub{margin:0 0 4px;color:#b9c8d0!important;font-size:16px}
+.intro-panel p,.intro-panel li{font-size:15px;line-height:1.65;color:#e8dfd0!important}
+.intro-panel ul{margin:6px 0 0;padding-left:20px}.intro-panel li{margin:3px 0}
+.intro-panel b{color:#fff7ea}
+.intro-panel svg.ip-i{width:26px;height:26px;stroke:#D4B87B;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.intro-panel .ip-secH{display:flex;align-items:center;gap:10px;margin:26px 0 8px;padding-top:18px;border-top:1px solid rgba(212,184,123,.25)}
+.intro-panel .ip-secH.first{border-top:0;padding-top:0;margin-top:20px}
+.intro-panel .ip-secH i{flex:none;color:#D4B87B;font:700 22px 'Chakra Petch',sans-serif;font-style:normal}
+.intro-panel .ip-secH i::after{content:"."}
+.intro-panel .ip-secH.nodot i::after{content:""}
+.intro-panel .ip-secH.nodot i{font-size:18px}
+.intro-panel .ip-secH h3{margin:0;font-size:19px;color:#fff7ea;font-family:'Chakra Petch','Be Vietnam Pro',sans-serif;font-weight:600}
+.intro-panel p.ip-big{font-size:17px;color:#fff7ea!important;border-left:3px solid #D4B87B;padding:2px 0 2px 14px;margin:14px 0}
+.intro-panel figure.ip-ill{margin:16px auto;max-width:400px;text-align:center}
+.intro-panel figure.ip-ill svg{width:100%;height:auto;display:block;max-height:none}
+.intro-panel figcaption{margin-top:6px;font-size:13px;line-height:1.5;color:#b9c8d0!important}
+.intro-panel .ip-box{display:flex;gap:14px;align-items:center;margin:12px 0;border-left:2px solid rgba(212,184,123,.5);padding:2px 0 2px 14px}
+.intro-panel .ip-box svg.ip-pic{flex:none;width:104px;height:104px;max-height:none}
+.intro-panel .ip-box h3{margin:0 0 4px;font-size:16px;color:#D4B87B;font-family:'Chakra Petch','Be Vietnam Pro',sans-serif;font-weight:600}
+.intro-panel .ip-box p{margin:0}
+.intro-panel .ip-icards{display:grid;gap:12px;margin:8px 0}
+.intro-panel .ip-icd{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.55}
+.intro-panel .ip-icd>div{min-width:0}
+.intro-panel .ip-icd svg.ip-i{margin-top:1px}
+.intro-panel .ip-let{flex:none;width:30px;text-align:center;font:800 26px/1.1 'Chakra Petch',sans-serif}
+.intro-panel .ip-reassure{margin:12px 0;border-left:3px solid #D4B87B;padding:2px 0 2px 14px;font-size:15px;line-height:1.6;color:#fff7ea;font-weight:500}
+.intro-panel .ip-parts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px;margin:12px 0}
+.intro-panel .ip-parts span{display:flex;align-items:center;gap:10px;font-size:13.5px;line-height:1.3;color:#e8dfd0}
+.intro-panel .ip-parts i{flex:none;color:#D4B87B;font:700 15px 'Chakra Petch',sans-serif;font-style:normal}
+.intro-panel .ip-parts i::after{content:"."}
+.intro-panel .ip-parts small{display:block;color:#b9c8d0;font-size:12px;margin-top:2px}
+.intro-panel .ip-steps{display:grid;gap:12px;margin-top:8px}
+.intro-panel .ip-stp{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.55;color:#e8dfd0}
+.intro-panel .ip-stp>i{flex:none;width:22px;color:#D4B87B;font:700 17px 'Chakra Petch',sans-serif;font-style:normal}
+.intro-panel .ip-stp>i::after{content:"."}
+.intro-panel .ip-stp small{display:block;color:#b9c8d0;font-size:12.5px;margin-top:6px}
+.intro-panel .ip-demo{margin:10px 0 0;padding:12px;border-radius:10px;background:rgba(0,0,0,.18)}
+.intro-panel .ip-demo .q{margin:0 0 8px;font-size:15px;font-weight:600;color:#fff7ea}
+.intro-panel button.ip-opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:1px solid rgba(212,184,123,.35)!important;border-radius:10px;background:rgba(255,255,255,.05)!important;color:#fff7ea!important;font:400 14.5px/1.45 'Be Vietnam Pro',sans-serif!important;cursor:pointer;box-shadow:none!important}
+.intro-panel button.ip-opt .rd{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #D4B87B;margin-top:2px;box-sizing:border-box}
+.intro-panel button.ip-opt.sel{border-color:#D4B87B!important;background:rgba(212,184,123,.18)!important}
+.intro-panel button.ip-opt.sel .rd{background:#D4B87B;box-shadow:inset 0 0 0 3px #13293d}
+.intro-panel .ip-warn{margin-top:16px;font-size:13.5px;color:#b9c8d0!important}
+.intro-panel .ip-trio{display:flex;align-items:stretch;gap:10px;margin:10px 0}
+.intro-panel .ip-tile{flex:1;min-width:0;padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.intro-panel .ip-tile svg.ip-i{width:52px;height:52px;stroke-width:1.5}
+.intro-panel .ip-tile b{font-size:18px;color:#fff7ea;line-height:1.3}
+.intro-panel .ip-tile small{font-size:15px;line-height:1.45;color:#d3dde3}
+.intro-panel .ip-op{align-self:center;font:700 34px 'Chakra Petch',sans-serif;color:#D4B87B}
+.intro-panel .ip-tagline{text-align:center;margin-top:18px;color:#D4B87B!important;font-size:17px}
+.intro-panel .ip-tagline small{color:#b9c8d0;letter-spacing:1.5px;font-size:11.5px}
+.intro-panel .ip-btn{margin-top:16px;padding:15px 26px;border:0;border-radius:12px;background:#D4B87B;color:#13293d;font:700 16px 'Be Vietnam Pro',sans-serif;cursor:pointer;box-shadow:0 4px 0 #8f6f2e,0 8px 18px rgba(0,0,0,.35)}
+.intro-panel .ip-btn:hover{background:#e0c78f}
+@media(max-width:480px){.intro-panel .ip-box{flex-direction:column;text-align:center}.intro-panel .ip-trio{flex-direction:column}.intro-panel .ip-op{display:none}.intro-panel .ip-parts{grid-template-columns:1fr}}
+</style>
+<style id="hios-reframe">
+.intro-panel .ip-steps.dots .ip-stp>i{width:8px;height:8px;border-radius:50%;background:#D4B87B;margin:9px 8px 0 5px;font-size:0}.intro-panel .ip-steps.dots .ip-stp>i::after{content:""}
+.intro-panel .ip-small-h{margin:14px 0 2px;font-size:13px;color:#D4B87B!important}.intro-panel ul.ip-small{margin:0;padding-left:18px}.intro-panel ul.ip-small li{font-size:12.5px;line-height:1.55;color:#b9c8d0!important;margin:3px 0}.intro-panel ul.ip-small b{color:#e8dfd0}
+.chat{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.bc,.bu{max-width:88%;padding:10px 14px;white-space:pre-wrap;line-height:1.6}
+.bc{align-self:flex-start;background:var(--navy);border:1px solid var(--line);border-radius:14px 14px 14px 4px;color:var(--cream)}
+.bu{align-self:flex-end;background:rgba(212,184,123,.16);border:1px solid rgba(212,184,123,.4);border-radius:14px 14px 4px 14px;color:var(--cream)}
+.pin{position:sticky;top:0;z-index:5;background:var(--navy2);border:1px solid var(--gold);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--gold);margin:0 0 6px}
+.wg{background:var(--navy);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0 0;display:flex;flex-direction:column;gap:8px}
+.opt{background:var(--navy2);color:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:500 14.5px "Be Vietnam Pro",sans-serif;cursor:pointer;text-align:left}
+.opt:hover{border-color:var(--gold)}
+.sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}
+.opt.n{text-align:center;font:700 16px "Chakra Petch",sans-serif;padding:12px 0}
+.scl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.row2{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.sumc{display:grid;gap:8px}.sumc h3{margin:0;color:var(--gold);font-size:20px}
+.sr b{font-size:12px;color:var(--gold);display:block}.sum{white-space:pre-wrap;color:var(--cream);margin:2px 0 6px;font-size:14px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}
+.cmp div{background:var(--navy2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.cmp b{display:block;font:700 30px "Chakra Petch";color:var(--gold)}.cmp span{font-size:12px;color:var(--muted)}
+.cp{border:1px solid var(--gold);border-radius:12px;padding:12px;display:grid;gap:8px;margin:6px 0;background:rgba(212,184,123,.07)}.cp b{color:var(--gold)}.row2.left{justify-content:flex-start}a.lnk{display:inline-block;text-decoration:none;color:var(--gold);border:1px solid var(--line);border-radius:10px;padding:9px 16px;font:700 14px "Chakra Petch",sans-serif}a.lnk:hover{border-color:var(--gold)}#contactBox{margin:8px 0}.note{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.src{font-size:11.5px;color:var(--muted);text-align:center;margin-top:26px;letter-spacing:.04em}
+@media print{body{background:#fff;color:#000}.bar,.row2,#resetBtn,#contactBtn,#contactBox,.cp,.btn,.pin,.scl,.sc,textarea,.opt{display:none!important}.bc,.bu,.wg,.sumc,.cmp div{background:#fff;border:1px solid #999;color:#000}.sumc h3,.cmp b,.sr b{color:#000}.sum,.cmp span,.note{color:#000}.chat{display:none}}
+</style>
+<style>.sr summary{cursor:pointer;color:var(--gold);font-weight:600;font-size:13px;margin:6px 0}details.sr[open] summary{margin-bottom:10px}@media print{details.sr{display:block}}</style><style id="hios-btn-unify">
+/* Nút chính: vàng đồng. Nút phụ: xanh lam nhạt. Cả hai đều có "gờ" đáy để nhận ra là bấm được */
+@media screen{
+button.btn:not(.g),
+.ip-btn,
+button.btn.g{border-radius:12px!important;padding:12px 22px;font-weight:700!important;line-height:1.3;cursor:pointer;text-decoration:none;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease,background .12s ease}
+button.btn:not(.g),
+.ip-btn{background:#D4B87B!important;color:#13293d!important;border:0!important;box-shadow:0 4px 0 #8f6f2e,0 8px 18px rgba(0,0,0,.35)!important}
+button.btn:not(.g):hover:not(:disabled),
+.ip-btn:hover:not(:disabled){background:#D4B87B!important;color:#13293d!important;transform:translateY(1px);box-shadow:0 3px 0 #8f6f2e,0 6px 14px rgba(0,0,0,.35)!important;filter:brightness(1.05)}
+button.btn:not(.g):active:not(:disabled),
+.ip-btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 #8f6f2e,0 2px 6px rgba(0,0,0,.3)!important}
+button.btn:not(.g):disabled,
+.ip-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:0 2px 0 #8f6f2e!important;filter:none}
+button.btn.g{background:#2b5673!important;color:#fff7ea!important;border:1.5px solid #7fa3bc!important;box-shadow:0 4px 0 #0d2235,0 8px 18px rgba(0,0,0,.3)!important}
+button.btn.g:hover:not(:disabled){background:#356a8d!important;color:#fff7ea!important;transform:translateY(1px);box-shadow:0 3px 0 #0d2235,0 6px 14px rgba(0,0,0,.3)!important}
+button.btn.g:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 #0d2235,0 2px 6px rgba(0,0,0,.3)!important}
+button.btn.g:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:0 2px 0 #0d2235!important}
+button#contactBtn{background:#D4B87B!important;color:#13293d!important;border:0!important;box-shadow:0 4px 0 #8f6f2e,0 8px 18px rgba(0,0,0,.35)!important}
+button#contactBtn:hover:not(:disabled){background:#D4B87B!important;color:#13293d!important;transform:translateY(1px);box-shadow:0 3px 0 #8f6f2e,0 6px 14px rgba(0,0,0,.35)!important}
+button#contactBtn:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 #8f6f2e,0 2px 6px rgba(0,0,0,.3)!important}
+}
+</style>
+</head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9 0 5 2 5 5"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="#D4B87B"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 4.5 9-4.5"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5" fill="rgba(212,184,123,.35)"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="rgba(212,184,123,.35)"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol><symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h7a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h7"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5z" fill="rgba(212,184,123,.35)"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol></defs></svg><div class="wrap">
+<section id="intro" class="intro-panel">
+<p class="ip-eyebrow">VỊ TRÍ NHẬN THỨC · MỐI QUAN HỆ</p>
+<h1>Hóa giải <em>mâu thuẫn</em> Mối quan hệ</h1>
+<p class="ip-sub">Nhìn một mâu thuẫn từ ba vị trí: của bạn, của người kia và của một người quan sát, để cảm xúc nặng nề dịu xuống và bạn thấy thêm lựa chọn.</p>
+
+<div class="ip-secH first"><i>1</i><h3>Vì sao mâu thuẫn thường khó gỡ?</h3></div>
+<p>Khi có mâu thuẫn, ta thường chỉ nhìn bằng <b>một đôi mắt duy nhất: của mình</b>. Từ đó, mọi thứ có vẻ rất rõ: mình bị tổn thương, người kia sai, và họ nên thay đổi.</p>
+<p class="ip-big"><b>Nhìn từ một phía thì chỉ thấy được một nửa bức tranh.</b></p>
+<figure class="ip-ill" style="max-width:480px"><svg viewBox="0 0 420 300" role="img" aria-label="Ba vị trí nhận thức: vị trí 1 là chính bạn, vị trí 2 là đối phương, vị trí 3 là người quan sát khách quan, và mũi tên dẫn tới học hỏi">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D4B87B"/></marker></defs>
+<text x="210" y="16" text-anchor="middle" font-family="'Chakra Petch','Be Vietnam Pro',sans-serif" font-size="15" font-weight="700" letter-spacing="1.5" fill="#D4B87B">VỊ TRÍ NHẬN THỨC</text>
+<g font-family="'Chakra Petch','Be Vietnam Pro',sans-serif" font-size="13" font-weight="700" fill="#fff7ea" text-anchor="middle"><text x="210" y="38">Vị trí thứ 3</text><text x="64" y="140">Vị trí thứ 1</text><text x="352" y="140">Vị trí thứ 2</text></g>
+<rect x="160" y="190" width="100" height="94" rx="10" fill="none" stroke="#b9c8d0" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="210" y="246" text-anchor="middle" font-family="'Chakra Petch','Be Vietnam Pro',sans-serif" font-size="17" font-weight="700" fill="#e58a83">Học hỏi</text>
+<path d="M178 276h56" stroke="#D4B87B" stroke-width="5" stroke-linecap="round" marker-end="url(#ah)"/>
+<circle cx="210" cy="125" r="78" fill="#173247" stroke="#d66a62" stroke-width="1.8"/>
+<g fill="#5fb8c4"><circle cx="210" cy="56" r="6.5"/><path d="M200 66a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v15h-4v-11h-2v26h-5v-15h-2v15h-5v-26h-2v11h-4z"/></g>
+<g font-family="'Be Vietnam Pro',sans-serif" font-size="10" fill="#e8dfd0" text-anchor="middle"><text x="210" y="106" font-weight="700" fill="#fff7ea" font-size="10.5">Người quan sát khách quan:</text><text x="210" y="120">Không mâu thuẫn về lợi ích</text><text x="210" y="134">Không thành kiến, không để</text><text x="210" y="148">cảm xúc xen vào,</text><text x="210" y="162">lập luận logic</text></g>
+<circle cx="80" cy="218" r="66" fill="#173247" stroke="#e0a060" stroke-width="1.8"/>
+<g fill="#78b99c"><circle cx="80" cy="158" r="6.5"/><path d="M70 168a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v15h-4v-11h-2v26h-5v-15h-2v15h-5v-26h-2v11h-4z"/></g>
+<g font-family="'Be Vietnam Pro',sans-serif" font-size="9.5" fill="#e8dfd0" text-anchor="middle"><text x="80" y="214" font-weight="700" fill="#fff7ea" font-size="10">Thực tại của chúng ta:</text><text x="80" y="228">Bạn thấy gì, nghe gì, cảm</text><text x="80" y="241">nhận gì, đặt vào vị trí</text><text x="80" y="254">chính mình</text></g>
+<circle cx="340" cy="218" r="66" fill="#173247" stroke="#83b4dc" stroke-width="1.8"/>
+<g fill="#b79be0"><circle cx="340" cy="158" r="6.5"/><path d="M330 168a3 3 0 0 1 3-3h14a3 3 0 0 1 3 3v15h-4v-11h-2v26h-5v-15h-2v15h-5v-26h-2v11h-4z"/></g>
+<g font-family="'Be Vietnam Pro',sans-serif" font-size="9.5" fill="#e8dfd0" text-anchor="middle"><text x="340" y="214" font-weight="700" fill="#fff7ea" font-size="10">Thực tại của đối phương</text><text x="340" y="228">Cô ấy/ anh ấy thấy gì,</text><text x="340" y="241">nghe gì, cảm nhận trong</text><text x="340" y="254">vị trí của đối phương</text></g>
+<g stroke="#D4B87B" stroke-width="5" stroke-linecap="round" fill="none"><path d="M168 172L128 192" marker-end="url(#ah)"/><path d="M292 190L254 166" marker-end="url(#ah)"/></g>
+</svg><figcaption>Ba vị trí nhận thức: nhìn từ vị trí của bạn, của đối phương, rồi từ người quan sát khách quan để học hỏi.</figcaption></figure>
+<p>Tài liệu NLP mô tả: tự nhiên ta có nhiều góc nhìn khác nhau. Có lúc ta thấy mọi thứ rất mạnh mẽ chỉ từ quan điểm của riêng mình. Có lúc ta đặt mình vào vị trí người khác. Có lúc ta đứng ra ngoài để nhìn thẳng vào những gì đang xảy ra. Bài này giúp bạn <b>chủ động đi qua cả ba</b>.</p>
+
+<div class="ip-secH"><i>2</i><h3>Tác hại khi kẹt trong một góc nhìn</h3></div>
+<div class="ip-icards">
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-route"/></svg><div><b>Cãi đi cãi lại một chuyện:</b> mỗi bên giữ góc nhìn của mình, câu chuyện lặp lại mà không tiến triển.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-scale"/></svg><div><b>Đoán ý người kia theo hướng xấu:</b> bạn gán ý đồ cho họ mà chưa từng nhìn từ phía họ.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-layers"/></svg><div><b>Cảm xúc ở lại lâu:</b> giận, tổn thương hay ấm ức cứ quay về mỗi khi nhớ đến người đó.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-shield"/></svg><div><b>Phòng thủ và xa cách:</b> bạn né tránh, im lặng hoặc phản ứng gay gắt, làm khoảng cách rộng thêm.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-people"/></svg><div><b>Mối quan hệ bị bào mòn:</b> những mâu thuẫn nhỏ không được gỡ dần trở thành khoảng cách lớn.</div></div>
+</div>
+
+<div class="ip-secH"><i>3</i><h3>Lợi ích khi nhìn từ ba vị trí</h3></div>
+<div class="ip-icards">
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-user"/></svg><div><b>Hiểu rõ mình hơn:</b> bạn gọi được tên cảm xúc, giá trị và mong muốn thật sự của mình trong chuyện này.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-people"/></svg><div><b>Hiểu người kia hơn:</b> bạn thấy họ có thể đang nghĩ và mong điều gì, mà không cần đồng ý với cách họ hành xử.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-compass"/></svg><div><b>Thấy điểm chung:</b> từ bên ngoài, bạn nhận ra hai bên thường cùng muốn những điều gần nhau.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-sprout"/></svg><div><b>Có thêm lựa chọn:</b> bạn nhìn ra cách phản ứng mới thay vì phản xạ cũ.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-chart"/></svg><div><b>Nhẹ lòng hơn:</b> bạn tự chấm điểm cảm xúc tiêu cực trước và sau để thấy sự thay đổi.</div></div>
+</div>
+
+<div class="ip-secH"><i>4</i><h3>Hiểu không có nghĩa là chịu đựng</h3></div>
+<div class="ip-trio"><div class="ip-tile"><svg class="ip-i" aria-hidden="true"><use href="#i-user"/></svg><b>Từ mình</b><small>điều mình thấy và cần</small></div><span class="ip-op">→</span><div class="ip-tile"><svg class="ip-i" aria-hidden="true"><use href="#i-people"/></svg><b>Từ người kia</b><small>điều họ có thể thấy và cần</small></div><span class="ip-op">→</span><div class="ip-tile"><svg class="ip-i" aria-hidden="true"><use href="#i-compass"/></svg><b>Từ bên ngoài</b><small>điểm chung và lối đi</small></div></div>
+<p class="ip-reassure">Đặt mình vào vị trí người kia là để <b>hiểu</b>, không phải để bào chữa cho họ hay bắt bạn nhượng bộ. Bạn vẫn có quyền giữ ranh giới và nói "không" với điều làm bạn tổn thương.</p>
+
+<div class="ip-secH"><i>5</i><h3>Bài này giúp bạn bằng cách nào</h3></div>
+<p>Bài dựa trên kỹ thuật "Vị trí nhận thức" của NLP. Công cụ hỏi từng câu một và phản hồi theo câu trả lời của bạn. Bạn đi qua 6 bước:</p>
+<div class="ip-steps dots">
+<div class="ip-stp"><i></i><div><b>Bước 1 · Chọn mâu thuẫn.</b> Mô tả ngắn một mâu thuẫn với một người, và gọi tên cảm xúc tiêu cực bạn muốn buông bỏ.</div></div>
+<div class="ip-stp"><i></i><div><b>Bước 2 · Chấm điểm.</b> Từ 1 đến 10, với 10 là cao nhất, cảm xúc tiêu cực đó đang mấy điểm.</div></div>
+<div class="ip-stp"><i></i><div><b>Bước 3 · Vị trí 1, là chính bạn.</b> Nhìn tình huống bằng đôi mắt của bạn: điều bạn thấy, nghe, cảm nhận, nghĩ và mong muốn.</div></div>
+<div class="ip-stp"><i></i><div><b>Bước 4 · Vị trí 2, là người kia.</b> Tưởng tượng bạn bước vào đôi giày của họ và nhìn cùng tình huống đó từ phía họ.</div></div>
+<div class="ip-stp"><i></i><div><b>Bước 5 · Vị trí 3 rồi quay về vị trí 1.</b> Đứng ra ngoài làm người quan sát, tìm điểm chung và lời khuyên cho cả hai. Sau đó trở về chính mình để chọn cách cảm nhận và hành động mới.</div></div>
+<div class="ip-stp"><i></i><div><b>Bước 6 · Chấm điểm lại.</b> Nếu về 0, bạn hoàn thành. Nếu còn trên 0, bạn nói điều gì cần xảy ra để về 0 (một hành động do chính bạn khởi xướng), rồi đi thêm một vòng ngắn. Nếu đi nhiều vòng mà chưa hết, bạn có thể gửi file kết quả cho chuyên gia để coaching 1-1.</div></div>
+</div>
+<p class="ip-small-h"><b>Lưu ý nhỏ</b></p>
+<ul class="ip-small">
+<li><b>Chọn một mâu thuẫn thôi,</b> và hãy bắt đầu với chuyện bạn thấy đủ sức nhìn lại.</li>
+<li><b>Ở vị trí 2, bạn chỉ đang tưởng tượng.</b> Không ai biết chắc người kia nghĩ gì, nên cứ trả lời theo điều bạn hình dung được.</li>
+<li><b>Giữa các vị trí, hãy đứng dậy, lắc người và hít thở</b> (phá vỡ trạng thái) để thoát khỏi vị trí cũ trước khi sang vị trí mới.</li>
+<li><b>Câu nào chưa nghĩ ra,</b> bấm "Mình chưa nghĩ ra" để được hỏi theo cách khác.</li>
+</ul>
+<p class="ip-warn">Đây là công cụ hỗ trợ coaching và tự suy ngẫm, không thay thế tư vấn hay điều trị y tế, tâm lý. Nếu mối quan hệ có bạo lực, đe dọa hay ép buộc, bài này không phù hợp: hãy ưu tiên an toàn của bạn và tìm sự hỗ trợ từ người tin cậy hoặc chuyên gia. Nếu ký ức khiến bạn đau khổ nặng hoặc kéo dài, hãy dừng lại và nhờ chuyên gia hỗ trợ. Nội dung bạn nhập chỉ lưu trên trình duyệt này.</p>
+<p class="ip-tagline"><b>Hiểu mình sâu sắc. Kiến tạo phiên bản tốt hơn.</b><br><small>HƯNG TIBI · HUMAN INSIGHT OS</small></p>
+<p style="margin:16px 0 0"><button type="button" class="ip-btn" onclick="startRF()">Bắt đầu →</button></p>
+</section>
+
+<div id="app" hidden><p style="margin:0 0 6px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn g" onclick="showIntro()">← Giới thiệu</button><button type="button" class="btn g" id="resetBtn">Làm lại từ đầu</button><button type="button" class="btn g" id="contactBtn" hidden>Liên hệ coaching 1-1</button></p>
+<div id="contactBox" hidden></div>
+<h1>Coaching <em>ba vị trí</em></h1>
+<p class="lead">Mình sẽ hỏi bạn từng câu một. Bạn trả lời theo cách của bạn, ngắn hay dài đều được, và có thể dừng bất cứ lúc nào. Dữ liệu chỉ lưu trên trình duyệt này.</p>
+<div class="bar"><i id="pg" style="width:0"></i></div>
+<div id="pin" class="pin" hidden></div>
+<div id="chat" class="chat" aria-live="polite"></div>
+<div id="wg" class="wg"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const KEY='hio_conflict_v1';
+const THEMES=['Người yêu / vợ chồng','Cha mẹ / con cái','Anh chị em / người thân','Đồng nghiệp / cấp trên','Bạn bè','Khác'];
+const EMOS=['Giận','Tổn thương','Thất vọng','Oan ức, ấm ức','Sợ hãi, lo lắng','Xấu hổ','Buồn','Khác (tự viết)'];
+const who=()=>cut(S.who||'người kia',40);
+/* 4 vị trí: intro, câu hỏi đầy đủ (vòng 1), câu hỏi gợi ý khác, câu ngắn (vòng sau) */
+const POS=[
+ {n:'Vị trí 1 · Là chính bạn',col:'Vị trí 1',
+  intro:()=>'Vị trí 1 · Là chính bạn. Hãy đặt mình vào vị trí của bạn, nhìn tình huống bằng chính đôi mắt của bạn, như nó đang xảy ra với bạn.',
+  q:[()=>'Từ góc nhìn của bạn, chuyện này trông như thế nào, nghe như thế nào và cảm thấy như thế nào?',()=>'Bạn cảm thấy cảm xúc nào, và bạn đang nghĩ gì?',()=>'Quan điểm, cách nhìn sự việc và những giá trị nào của bạn đang bị chạm đến?',()=>'Niềm tin của bạn về chuyện này là gì, và kết quả bạn mong muốn là gì?'],
+  alt:[()=>'Thử nhớ lại khoảnh khắc đó: bạn thấy gì, nghe thấy câu nào, và cơ thể bạn phản ứng ra sao?',()=>'Nếu đặt tên cho cảm xúc mạnh nhất lúc đó, nó là gì? Trong đầu bạn đang tự nói gì?',()=>'Điều gì quan trọng với bạn trong chuyện này mà bạn thấy chưa được tôn trọng?',()=>'Bạn tin điều gì là đúng về chuyện này, và bạn mong mọi thứ kết thúc ra sao?'],
+  s:()=>'Từ vị trí của bạn, sau những gì đã nhận ra, điều gì còn vướng nhất lúc này và bạn thật sự mong muốn gì?'},
+ {n:'Vị trí 2 · Là người kia',col:'Vị trí 2',
+  intro:()=>'Vị trí 2 · Là '+who()+'. Hãy tưởng tượng bạn tháo giày ra và bước vào đôi giày của họ. Bạn chỉ đang tưởng tượng, chưa chắc biết đúng. Hiểu họ không có nghĩa là bạn phải đồng ý hay chịu đựng điều họ làm.',
+  q:[()=>'Từ vị trí của '+who()+', họ đang nghĩ gì về cùng tình huống này?',()=>'Hãy tưởng tượng điều họ cảm thấy là đúng về hoàn cảnh họ đang ở.',()=>'Từ phía họ, chuyện này trông như thế nào, nghe như thế nào và cảm thấy như thế nào?',()=>'Niềm tin của họ là gì, và kết quả họ mong muốn là gì?'],
+  alt:[()=>'Nếu '+who()+' kể chuyện này cho người bạn thân của họ, họ sẽ kể thế nào?',()=>'Điều gì có thể khiến họ thấy mình có lý khi hành động như vậy?',()=>'Nếu bạn là họ, trong lúc đó bạn thấy gì, nghe thấy gì và cảm thấy gì?',()=>'Họ có thể đang tin điều gì và muốn bảo vệ hay đạt được điều gì?'],
+  s:()=>'Từ vị trí của '+who()+', điều gì họ có thể cần hoặc lo sợ mà bạn chưa nhìn ra?'},
+ {n:'Vị trí 3 · Người quan sát',col:'Vị trí 3',
+  intro:()=>'Vị trí 3 · Người quan sát. Hãy đứng lên (có thể đứng lên ghế, tùy bạn) và nhìn xuống mối quan hệ giữa vị trí 1 và vị trí 2 như một người ngoài cuộc, bình tĩnh và không thiên vị.',
+  q:[()=>'Bạn quan sát được gì về mối quan hệ giữa hai người? Có nhận thức mới nào không?',()=>'Hai vị trí có điểm chung nào? Họ liên kết với nhau thế nào, và yếu tố chung trong kết quả họ mong muốn là gì?',()=>'Hãy để ý cách hai người nói chuyện và hành vi phi ngôn ngữ của họ. Bạn thấy điều gì?',()=>'Từ vị trí khách quan này, bạn sẽ khuyên mỗi người điều gì?'],
+  alt:[()=>'Hình dung hai người như hai nhân vật trong một bộ phim. Bạn thấy điều gì đang lặp đi lặp lại giữa họ?',()=>'Cả hai có thể cùng muốn điều gì, ví dụ được tôn trọng, được hiểu, được yên ổn?',()=>'Giọng nói, ánh mắt và tư thế của mỗi người cho thấy điều gì?',()=>'Nếu một người bạn sáng suốt nhìn thấy cảnh này, họ sẽ nhắn nhủ gì với từng người?'],
+  s:()=>'Là người quan sát, điều gì sẽ giúp hai người gần nhau hơn, dù chỉ một chút?'},
+ {n:'Vị trí 4 · Trở về là chính bạn',col:'Vị trí 4',
+  intro:()=>'Vị trí 4 · Trở về là chính bạn. Hãy bước trở lại đôi giày của bạn ở vị trí 1, mang theo những gì vừa nhận ra.',
+  q:[()=>'Bạn đã học được gì về bản thân, về '+who()+' và về toàn bộ tình huống?',()=>'Bạn có những lựa chọn mới nào cho mình bây giờ?',()=>'Bạn chọn cảm thấy gì bây giờ?'],
+  alt:[()=>'Chuyện này cho bạn biết điều gì về điều bạn coi trọng, và về người kia?',()=>'Nếu chỉ làm khác đi một việc nhỏ trong cách bạn phản ứng, đó là việc gì?',()=>'Nếu được chọn, bạn muốn mang theo cảm giác nào khi nghĩ về chuyện này?'],
+  s:()=>'Trở về vị trí của bạn: bạn chọn cảm thấy gì bây giờ, và có lựa chọn nhỏ nào bạn chủ động làm được?'}
+];
+const UNSAFE=['tự tử','tự sát','không muốn sống','muốn chết','kết thúc cuộc đời','chấm dứt cuộc đời','tự làm đau','tự làm hại','tự hại','không muốn tồn tại'];
+const UNSAFE_ASCII=['tu sat','khong muon song','muon chet','ket thuc cuoc doi','tu lam hai'];
+const ABUSE=['bạo lực','bạo hành','đánh đập','đánh tôi','đánh mình','đánh em','đánh con','bị đánh','đe dọa','đe doạ','hành hạ','ép buộc','cưỡng ép','xâm hại','lạm dụng','đập phá','dọa giết'];
+const ABUSE_ASCII=['bao luc','bao hanh','danh dap','bi danh','de doa','hanh ha','ep buoc','xam hai','lam dung'];
+const LINKS=[['Zalo','https://zalo.me/0977683282'],['Telegram','https://t.me/+84977683282'],['Facebook','https://www.facebook.com/fbhungtibi']];
+const MAXR=3;
+const SELFRE=/(họ|anh ấy|anh ta|cô ấy|cô ta|người đó|người kia|chồng|vợ|sếp|mẹ|bố|ba|bạn ấy|cậu ấy)\s+(phải|cần phải|nên|xin lỗi|thay đổi|hiểu|nhận ra|chịu|tự biết)/i;
+const fresh=()=>({stage:'start',log:[],theme:'',who:'',event:'',emotion:'',before:null,rounds:[],pos:0,qi:0,more:0,altUsed:false,needAsked:false,keep:'',action:'',timeline:[],started:new Date().toISOString()});
+let S=fresh();
+try{const x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.log)S=Object.assign(fresh(),x)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const unsafe=t=>{const l=t.toLowerCase();return UNSAFE.some(p=>l.includes(p))||UNSAFE_ASCII.some(p=>norm(t).includes(p))};
+const abuse=t=>{const l=t.toLowerCase();return ABUSE.some(p=>l.includes(p))||ABUSE_ASCII.some(p=>norm(t).includes(p))};
+const short=s=>{const t=s.trim();return t.length<12||/^(không biết|ko biết|không có|chịu|không|ko)[.!\s]*$/i.test(t)};
+function cut(s,n=90){return s.length>n?s.slice(0,n).trim()+'…':s}
+const cur=()=>S.rounds[S.rounds.length-1];
+const finalScore=()=>{const a=S.timeline.filter(t=>t.k==='after');return a.length?a[a.length-1].v:null};
+const needExpert=()=>S.rounds.length>=MAXR&&finalScore()!==0&&finalScore()!==null;
+const qCount=()=>cur()&&cur().full?POS[S.pos].q.length:1;
+const qList=(r,p)=>r.full?POS[p].q.map(f=>f()):[POS[p].s()];
+
+function bubble(w,t){const d=document.createElement('div');d.className=w==='c'?'bc':'bu';d.textContent=t;$('#chat').appendChild(d)}
+function say(t,w='c'){S.log.push({w,t});bubble(w,t);save()}
+function drawLog(){$('#chat').innerHTML='';S.log.forEach(m=>bubble(m.w,m.t))}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+
+function progress(st){const base={start:0,theme:4,who:8,event:12,emotion:16,emotionOther:18,before:22,high:22,pause:22,after:80,need:86,loop:90,keep:94,action:97,summary:100};
+ if(st in base)return base[st];
+ const tot=15;let done=0;for(let i=0;i<S.pos;i++)done+=POS[i].q.length;done+=S.qi;return 25+Math.round(done/tot*50)}
+function setStage(st){S.stage=st;save();{const ne=needExpert();$('#contactBtn').hidden=!ne;if(!ne)$('#contactBox').hidden=true}$('#pg').style.width=progress(st)+'%';const pin=$('#pin');if(S.event&&S.before!==null&&st!=='summary'){pin.hidden=false;pin.textContent='Đang hóa giải mâu thuẫn với: '+who()+' · cảm xúc: '+(S.emotion||'…')}else pin.hidden=true}
+function prompt(st){setStage(st);const m=PR[st]?PR[st]():null;(Array.isArray(m)?m:m?[m]:[]).forEach(t=>say(t));widget(st)}
+const go=st=>prompt(st);
+function beginRound(){S.rounds.push({full:S.rounds.length===0,ans:[[],[],[],[]],more:[[],[],[],[]],after:null,need:''});S.pos=0;S.qi=0;S.more=0;S.altUsed=false;S.needAsked=false;save()}
+
+const PR={
+start:()=>'Bài này giúp bạn hóa giải một mâu thuẫn với một người bằng cách nhìn từ ba vị trí: của bạn, của họ và của người quan sát. Hãy chọn một chuyện bạn thấy đủ sức nhìn lại. Mình sẽ hỏi lần lượt và đi cùng bạn cho tới khi cảm xúc tiêu cực về 0 điểm. Bạn có thể dừng bất cứ lúc nào.',
+theme:()=>'Mâu thuẫn này là với ai, thuộc nhóm nào?',
+who:()=>'Người đó là ai với bạn? Bạn có thể viết tên hoặc vai trò (ví dụ: chồng mình, sếp, mẹ mình).',
+event:()=>'Chuyện gì đã xảy ra giữa hai người? Hãy mô tả ngắn, chỉ nêu sự việc.',
+emotion:()=>'Cảm xúc tiêu cực nào bạn muốn buông bỏ nhất trong chuyện này?',
+emotionOther:()=>'Bạn gọi tên cảm xúc đó là gì?',
+before:()=>'Từ 1 đến 10, với 10 là cao nhất, cảm xúc "'+S.emotion+'" này đang ở mấy điểm?',
+high:()=>'Điểm khá cao. Việc nhìn lại sẽ dễ hơn khi bạn đang đủ vững. Bạn muốn làm gì tiếp?',
+pause:()=>'Bạn có thể dừng ở đây. Hãy uống nước, hít thở chậm vài nhịp hoặc nói chuyện với người bạn tin tưởng. Tiến độ đã được lưu trên trình duyệt này. Nếu mức khó chịu vẫn rất cao hoặc kéo dài, hãy cân nhắc trao đổi với chuyên gia.',
+q:()=>{const out=[],r=cur(),p=POS[S.pos];if(S.qi===0)out.push(r.full?p.intro():'Vòng '+S.rounds.length+' · '+p.n+'.');
+ const L=qList(r,S.pos);out.push((r.full?(S.qi+1)+'/'+L.length+' · ':'')+L[S.qi]);return out},
+more:()=>'Còn gì nữa không? Còn điều gì khác bạn nhận ra từ '+POS[S.pos].col.toLowerCase()+' này?',
+more2:()=>'Bạn bổ sung nhé.',
+brk:()=>'Phá vỡ trạng thái: hãy đứng dậy, lắc nhẹ người và hít thở sâu vài nhịp để rời khỏi '+POS[S.pos].col.toLowerCase()+' trước khi sang vị trí tiếp theo.',
+after:()=>'Bây giờ cảm xúc tiêu cực "'+S.emotion+'" ở đâu? Còn đó hay đã biến mất? Từ 0 đến 10, nó còn mấy điểm?',
+need:()=>{const n=cur().after,pv=S.timeline.filter(t=>t.k!=='x').slice(-2)[0],p=pv?pv.v:S.before;
+ const fb=n<p?'Điểm đã giảm từ '+p+' xuống '+n+', nhưng chưa về 0.':'Điểm chưa giảm so với lần trước ('+p+' → '+n+'). Điều này không có nghĩa bạn làm sai, chỉ là cần nhìn thêm một vòng.';
+ return [fb,'Điều gì cần phải xảy ra để đi từ '+n+' về 0? Hãy chọn một hành động do chính bạn khởi xướng.']},
+loop:()=>{const r=S.rounds.length;return r>=MAXR?'Chúng ta đã đi qua '+r+' vòng mà điểm vẫn còn '+finalScore()+'. Có những mâu thuẫn cần một người đồng hành cùng bạn. Bạn có thể liên hệ coaching 1-1 với chuyên gia bên dưới, kèm file tổng hợp kết quả. Bạn cũng có thể tiếp tục thêm một vòng.':'Mình sẽ đi thêm một vòng ngắn qua cả bốn vị trí. Bạn muốn làm gì tiếp?'},
+keep:()=>['Chúc mừng bạn. Cảm xúc tiêu cực này đã về 0 điểm.','Điều bạn muốn nhớ từ lần này là gì?'],
+action:()=>'Bước nhỏ đầu tiên bạn có thể làm trong tuần này để giữ lại sự thay đổi này, hoặc để nói chuyện với '+who()+' theo cách mới, là gì?',
+summary:()=>'Đây là bản tổng hợp của bạn.'
+};
+
+function clearWg(){$('#wg').innerHTML=''}
+function choices(list,fn){const w=$('#wg');list.forEach((l,i)=>{const b=el('button','opt',l);b.type='button';b.onclick=()=>fn(l,i);w.appendChild(b)})}
+function scale(a,b,fn){const w=$('#wg'),g=el('div','sc');for(let n=a;n<=b;n++){const x=el('button','opt n',String(n));x.type='button';x.onclick=()=>fn(n);g.appendChild(x)}w.appendChild(g);const l=el('div','scl');l.appendChild(el('span','',a===0?'0 · hết rồi':'1'));l.appendChild(el('span','','10 · cao nhất'));w.appendChild(l)}
+function textbox(fn,skip){const w=$('#wg'),t=el('textarea');t.rows=3;t.placeholder='Viết câu trả lời của bạn…';w.appendChild(t);const r=el('div','row2');const s=el('button','btn','Gửi');s.type='button';const send=()=>{const v=t.value.trim();if(v)fn(v)};s.onclick=send;t.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))send()};if(skip){const k=el('button','btn g',skip.label);k.type='button';k.onclick=skip.fn;r.appendChild(k)}r.appendChild(s);w.appendChild(r);setTimeout(()=>{try{t.focus({preventScroll:true})}catch(e){}},50)}
+function widget(st){clearWg();W[st]&&W[st]();const w=$('#wg');setTimeout(()=>{try{w.scrollIntoView({behavior:'smooth',block:'end'})}catch(e){}},60)}
+function guard(v,st){
+ if(unsafe(v)){clearWg();say('Mình dừng bài ở đây. Điều bạn vừa viết cho thấy bạn có thể đang rất đau. Công cụ này không phù hợp cho lúc này. Hãy nói chuyện ngay với một người thân tin cậy hoặc chuyên gia tâm lý, y tế. Nếu bạn đang gặp nguy hiểm tức thời, hãy gọi cấp cứu 115 hoặc đến cơ sở y tế gần nhất.');choices(['Dừng bài này','Mình ổn, đó chỉ là cách nói. Tiếp tục'],(l,i)=>{if(i===0){showIntro()}else{say('Mình ổn, đó chỉ là cách nói.','u');widget(st)}});return true}
+ if(abuse(v)){clearWg();say('Mình dừng lại một chút. Nếu trong mối quan hệ này có bạo lực, đe dọa hoặc ép buộc, bài tập đặt mình vào vị trí của người kia không phù hợp, vì nó không nhằm biện minh cho hành vi gây hại. Điều quan trọng nhất lúc này là sự an toàn của bạn. Hãy nói với một người thân tin cậy hoặc chuyên gia, và nếu bạn đang gặp nguy hiểm tức thời, hãy gọi công an 113 hoặc cấp cứu 115.');choices(['Dừng bài này','Không phải bạo lực hay đe dọa. Tiếp tục'],(l,i)=>{if(i===0){showIntro()}else{say('Không phải bạo lực hay đe dọa.','u');widget(st)}});return true}
+ return false}
+const T=(st,fn,skip)=>textbox(v=>{if(guard(v,st))return;say(v,'u');fn(v)},skip);
+
+/* ---- báo cáo gửi chuyên gia ---- */
+function report(){const L=[],d=new Date().toLocaleString('vi-VN'),f=finalScore();
+ const add=(k,v)=>{if(v!==null&&v!==undefined&&v!=='')L.push(k+': '+v)};
+ L.push('KẾT QUẢ HÓA GIẢI MÂU THUẪN TRONG MỐI QUAN HỆ (3 VỊ TRÍ NHẬN THỨC)','Hưng tibi · Human Insight OS','Xuất lúc: '+d,'','== THÔNG TIN BAN ĐẦU ==');
+ add('Nhóm mối quan hệ',S.theme);add('Người trong mâu thuẫn',S.who);add('Sự việc',S.event);add('Cảm xúc tiêu cực',S.emotion);add('Điểm ban đầu (1-10)',S.before);
+ L.push('','== DIỄN TIẾN ĐIỂM ==');
+ const tl=[S.before].concat(S.timeline.filter(t=>t.k==='after').map(t=>t.v));L.push(tl.filter(v=>v!==null&&v!==undefined).join(' → ')+' (số vòng: '+S.rounds.length+')');
+ S.rounds.forEach((r,i)=>{L.push('','== VÒNG '+(i+1)+' ==');POS.forEach((p,pi)=>{L.push('-- '+p.n);const qs=qList(r,pi);qs.forEach((q,j)=>{L.push('- '+q);L.push('  → '+(r.ans[pi][j]||'(không trả lời)'))});(r.more[pi]||[]).forEach(m=>L.push('  + bổ sung: '+m))});add('Điểm sau vòng',r.after);add('Hành động do mình khởi xướng để về 0 điểm',r.need)});
+ L.push('','== KẾT QUẢ HIỆN TẠI ==');L.push(f===0?'Cảm xúc tiêu cực đã về 0 điểm.':f===null?'Chưa hoàn thành vòng nào.':'Cảm xúc tiêu cực còn '+f+' điểm, chưa về 0.');
+ add('Điều muốn nhớ',S.keep);add('Bước nhỏ đầu tiên',S.action);
+ L.push('','Lưu ý: file này chứa thông tin cá nhân do chính người dùng nhập. Chỉ gửi cho chuyên gia khi bạn đồng ý.');return L.join('\n')}
+function download(){const t=report(),b=new Blob(['﻿'+t],{type:'text/plain;charset=utf-8'}),a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(b);a.download='Ket-qua-hoa-giai-mau-thuan-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function copyReport(btn){const t=report();const done=()=>{btn.textContent='Đã sao chép';setTimeout(()=>btn.textContent='Sao chép nội dung',1800)};try{navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done))}catch(e){fallbackCopy(t,done)}}
+function fallbackCopy(t,done){const x=el('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');done()}catch(e){}x.remove()}
+function contactPanel(){const c=el('div','cp');c.appendChild(el('b','','Liên hệ coaching 1-1 với chuyên gia'));c.appendChild(el('p','note','Tải file tổng hợp kết quả bên dưới rồi gửi cho chuyên gia qua kênh bạn chọn, để buổi trao đổi bắt đầu từ chính những gì bạn đã làm.'));
+ const r1=el('div','row2 left');const d=el('button','btn','Tải file tổng hợp');d.type='button';d.onclick=download;const cp=el('button','btn g','Sao chép nội dung');cp.type='button';cp.onclick=()=>copyReport(cp);r1.appendChild(d);r1.appendChild(cp);c.appendChild(r1);
+ const r2=el('div','row2 left');LINKS.forEach(([n,h])=>{const a=el('a','lnk',n);a.href=h;a.target='_blank';a.rel='noopener noreferrer';r2.appendChild(a)});c.appendChild(r2);
+ c.appendChild(el('p','note','File có thông tin cá nhân bạn đã nhập. Chỉ gửi khi bạn đồng ý.'));return c}
+
+function advancePos(){if(S.pos<3){S.pos++;S.qi=0;S.more=0;S.altUsed=false;go('q')}else go('after')}
+function afterQs(){const r=cur();if(!r.full){advancePos();return}if(S.pos===3){go('after');return}S.more=0;go('more')}
+
+const W={
+start:()=>choices(['Bắt đầu'],l=>{say(l,'u');go('theme')}),
+theme:()=>choices(THEMES,l=>{S.theme=l;say(l,'u');go('who')}),
+who:()=>T('who',v=>{S.who=v;go('event')}),
+event:()=>T('event',v=>{S.event=v;go('emotion')}),
+emotion:()=>choices(EMOS,(l,i)=>{say(l,'u');if(i===EMOS.length-1){go('emotionOther')}else{S.emotion=l;go('before')}}),
+emotionOther:()=>T('emotionOther',v=>{S.emotion=cut(v,40);go('before')}),
+before:()=>scale(1,10,n=>{S.before=n;S.timeline.push({k:'before',v:n});say(n+' / 10','u');if(n>=9)go('high');else{beginRound();go('q')}}),
+high:()=>choices(['Tiếp tục, mình ổn','Nghỉ một chút trước'],(l,i)=>{say(l,'u');if(i===0){beginRound();go('q')}else go('pause')}),
+pause:()=>choices(['Quay lại và tiếp tục'],l=>{say(l,'u');beginRound();go('q')}),
+q:()=>{const r=cur(),pi=S.pos,qi=S.qi,L=qList(r,pi),n=L.length,full=r.full;
+ const next=()=>{if(qi<n-1){S.qi++;S.altUsed=false;go('q')}else afterQs()};
+ const store=v=>{r.ans[pi][qi]=v};
+ const skip={label:'Mình chưa nghĩ ra',fn:()=>{say('Mình chưa nghĩ ra','u');if(full&&!S.altUsed){S.altUsed=true;say('Thử nhìn theo cách khác: '+POS[pi].alt[qi]());widget('q')}else{store('(chưa có)');next()}}};
+ textbox(v=>{if(guard(v,'q'))return;say(v,'u');if(full&&!S.altUsed&&short(v)){S.altUsed=true;say('Thử nhìn theo cách khác: '+POS[pi].alt[qi]());widget('q');return}store(v);next()},skip)},
+more:()=>choices(['Còn, mình muốn bổ sung','Hết rồi'],(l,i)=>{say(l,'u');if(i===0&&S.more<3)go('more2');else go('brk')}),
+more2:()=>T('more2',v=>{cur().more[S.pos].push(v);S.more++;go('more')}),
+brk:()=>choices(['Mình đã lắc người và hít thở xong'],l=>{say(l,'u');advancePos()}),
+after:()=>scale(0,10,n=>{cur().after=n;S.timeline.push({k:'after',v:n});say(n+' / 10','u');go(n===0?'keep':'need')}),
+need:()=>T('need',v=>{if(!S.needAsked&&SELFRE.test(v)){S.needAsked=true;say('Mình để ý câu trả lời đang phụ thuộc vào việc người kia làm gì. Bạn không điều khiển được họ, nhưng bạn điều khiển được mình. Điều nào trong đó bạn có thể tự làm, tự nói hoặc tự chọn?');widget('need');return}cur().need=v;go('loop')}),
+loop:()=>{const many=S.rounds.length>=MAXR;
+ const opts=[['Đi thêm một vòng ngắn',()=>{beginRound();go('q')}],['Dừng và lưu kết quả',()=>go('summary')]];
+ if(many){opts[0][0]='Tiếp tục thêm một vòng';$('#wg').appendChild(contactPanel())}
+ choices(opts.map(x=>x[0]),(lab,i)=>{say(lab,'u');opts[i][1]()})},
+keep:()=>T('keep',v=>{S.keep=v;go('action')}),
+action:()=>T('action',v=>{S.action=v;go('summary')}),
+summary:()=>summary()
+};
+
+function summary(){const w=$('#wg');w.innerHTML='';const c=el('div','sumc'),f=finalScore();
+ const row=(k,v)=>{if(v===null||v===undefined||v==='')return;const d=el('div','sr');d.appendChild(el('b','',k));d.appendChild(el('p','sum',String(v)));c.appendChild(d)};
+ c.appendChild(el('h3','','Kết quả hóa giải mâu thuẫn'));
+ row('Mối quan hệ',S.theme+(S.who?' · '+S.who:''));row('Sự việc',S.event);row('Cảm xúc tiêu cực',S.emotion);
+ const cm=el('div','cmp');[['Điểm ban đầu',S.before],['Điểm hiện tại',f]].forEach(([k,v])=>{const d=el('div');d.appendChild(el('b','',v===null||v===undefined?'–':String(v)));d.appendChild(el('span','',k));cm.appendChild(d)});c.appendChild(cm);
+ const tl=[S.before].concat(S.timeline.filter(t=>t.k==='after').map(t=>t.v));if(tl.length>1)row('Diễn tiến điểm',tl.join(' → ')+' · '+S.rounds.length+' vòng');
+ const r0=S.rounds[0];
+ if(r0){const g=(p,i)=>{const a=r0.ans[p][i];return a&&a!=='(chưa có)'?a:''};
+  row('Điều bạn học được về bản thân, người kia và tình huống',g(3,0));row('Điểm chung nhìn thấy ở vị trí quan sát',g(2,1));row('Lời khuyên từ vị trí quan sát',g(2,3));row('Lựa chọn mới của bạn',g(3,1));row('Bạn chọn cảm thấy',g(3,2))}
+ row('Hành động do mình khởi xướng',S.rounds.map(r=>r.need).filter(Boolean).join('\n'));
+ row('Bước nhỏ đầu tiên',S.action);row('Điều muốn nhớ',S.keep);
+ const det=el('details');det.className='sr';const sm=el('summary','','Xem toàn bộ câu trả lời theo từng vị trí');det.appendChild(sm);
+ S.rounds.forEach((r,i)=>{POS.forEach((p,pi)=>{const qs=qList(r,pi);const a=qs.map((q,j)=>r.ans[pi][j]&&r.ans[pi][j]!=='(chưa có)'?q+'\n→ '+r.ans[pi][j]:'').filter(Boolean);(r.more[pi]||[]).forEach(m=>a.push('Bổ sung → '+m));if(a.length){const d=el('div','sr');d.appendChild(el('b','','Vòng '+(i+1)+' · '+p.n));d.appendChild(el('p','sum',a.join('\n\n')));det.appendChild(d)}})});
+ c.appendChild(det);
+ w.appendChild(c);
+ const r=el('div','row2');const p=el('button','btn','In / Lưu PDF');p.type='button';p.onclick=()=>{det.open=true;window.print()};const n=el('button','btn g','Làm với một mâu thuẫn khác');n.type='button';n.onclick=()=>{S=fresh();save();drawLog();go('start')};r.appendChild(n);r.appendChild(p);w.appendChild(r);
+ if(f!==0&&S.rounds.length){const m=el('button','btn g','Đi thêm một vòng');m.type='button';m.onclick=()=>{say('Đi thêm một vòng','u');beginRound();go('q')};w.insertBefore(m,r)}
+ if(needExpert())w.appendChild(contactPanel());
+ w.appendChild(el('p','note','Đây là công cụ hỗ trợ suy ngẫm, không thay thế tư vấn hay điều trị. Dựa trên tài liệu NLP Practitioner HD.02 (Lê Văn Nhật), phần câu hỏi gợi ý được biên soạn thêm.'))}
+
+function startRF(){$('#intro').hidden=true;$('#app').hidden=false;drawLog();if(S.log.length===0){go('start')}else{setStage(S.stage);widget(S.stage)}scrollTo({top:0,behavior:'smooth'})}
+function showIntro(){$('#app').hidden=true;$('#intro').hidden=false;scrollTo({top:0,behavior:'smooth'})}
+$('#resetBtn').onclick=()=>{if(confirm('Làm lại từ đầu? Dữ liệu hiện tại sẽ bị xóa.')){S=fresh();save();drawLog();$('#contactBox').hidden=true;$('#contactBtn').hidden=true;go('start')}};
+$('#contactBtn').onclick=()=>{const b=$('#contactBox');if(b.hidden){b.innerHTML='';b.appendChild(contactPanel());b.hidden=false}else b.hidden=true};
+</script>
+</div></body></html>

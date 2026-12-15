@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xóa bỏ suy nghĩ tiêu cực · Hưng tibi Human Insight OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#091722;--navy:#13293d;--navy2:#1c3b52;--navy3:#24465d;--gold:#D4B87B;--bronze:#B68A43;--cream:#fff7ea;--muted:#a9bac5;--teal:#7bb5b0;--line:rgba(212,184,123,.25)}
+*{box-sizing:border-box}body{margin:0;color:var(--cream);font:15px/1.65 "Be Vietnam Pro",sans-serif;background:radial-gradient(ellipse at 50% 0,rgba(46,91,116,.34),transparent 50%),var(--bg)}
+h1,h2,h3,.hd{font-family:"Chakra Petch","Be Vietnam Pro",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:6px 0 8px}h1 em{color:var(--gold);font-style:normal}
+.lead{color:var(--muted);max-width:720px;margin:0 0 20px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
+.st{background:var(--navy);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--muted);text-align:left;font:inherit}
+.st b{display:block;font-family:"Chakra Petch";color:var(--gold);font-size:12px;letter-spacing:.1em}.st span{font-size:13px;font-weight:600}
+.st.on{background:var(--navy2);border-color:var(--gold);color:var(--cream)}
+.bar{height:4px;background:var(--navy);border-radius:4px;margin-bottom:18px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--bronze),var(--gold));border-radius:4px;transition:width .4s}
+.panel{display:none;animation:f .35s}.panel.on{display:block}@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.card{background:var(--navy);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:22px;color:var(--gold)}.card p{margin:6px 0;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+svg{width:100%;height:auto;display:block}
+.how{margin:10px 0 0;padding-left:18px;color:var(--cream)}.how li{margin:4px 0}
+label{font-size:12px;color:var(--gold);font-weight:600;display:block;margin:10px 0 3px}
+input[type=text],input[type=number],textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;color:var(--cream);padding:8px 10px;font:inherit}
+textarea{resize:vertical;min-height:70px;font-size:13px}
+.bmc{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:auto auto auto;gap:8px}
+.b{background:var(--navy2);border:1px solid var(--line);border-radius:12px;padding:10px;position:relative}
+.b h3{margin:0 0 4px;font-size:13px;color:var(--gold);letter-spacing:.03em}.b h3 i{font-style:normal;color:var(--bronze);margin-right:4px}
+.b textarea{background:transparent;border:0;padding:0;min-height:96px;color:var(--cream)}
+.b.k1{grid-column:1/3;grid-row:1/3}.b.k2{grid-column:3/5;grid-row:1}.b.k3{grid-column:5/7;grid-row:1/3;border-color:var(--gold)}
+.b.k4{grid-column:7/9;grid-row:1}.b.k5{grid-column:9/11;grid-row:1/3}.b.k6{grid-column:3/5;grid-row:2}.b.k7{grid-column:7/9;grid-row:2}
+.b.k8{grid-column:1/6;grid-row:3}.b.k9{grid-column:6/11;grid-row:3}
+.ladder{display:grid;gap:10px}.rung{display:grid;grid-template-columns:70px 1fr;gap:12px;background:var(--navy2);border:1px solid var(--line);border-radius:14px;padding:12px;align-items:center}
+.rung .n{font-family:"Chakra Petch";font-size:30px;color:var(--gold);text-align:center;line-height:1}.rung .n small{display:block;font-size:10px;color:var(--muted);letter-spacing:.1em}
+.rung input[type=text]{margin-top:4px}.row{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.res div{background:var(--navy2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.res b{display:block;font-family:"Chakra Petch";font-size:20px;color:var(--gold)}.res span{font-size:12px;color:var(--muted)}
+.res .big{background:linear-gradient(135deg,var(--bronze),var(--gold));border:0}.res .big b,.res .big span{color:var(--bg)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+button.btn{background:var(--gold);color:var(--bg);border:0;border-radius:10px;padding:10px 18px;font:700 14px "Chakra Petch";cursor:pointer;letter-spacing:.04em}
+button.btn.g{background:transparent;color:var(--gold);border:1px solid var(--line)}
+.tip{border-left:3px solid var(--gold);padding:6px 12px;background:rgba(212,184,123,.08);border-radius:0 8px 8px 0;margin-top:12px;font-size:13px}
+@media(max-width:820px){.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.bmc{display:flex;flex-direction:column}.rung{grid-template-columns:50px 1fr}}
+</style>
+<style id="hios-intro">
+.intro-panel{max-width:760px;margin:0 auto;box-sizing:border-box;color:#e8dfd0}
+.intro-panel .ip-eyebrow{letter-spacing:.18em;color:#D4B87B!important;font:700 12px 'Chakra Petch','Be Vietnam Pro',sans-serif;margin:0 0 6px}
+.intro-panel h1{margin:6px 0 10px}
+.intro-panel .ip-sub{margin:0 0 4px;color:#b9c8d0!important;font-size:16px}
+.intro-panel p,.intro-panel li{font-size:15px;line-height:1.65;color:#e8dfd0!important}
+.intro-panel ul{margin:6px 0 0;padding-left:20px}.intro-panel li{margin:3px 0}
+.intro-panel b{color:#fff7ea}
+.intro-panel svg.ip-i{width:26px;height:26px;stroke:#D4B87B;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.intro-panel .ip-secH{display:flex;align-items:center;gap:10px;margin:26px 0 8px;padding-top:18px;border-top:1px solid rgba(212,184,123,.25)}
+.intro-panel .ip-secH.first{border-top:0;padding-top:0;margin-top:20px}
+.intro-panel .ip-secH i{flex:none;color:#D4B87B;font:700 22px 'Chakra Petch',sans-serif;font-style:normal}
+.intro-panel .ip-secH i::after{content:"."}
+.intro-panel .ip-secH.nodot i::after{content:""}
+.intro-panel .ip-secH.nodot i{font-size:18px}
+.intro-panel .ip-secH h3{margin:0;font-size:19px;color:#fff7ea;font-family:'Chakra Petch','Be Vietnam Pro',sans-serif;font-weight:600}
+.intro-panel p.ip-big{font-size:17px;color:#fff7ea!important;border-left:3px solid #D4B87B;padding:2px 0 2px 14px;margin:14px 0}
+.intro-panel figure.ip-ill{margin:16px auto;max-width:400px;text-align:center}
+.intro-panel figure.ip-ill svg{width:100%;height:auto;display:block;max-height:none}
+.intro-panel figcaption{margin-top:6px;font-size:13px;line-height:1.5;color:#b9c8d0!important}
+.intro-panel .ip-box{display:flex;gap:14px;align-items:center;margin:12px 0;border-left:2px solid rgba(212,184,123,.5);padding:2px 0 2px 14px}
+.intro-panel .ip-box svg.ip-pic{flex:none;width:104px;height:104px;max-height:none}
+.intro-panel .ip-box h3{margin:0 0 4px;font-size:16px;color:#D4B87B;font-family:'Chakra Petch','Be Vietnam Pro',sans-serif;font-weight:600}
+.intro-panel .ip-box p{margin:0}
+.intro-panel .ip-icards{display:grid;gap:12px;margin:8px 0}
+.intro-panel .ip-icd{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.55}
+.intro-panel .ip-icd>div{min-width:0}
+.intro-panel .ip-icd svg.ip-i{margin-top:1px}
+.intro-panel .ip-let{flex:none;width:30px;text-align:center;font:800 26px/1.1 'Chakra Petch',sans-serif}
+.intro-panel .ip-reassure{margin:12px 0;border-left:3px solid #D4B87B;padding:2px 0 2px 14px;font-size:15px;line-height:1.6;color:#fff7ea;font-weight:500}
+.intro-panel .ip-parts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px;margin:12px 0}
+.intro-panel .ip-parts span{display:flex;align-items:center;gap:10px;font-size:13.5px;line-height:1.3;color:#e8dfd0}
+.intro-panel .ip-parts i{flex:none;color:#D4B87B;font:700 15px 'Chakra Petch',sans-serif;font-style:normal}
+.intro-panel .ip-parts i::after{content:"."}
+.intro-panel .ip-parts small{display:block;color:#b9c8d0;font-size:12px;margin-top:2px}
+.intro-panel .ip-steps{display:grid;gap:12px;margin-top:8px}
+.intro-panel .ip-stp{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.55;color:#e8dfd0}
+.intro-panel .ip-stp>i{flex:none;width:22px;color:#D4B87B;font:700 17px 'Chakra Petch',sans-serif;font-style:normal}
+.intro-panel .ip-stp>i::after{content:"."}
+.intro-panel .ip-stp small{display:block;color:#b9c8d0;font-size:12.5px;margin-top:6px}
+.intro-panel .ip-demo{margin:10px 0 0;padding:12px;border-radius:10px;background:rgba(0,0,0,.18)}
+.intro-panel .ip-demo .q{margin:0 0 8px;font-size:15px;font-weight:600;color:#fff7ea}
+.intro-panel button.ip-opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:1px solid rgba(212,184,123,.35)!important;border-radius:10px;background:rgba(255,255,255,.05)!important;color:#fff7ea!important;font:400 14.5px/1.45 'Be Vietnam Pro',sans-serif!important;cursor:pointer;box-shadow:none!important}
+.intro-panel button.ip-opt .rd{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #D4B87B;margin-top:2px;box-sizing:border-box}
+.intro-panel button.ip-opt.sel{border-color:#D4B87B!important;background:rgba(212,184,123,.18)!important}
+.intro-panel button.ip-opt.sel .rd{background:#D4B87B;box-shadow:inset 0 0 0 3px #13293d}
+.intro-panel .ip-warn{margin-top:16px;font-size:13.5px;color:#b9c8d0!important}
+.intro-panel .ip-trio{display:flex;align-items:stretch;gap:10px;margin:10px 0}
+.intro-panel .ip-tile{flex:1;min-width:0;padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.intro-panel .ip-tile svg.ip-i{width:52px;height:52px;stroke-width:1.5}
+.intro-panel .ip-tile b{font-size:18px;color:#fff7ea;line-height:1.3}
+.intro-panel .ip-tile small{font-size:15px;line-height:1.45;color:#d3dde3}
+.intro-panel .ip-op{align-self:center;font:700 34px 'Chakra Petch',sans-serif;color:#D4B87B}
+.intro-panel .ip-tagline{text-align:center;margin-top:18px;color:#D4B87B!important;font-size:17px}
+.intro-panel .ip-tagline small{color:#b9c8d0;letter-spacing:1.5px;font-size:11.5px}
+.intro-panel .ip-btn{margin-top:16px;padding:15px 26px;border:0;border-radius:12px;background:#D4B87B;color:#13293d;font:700 16px 'Be Vietnam Pro',sans-serif;cursor:pointer;box-shadow:0 4px 0 #8f6f2e,0 8px 18px rgba(0,0,0,.35)}
+.intro-panel .ip-btn:hover{background:#e0c78f}
+@media(max-width:480px){.intro-panel .ip-box{flex-direction:column;text-align:center}.intro-panel .ip-trio{flex-direction:column}.intro-panel .ip-op{display:none}.intro-panel .ip-parts{grid-template-columns:1fr}}
+</style>
+<style id="hios-reframe">
+.intro-panel .ip-steps.dots .ip-stp>i{width:8px;height:8px;border-radius:50%;background:#D4B87B;margin:9px 8px 0 5px;font-size:0}.intro-panel .ip-steps.dots .ip-stp>i::after{content:""}
+.intro-panel .ip-small-h{margin:14px 0 2px;font-size:13px;color:#D4B87B!important}.intro-panel ul.ip-small{margin:0;padding-left:18px}.intro-panel ul.ip-small li{font-size:12.5px;line-height:1.55;color:#b9c8d0!important;margin:3px 0}.intro-panel ul.ip-small b{color:#e8dfd0}
+.chat{display:flex;flex-direction:column;gap:10px;margin:14px 0}
+.bc,.bu{max-width:88%;padding:10px 14px;white-space:pre-wrap;line-height:1.6}
+.bc{align-self:flex-start;background:var(--navy);border:1px solid var(--line);border-radius:14px 14px 14px 4px;color:var(--cream)}
+.bu{align-self:flex-end;background:rgba(212,184,123,.16);border:1px solid rgba(212,184,123,.4);border-radius:14px 14px 4px 14px;color:var(--cream)}
+.pin{position:sticky;top:0;z-index:5;background:var(--navy2);border:1px solid var(--gold);border-radius:10px;padding:8px 12px;font-size:13px;color:var(--gold);margin:0 0 6px}
+.wg{background:var(--navy);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0 0;display:flex;flex-direction:column;gap:8px}
+.opt{background:var(--navy2);color:var(--cream);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font:500 14.5px "Be Vietnam Pro",sans-serif;cursor:pointer;text-align:left}
+.opt:hover{border-color:var(--gold)}
+.sc{display:grid;grid-template-columns:repeat(auto-fit,minmax(44px,1fr));gap:6px}
+.opt.n{text-align:center;font:700 16px "Chakra Petch",sans-serif;padding:12px 0}
+.scl{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.row2{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.sumc{display:grid;gap:8px}.sumc h3{margin:0;color:var(--gold);font-size:20px}
+.sr b{font-size:12px;color:var(--gold);display:block}.sum{white-space:pre-wrap;color:var(--cream);margin:2px 0 6px;font-size:14px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0}
+.cmp div{background:var(--navy2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.cmp b{display:block;font:700 30px "Chakra Petch";color:var(--gold)}.cmp span{font-size:12px;color:var(--muted)}
+.cp{border:1px solid var(--gold);border-radius:12px;padding:12px;display:grid;gap:8px;margin:6px 0;background:rgba(212,184,123,.07)}.cp b{color:var(--gold)}.row2.left{justify-content:flex-start}a.lnk{display:inline-block;text-decoration:none;color:var(--gold);border:1px solid var(--line);border-radius:10px;padding:9px 16px;font:700 14px "Chakra Petch",sans-serif}a.lnk:hover{border-color:var(--gold)}#contactBox{margin:8px 0}.note{font-size:12.5px;color:var(--muted);margin:4px 0 0}
+.src{font-size:11.5px;color:var(--muted);text-align:center;margin-top:26px;letter-spacing:.04em}
+@media print{body{background:#fff;color:#000}.bar,.row2,#resetBtn,#contactBtn,#contactBox,.cp,.btn,.pin,.scl,.sc,textarea,.opt{display:none!important}.bc,.bu,.wg,.sumc,.cmp div{background:#fff;border:1px solid #999;color:#000}.sumc h3,.cmp b,.sr b{color:#000}.sum,.cmp span,.note{color:#000}.chat{display:none}}
+</style>
+<style id="hios-btn-unify">
+/* Nút chính: vàng đồng. Nút phụ: xanh lam nhạt. Cả hai đều có "gờ" đáy để nhận ra là bấm được */
+@media screen{
+button.btn:not(.g),
+.ip-btn,
+button.btn.g{border-radius:12px!important;padding:12px 22px;font-weight:700!important;line-height:1.3;cursor:pointer;text-decoration:none;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease,background .12s ease}
+button.btn:not(.g),
+.ip-btn{background:#D4B87B!important;color:#13293d!important;border:0!important;box-shadow:0 4px 0 #8f6f2e,0 8px 18px rgba(0,0,0,.35)!important}
+button.btn:not(.g):hover:not(:disabled),
+.ip-btn:hover:not(:disabled){background:#D4B87B!important;color:#13293d!important;transform:translateY(1px);box-shadow:0 3px 0 #8f6f2e,0 6px 14px rgba(0,0,0,.35)!important;filter:brightness(1.05)}
+button.btn:not(.g):active:not(:disabled),
+.ip-btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 #8f6f2e,0 2px 6px rgba(0,0,0,.3)!important}
+button.btn:not(.g):disabled,
+.ip-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:0 2px 0 #8f6f2e!important;filter:none}
+button.btn.g{background:#2b5673!important;color:#fff7ea!important;border:1.5px solid #7fa3bc!important;box-shadow:0 4px 0 #0d2235,0 8px 18px rgba(0,0,0,.3)!important}
+button.btn.g:hover:not(:disabled){background:#356a8d!important;color:#fff7ea!important;transform:translateY(1px);box-shadow:0 3px 0 #0d2235,0 6px 14px rgba(0,0,0,.3)!important}
+button.btn.g:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 #0d2235,0 2px 6px rgba(0,0,0,.3)!important}
+button.btn.g:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:0 2px 0 #0d2235!important}
+button#contactBtn{background:#D4B87B!important;color:#13293d!important;border:0!important;box-shadow:0 4px 0 #8f6f2e,0 8px 18px rgba(0,0,0,.35)!important}
+button#contactBtn:hover:not(:disabled){background:#D4B87B!important;color:#13293d!important;transform:translateY(1px);box-shadow:0 3px 0 #8f6f2e,0 6px 14px rgba(0,0,0,.35)!important}
+button#contactBtn:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 #8f6f2e,0 2px 6px rgba(0,0,0,.3)!important}
+}
+</style>
+</head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9 0 5 2 5 5"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="#D4B87B"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 4.5 9-4.5"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5" fill="rgba(212,184,123,.35)"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="rgba(212,184,123,.35)"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol><symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h7a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h7"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5z" fill="rgba(212,184,123,.35)"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol></defs></svg><div class="wrap">
+<section id="intro" class="intro-panel">
+<p class="ip-eyebrow">ĐỔI KHUNG · SUY NGHĨ TIÊU CỰC</p>
+<h1>Xóa bỏ <em>suy nghĩ tiêu cực</em></h1>
+<p class="ip-sub">Nhìn lại một sự kiện cũ từ một góc khác, để nó thôi làm bạn nặng lòng mỗi lần nhớ đến.</p>
+
+<div class="ip-secH first"><i>1</i><h3>Suy nghĩ tiêu cực là gì, và nó đóng vai trò gì?</h3></div>
+<p>Một sự kiện xảy ra rồi qua đi. Nhưng cách bạn <b>nghĩ về nó</b> thì còn ở lại, và thường quyết định bạn cảm thấy gì mỗi lần nhớ đến: "đáng lẽ mình không nên…", "sao mình ngu vậy", "chuyện đó hỏng hết rồi".</p>
+<p class="ip-big"><b>Cùng một sự kiện, cách nghĩ khác nhau cho ra cảm xúc khác nhau.</b></p>
+<figure class="ip-ill"><svg viewBox="0 0 340 130" role="img" aria-label="Sự kiện đi qua suy nghĩ rồi thành cảm xúc và hành động">
+<g font-family="'Be Vietnam Pro',sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">
+<rect x="6" y="38" width="86" height="50" rx="10" fill="rgba(255,255,255,.05)" stroke="#45647a" stroke-width="1.6"/><text x="49" y="68" fill="#fff7ea">Sự kiện</text>
+<rect x="127" y="30" width="86" height="66" rx="10" fill="#D4B87B"/><text x="170" y="58" fill="#13293d">Suy nghĩ</text><text x="170" y="76" fill="#13293d">về sự kiện</text>
+<rect x="248" y="38" width="86" height="50" rx="10" fill="rgba(212,184,123,.12)" stroke="#D4B87B" stroke-width="1.6"/><text x="291" y="58" fill="#fff7ea">Cảm xúc</text><text x="291" y="76" fill="#fff7ea">và hành động</text></g>
+<g fill="none" stroke="#D4B87B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M96 63h26M115 57l7 6-7 6M217 63h26M236 57l7 6-7 6"/></g>
+<text x="170" y="120" text-anchor="middle" font-family="'Be Vietnam Pro',sans-serif" font-size="12" fill="#b9c8d0">Điểm có thể thay đổi nằm ở giữa</text>
+</svg><figcaption>Sự kiện trong quá khứ không đổi được. Cách bạn nghĩ về nó thì có.</figcaption></figure>
+<p>Suy nghĩ tiêu cực không phải lúc nào cũng xấu. Nó có thể là tín hiệu cảnh báo, giúp bạn thận trọng và rút kinh nghiệm. Vấn đề bắt đầu khi nó <b>quay đi quay lại về một chuyện đã qua</b>, trong khi bạn không còn làm gì được cho chuyện đó nữa.</p>
+
+<div class="ip-secH"><i>2</i><h3>Tác hại khi để suy nghĩ tiêu cực ở lại</h3></div>
+<div class="ip-icards">
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-route"/></svg><div><b>Nghĩ đi nghĩ lại một chuyện:</b> mỗi lần nhớ, cảm giác khó chịu cũ lại quay về như mới xảy ra.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-layers"/></svg><div><b>Tốn năng lượng:</b> sức lực dành cho việc tự trách và tiếc nuối thì không còn để dùng cho hiện tại.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-scale"/></svg><div><b>Tự đánh giá thấp mình:</b> bạn nhìn lỗi nhiều hơn điểm mạnh và những gì mình đã làm được.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-shield"/></svg><div><b>Ngại thử lại:</b> sợ lặp lại chuyện cũ nên bạn né những việc mới có liên quan.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-people"/></svg><div><b>Ảnh hưởng người xung quanh:</b> dễ cáu, phòng thủ hoặc thu mình khi gặp tình huống gợi nhớ.</div></div>
+</div>
+
+<div class="ip-secH"><i>3</i><h3>Lợi ích khi bạn đổi khung và buông được suy nghĩ đó</h3></div>
+<div class="ip-icards">
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-sprout"/></svg><div><b>Nhẹ nhõm hơn:</b> nhớ lại chuyện cũ mà mức khó chịu giảm đi. Bạn tự chấm điểm trước và sau để thấy khác biệt.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-star"/></svg><div><b>Rút ra bài học:</b> sự kiện từ một vết đau trở thành kinh nghiệm bạn dùng được cho lần sau.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-compass"/></svg><div><b>Có thêm lựa chọn:</b> bạn thấy nhiều cách phản ứng hơn thay vì một phản xạ cũ.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-target"/></svg><div><b>Dồn sức cho hiện tại:</b> năng lượng quay về với việc bạn đang làm và điều bạn muốn.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-chart"/></svg><div><b>Quan hệ thoải mái hơn:</b> bạn bớt phản ứng theo nỗi khó chịu cũ, nên giao tiếp rõ ràng hơn.</div></div>
+</div>
+
+<div class="ip-secH"><i>4</i><h3>Vì sao việc này quan trọng</h3></div>
+<p>Suy nghĩ tiêu cực kéo dài hiếm khi tự biến mất, nhất là khi bạn cố "đừng nghĩ nữa". Nó thường chỉ yên khi bạn nhìn thẳng vào nó và tìm được ý nghĩa khác, có ích hơn. Nếu bỏ qua, nó dễ trở thành nền cảm xúc âm thầm ảnh hưởng quyết định, mục tiêu và mối quan hệ của bạn.</p>
+<div class="ip-trio"><div class="ip-tile"><svg class="ip-i" aria-hidden="true"><use href="#i-user"/></svg><b>Nhận ra</b><small>suy nghĩ đang làm bạn nặng lòng</small></div><span class="ip-op">→</span><div class="ip-tile"><svg class="ip-i" aria-hidden="true"><use href="#i-route"/></svg><b>Đổi khung</b><small>bằng các câu hỏi</small></div><span class="ip-op">→</span><div class="ip-tile"><svg class="ip-i" aria-hidden="true"><use href="#i-sprout"/></svg><b>Nhẹ lòng hơn</b><small>và đi tiếp</small></div></div>
+<p class="ip-reassure">"Xóa bỏ" ở đây không có nghĩa là quên hay phủ nhận chuyện đã xảy ra. Chuyện cũ vẫn là chuyện cũ. Điều thay đổi là cách bạn nghĩ về nó, và sức nặng nó còn đặt lên bạn.</p>
+
+<div class="ip-secH"><i>5</i><h3>Bài này giúp bạn bằng cách nào</h3></div>
+<p>Bài dựa trên kịch bản đổi khung của NLP. Công cụ hỏi từng câu một và phản hồi theo câu trả lời của bạn. Bạn đi qua 5 bước:</p>
+<div class="ip-steps dots">
+<div class="ip-stp"><i></i><div><b>Bước 1 · Chọn sự kiện.</b> Chọn nhóm suy nghĩ gần nhất với bạn, mô tả ngắn một sự kiện trong quá khứ mà bạn vẫn còn suy nghĩ tiêu cực về nó, rồi viết suy nghĩ đó thành một câu.</div></div>
+<div class="ip-stp"><i></i><div><b>Bước 2 · Chấm điểm.</b> Từ 1 đến 10, với 10 là tệ nhất, bạn thấy suy nghĩ tiêu cực này mấy điểm.</div></div>
+<div class="ip-stp"><i></i><div><b>Bước 3 · Mô tả vấn đề.</b> Cho biết vấn đề đó đang ảnh hưởng bạn ra sao hiện nay: cảm xúc, cơ thể, cách bạn cư xử.</div></div>
+<div class="ip-stp"><i></i><div><b>Bước 4 · Đổi khung.</b> Trả lời 6 câu hỏi giúp bạn nhìn suy nghĩ đó từ góc khác: điều tốt trong việc này, bối cảnh nó là tốt, niềm tin cần có, điều học được và điều sẽ làm khác đi.</div></div>
+<div class="ip-stp"><i></i><div><b>Bước 5 · Chấm điểm lại.</b> Nếu về 0, bạn hoàn thành. Nếu còn trên 0, bạn nói điều gì cần xảy ra để về 0, rồi đi tiếp một vòng đổi khung mới, lặp lại cho tới khi về 0. Nếu đã đi nhiều vòng mà chưa hết, bạn có thể gửi file kết quả cho chuyên gia để coaching 1-1.</div></div>
+</div>
+<p class="ip-small-h"><b>Lưu ý nhỏ</b></p>
+<ul class="ip-small">
+<li><b>Chọn một sự kiện thôi, và đừng chọn chuyện đau nhất trước.</b> Hãy bắt đầu với chuyện bạn thấy đủ sức nhìn lại.</li>
+<li><b>Trả lời thật, không cần trả lời "đúng".</b> Câu nào chưa nghĩ ra, bấm "Mình chưa nghĩ ra" để được hỏi theo cách khác.</li>
+<li><b>So điểm trước và sau.</b> Sự thay đổi điểm cho bạn thấy việc đổi khung có tác dụng hay chưa.</li>
+</ul>
+<p class="ip-warn">Đây là công cụ hỗ trợ coaching và tự suy ngẫm, không thay thế tư vấn hay điều trị y tế, tâm lý. Nếu một ký ức khiến bạn đau khổ nặng hoặc kéo dài, hoặc bạn thấy hoảng sợ, mất ngủ, không muốn sống, hãy dừng lại và tìm sự hỗ trợ từ chuyên gia hoặc người thân. Nội dung bạn nhập chỉ lưu trên trình duyệt này.</p>
+<p class="ip-tagline"><b>Hiểu mình sâu sắc. Kiến tạo phiên bản tốt hơn.</b><br><small>HƯNG TIBI · HUMAN INSIGHT OS</small></p>
+<p style="margin:16px 0 0"><button type="button" class="ip-btn" onclick="startRF()">Bắt đầu →</button></p>
+</section>
+
+<div id="app" hidden><p style="margin:0 0 6px;display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn g" onclick="showIntro()">← Giới thiệu</button><button type="button" class="btn g" id="resetBtn">Làm lại từ đầu</button><button type="button" class="btn g" id="contactBtn" hidden>Liên hệ coaching 1-1</button></p>
+<div id="contactBox" hidden></div>
+<h1>Coaching <em>đổi khung</em></h1>
+<p class="lead">Mình sẽ hỏi bạn từng câu một. Bạn trả lời theo cách của bạn, ngắn hay dài đều được, và có thể dừng bất cứ lúc nào. Dữ liệu chỉ lưu trên trình duyệt này.</p>
+<div class="bar"><i id="pg" style="width:0"></i></div>
+<div id="pin" class="pin" hidden></div>
+<div id="chat" class="chat" aria-live="polite"></div>
+<div id="wg" class="wg"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const Q=['Có điều gì tốt trong việc này?','Có điều gì có thể tốt trong việc này?','Trong bối cảnh nào thì việc đó tốt?','Bạn cần tin vào điều gì để cảm thấy tốt?','Bạn học được điều gì trong tình huống này?','Lần sau bạn sẽ làm khác đi như thế nào?'];
+const A=['Nếu chỉ tìm một điều nhỏ nhất không tệ trong chuyện này, nó sẽ là gì?','Giả sử vài năm nữa nhìn lại, điều gì có thể đã trở nên tốt nhờ chuyện này?','Có hoàn cảnh nào mà cách bạn phản ứng lúc đó là hợp lý hoặc có ích không?','Nếu bạn thấy ổn về chuyện này, bạn đang tin điều gì?','Chuyện này cho bạn biết điều gì về những điều bạn coi trọng?','Nếu chỉ làm khác đi một việc nhỏ ở lần sau, đó là việc gì?'];
+const B=['Nếu một người bạn thân gặp chuyện này và kể với bạn, bạn sẽ thấy điều gì tốt trong đó?','Chuyện này có thể mở ra điều gì mà trước đây bạn chưa thấy?','Với ai, hoặc ở hoàn cảnh nào, việc xảy ra như vậy lại là điều cần thiết?','Niềm tin nào về bản thân giúp bạn nhẹ lòng hơn mà vẫn đúng với sự thật?','Nếu chuyện này là một bài học, bài học đó nói gì?','Bạn sẽ chuẩn bị điều gì trước để lần sau thấy yên tâm hơn?'];
+const C=['Bạn đã vượt qua chuyện này, hoặc một phần của nó, bằng cách nào?','Phần nào của chuyện này nằm trong tầm kiểm soát của bạn, phần nào không?','Có điều gì ở bạn lúc đó đáng được ghi nhận, dù kết quả không như mong muốn?','Điều gì giúp bạn dễ dàng hơn với chính mình hoặc với người liên quan, ở mức bạn thấy phù hợp?','Điều bạn coi trọng đã được thể hiện ra sao trong chuyện này?','Một hành động nhỏ trong tuần này giúp bạn bước tiếp là gì?'];
+const SETS=[Q,B,C,A],SETN=['Câu hỏi kịch bản gốc','Góc nhìn khác (1)','Góc nhìn khác (2)','Góc nhìn khác (3)'];
+const THEMES={'Tự trách mình':'Mình đã làm hỏng mọi chuyện.','Tiếc nuối, “đáng lẽ”':'Đáng lẽ mình phải làm khác đi.','Giận hoặc oán người khác':'Họ đã đối xử với mình không công bằng.','Xấu hổ':'Ai cũng thấy mình thật kém cỏi.','Sợ chuyện lặp lại':'Chuyện đó sẽ lại xảy ra.','Khác':''};
+const ABS=[[['luôn luôn','luôn','lúc nào cũng','mọi lần','lần nào cũng'],'mọi lần đều như vậy'],[['không bao giờ','chẳng bao giờ','chưa bao giờ','mãi mãi','không ai','chẳng ai'],'không có ngoại lệ nào'],[['tất cả','hoàn toàn','toàn bộ','hết rồi','hỏng hết','mọi thứ','mọi người'],'toàn bộ, không trừ phần nào']];
+const LAB=['vô dụng','thất bại','ngu','kém cỏi','tệ hại','đồ bỏ đi','vô giá trị','dở','tồi'];
+const UNSAFE=['tự tử','tự sát','không muốn sống','muốn chết','kết thúc cuộc đời','chấm dứt cuộc đời','tự làm đau','tự làm hại','tự hại','không muốn tồn tại'];
+const UNSAFE_ASCII=['tu sat','khong muon song','muon chet','ket thuc cuoc doi','tu lam hai'];
+const LINKS=[['Zalo','https://zalo.me/0977683282'],['Telegram','https://t.me/+84977683282'],['Facebook','https://www.facebook.com/fbhungtibi']];
+const MAXR=3; /* sau ngần này vòng mà điểm chưa về 0 thì đề nghị liên hệ chuyên gia */
+const fresh=()=>({stage:'start',log:[],theme:'',event:'',thought:'',check:'',flag:'',before:null,desc:'',rounds:[],altUsed:false,keep:'',action:'',timeline:[],started:new Date().toISOString()});
+let S=fresh();
+try{const x=JSON.parse(localStorage.getItem('hio_reframe3')||'null');if(x&&x.log)S=Object.assign(fresh(),x)}catch(e){}
+const save=()=>{try{localStorage.setItem('hio_reframe3',JSON.stringify(S))}catch(e){}};
+const toks=t=>' '+t.toLowerCase().split(/[^\p{L}]+/u).filter(Boolean).join(' ')+' ';
+const find=(t,list)=>{const k=toks(t);return list.find(p=>k.includes(' '+p+' '))};
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+const unsafe=t=>{const l=t.toLowerCase();return UNSAFE.some(p=>l.includes(p))||UNSAFE_ASCII.some(p=>norm(t).includes(p))};
+const short=s=>{const t=s.trim();return t.length<12||/^(không biết|ko biết|không có|chịu|không|ko)[.!\s]*$/i.test(t)};
+const cut=(s,n=90)=>s.length>n?s.slice(0,n).trim()+'…':s;
+const cur=()=>S.rounds[S.rounds.length-1];
+const needExpert=()=>S.rounds.length>=MAXR&&finalScore()!==0&&finalScore()!==null;
+const qs=()=>SETS[(S.rounds.length-1)%4];
+const lastScore=()=>S.timeline.length?S.timeline[S.timeline.length-1].v:S.before;
+const finalScore=()=>{const a=S.timeline.filter(t=>t.k==='after');return a.length?a[a.length-1].v:null};
+
+function bubble(w,t){const d=document.createElement('div');d.className=w==='c'?'bc':'bu';d.textContent=t;$('#chat').appendChild(d)}
+function say(t,w='c'){S.log.push({w,t});bubble(w,t);save()}
+function drawLog(){$('#chat').innerHTML='';S.log.forEach(m=>bubble(m.w,m.t))}
+function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+
+const PROG={start:0,theme:5,event:10,thought:20,check:24,before:30,high:32,pause:32,desc:38,rf0:44,rf1:50,rf2:56,rf3:62,rf4:68,rf5:74,after:80,need:86,loop:90,action:94,keep:94,summary:100};
+function setStage(st){S.stage=st;save();{const ne=needExpert();$('#contactBtn').hidden=!ne;if(!ne)$('#contactBox').hidden=true}$('#pg').style.width=(PROG[st]||0)+'%';const pin=$('#pin');if(S.thought&&PROG[st]>=30){pin.hidden=false;pin.textContent='Đang đổi khung suy nghĩ: “'+cut(S.thought,120)+'”'}else pin.hidden=true}
+function prompt(st){setStage(st);const m=PR[st]?PR[st]():null;(Array.isArray(m)?m:m?[m]:[]).forEach(t=>say(t));widget(st)}
+const go=st=>prompt(st);
+function beginRound(){S.rounds.push({set:S.rounds.length%4,thought:S.thought,ans:[],after:null,need:''});S.altUsed=false;save()}
+
+const PR={
+start:()=>'Bài này giúp bạn xem lại một sự kiện đã qua mà bạn vẫn còn suy nghĩ tiêu cực về nó. Hãy chọn một chuyện bạn thấy đủ sức nhìn lại, không cần chọn chuyện đau nhất. Mình sẽ hỏi lần lượt, và sẽ tiếp tục cùng bạn cho tới khi suy nghĩ này về 0 điểm. Bạn có thể dừng bất cứ lúc nào.',
+theme:()=>'Suy nghĩ tiêu cực của bạn về chuyện đó gần nhất với loại nào?',
+event:()=>'Nghĩ về một sự kiện trong quá khứ mà cho tới bây giờ bạn vẫn có những suy nghĩ tiêu cực về nó. Chuyện gì đã xảy ra? Hãy mô tả ngắn, chỉ nêu sự việc.',
+thought:()=>{const ex=THEMES[S.theme];return 'Suy nghĩ tiêu cực đó là gì? Hãy viết thành một câu, đúng như nó vang lên trong đầu bạn.'+(ex?'\nVí dụ với nhóm này: “'+ex+'”':'')},
+check:()=>S.checkMsg,
+before:()=>'Từ 1 đến 10, với 10 là tệ nhất, bạn cảm thấy suy nghĩ tiêu cực này mấy điểm?',
+high:()=>'Điểm khá cao. Đổi khung sẽ dễ hơn khi bạn đang đủ vững. Bạn muốn làm gì tiếp?',
+pause:()=>'Bạn có thể dừng ở đây. Hãy uống nước, hít thở chậm vài nhịp hoặc nói chuyện với người bạn tin tưởng. Tiến độ đã được lưu trên trình duyệt này. Nếu mức khó chịu vẫn rất cao hoặc kéo dài, hãy cân nhắc trao đổi với chuyên gia.',
+desc:()=>'Vấn đề đó như thế nào? Hãy mô tả nó đang ảnh hưởng bạn ra sao hiện nay: cảm xúc, cơ thể, cách bạn cư xử.',
+after:()=>'Bây giờ suy nghĩ tiêu cực của bạn, từ 0 đến 10, nó còn mấy điểm?',
+need:()=>{const n=cur().after,pv=S.timeline.filter(t=>t.k!=='x').slice(-2)[0],p=pv?pv.v:S.before;
+ const fb=n<p?'Điểm đã giảm từ '+p+' xuống '+n+', nhưng chưa về 0.':'Điểm chưa giảm so với lần trước ('+p+' → '+n+'). Điều này không có nghĩa bạn làm sai, chỉ là cần nhìn từ góc khác.';
+ return [fb,'Điều gì cần phải xảy ra để suy nghĩ tiêu cực có thể giảm từ '+n+' về 0 điểm?']},
+loop:()=>{const r=S.rounds.length;return r>=MAXR?'Chúng ta đã đi qua '+r+' vòng mà điểm vẫn còn '+finalScore()+'. Có những suy nghĩ cần một người đồng hành cùng bạn. Bạn có thể liên hệ coaching 1-1 với chuyên gia bên dưới, kèm file tổng hợp kết quả. Bạn cũng có thể tiếp tục thêm một vòng.':'Mình sẽ tiếp tục hỏi theo góc nhìn khác cho tới khi suy nghĩ này về 0 điểm. Bạn muốn làm gì tiếp?'},
+action:()=>'Bước nhỏ đầu tiên bạn có thể làm trong tuần này để giữ lại sự thay đổi này là gì?',
+keep:()=>['Chúc mừng bạn. Suy nghĩ tiêu cực này đã về 0 điểm.','Điều bạn muốn nhớ từ lần này là gì?'],
+summary:()=>'Đây là bản tổng hợp của bạn.'
+};
+for(let i=0;i<6;i++)PR['rf'+i]=()=>{const out=[],n=S.rounds.length;if(i===0)out.push(n===1?'Từ đây, mỗi câu hỏi giúp bạn nhìn suy nghĩ này từ một góc khác. Nếu chưa nghĩ ra, bấm “Mình chưa nghĩ ra” để được hỏi theo cách khác.':'Vòng '+n+'. Mình hỏi lại theo một góc nhìn khác.');
+ let q=qs()[i];const prev=cur().ans[i-1];if(i===5&&n===1&&cur().ans[4]&&cur().ans[4]!=='(chưa có)')q='Bạn vừa nói đã học được: “'+cut(cur().ans[4],80)+'”. '+q;
+ out.push((i+1)+'/6 · '+q);return out};
+
+function clearWg(){$('#wg').innerHTML=''}
+function choices(list,fn){const w=$('#wg');list.forEach((l,i)=>{const b=el('button','opt',l);b.type='button';b.onclick=()=>fn(l,i);w.appendChild(b)})}
+function scale(a,b,fn){const w=$('#wg'),g=el('div','sc');for(let n=a;n<=b;n++){const x=el('button','opt n',String(n));x.type='button';x.onclick=()=>fn(n);g.appendChild(x)}w.appendChild(g);const l=el('div','scl');l.appendChild(el('span','',a===0?'0 · hết rồi':'1'));l.appendChild(el('span','','10 · tệ nhất'));w.appendChild(l)}
+function textbox(fn,skip){const w=$('#wg'),t=el('textarea');t.rows=3;t.placeholder='Viết câu trả lời của bạn…';w.appendChild(t);const r=el('div','row2');const s=el('button','btn','Gửi');s.type='button';const send=()=>{const v=t.value.trim();if(v)fn(v)};s.onclick=send;t.onkeydown=e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))send()};if(skip){const k=el('button','btn g',skip.label);k.type='button';k.onclick=skip.fn;r.appendChild(k)}r.appendChild(s);w.appendChild(r);setTimeout(()=>{try{t.focus({preventScroll:true})}catch(e){}},50)}
+function widget(st){clearWg();W[st]&&W[st]();const w=$('#wg');setTimeout(()=>{try{w.scrollIntoView({behavior:'smooth',block:'end'})}catch(e){}},60)}
+function guard(v,st){if(unsafe(v)){clearWg();say('Mình dừng bài ở đây. Điều bạn vừa viết cho thấy bạn có thể đang rất đau. Công cụ này không phù hợp cho lúc này. Hãy nói chuyện ngay với một người thân tin cậy hoặc chuyên gia tâm lý, y tế. Nếu bạn đang gặp nguy hiểm tức thời, hãy gọi cấp cứu 115 hoặc đến cơ sở y tế gần nhất.');choices(['Dừng bài này','Mình ổn, đó chỉ là cách nói. Tiếp tục'],(l,i)=>{if(i===0){showIntro()}else{say('Mình ổn, đó chỉ là cách nói.','u');widget(st)}});return true}return false}
+const T=(st,fn,skip)=>textbox(v=>{if(guard(v,st))return;say(v,'u');fn(v)},skip);
+
+/* ---- báo cáo gửi chuyên gia ---- */
+function report(){const L=[],d=new Date().toLocaleString('vi-VN'),f=finalScore();
+ const add=(k,v)=>{if(v)L.push(k+': '+v)};
+ L.push('KẾT QUẢ ĐỔI KHUNG SUY NGHĨ TIÊU CỰC','Hưng tibi · Human Insight OS','Xuất lúc: '+d,'','== THÔNG TIN BAN ĐẦU ==');
+ add('Nhóm suy nghĩ',S.theme);add('Sự kiện',S.event);add('Suy nghĩ tiêu cực',S.thought);add('Điểm ban đầu (1-10)',S.before);add('Ảnh hưởng hiện nay',S.desc);add('Câu trả lời khi được hỏi lại về từ ngữ',S.check);add('Lưu ý từ công cụ',S.flag);
+ L.push('','== DIỄN TIẾN ĐIỂM ==');
+ const tl=[S.before].concat(S.timeline.filter(t=>t.k==='after').map(t=>t.v));L.push(tl.filter(v=>v!==null&&v!==undefined).join(' → ')+' (số vòng: '+S.rounds.length+')');
+ S.rounds.forEach((r,i)=>{L.push('','== VÒNG '+(i+1)+' · '+SETN[r.set]+' ==');if(r.thought&&r.thought!==S.thought)L.push('Suy nghĩ ở vòng này: '+r.thought);SETS[r.set].forEach((q,j)=>{L.push('- '+q);L.push('  → '+(r.ans[j]||'(không trả lời)'))});add('Điểm sau vòng',r.after);add('Điều cần xảy ra để về 0 điểm',r.need)});
+ L.push('','== KẾT QUẢ HIỆN TẠI =='+'');L.push(f===0?'Suy nghĩ đã về 0 điểm.':f===null?'Chưa hoàn thành vòng đổi khung nào.':'Suy nghĩ còn '+f+' điểm, chưa về 0.');
+ add('Điều muốn nhớ',S.keep);add('Bước nhỏ đầu tiên',S.action);
+ L.push('','Lưu ý: file này chứa thông tin cá nhân do chính người dùng nhập. Chỉ gửi cho chuyên gia khi bạn đồng ý.');return L.join('\n')}
+function download(){const t=report(),b=new Blob(['﻿'+t],{type:'text/plain;charset=utf-8'}),a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(b);a.download='Ket-qua-doi-khung-'+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'.txt';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function copyReport(btn){const t=report();const done=()=>{btn.textContent='Đã sao chép';setTimeout(()=>btn.textContent='Sao chép nội dung',1800)};try{navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done))}catch(e){fallbackCopy(t,done)}}
+function fallbackCopy(t,done){const x=el('textarea');x.value=t;document.body.appendChild(x);x.select();try{document.execCommand('copy');done()}catch(e){}x.remove()}
+function contactPanel(){const c=el('div','cp');c.appendChild(el('b','','Liên hệ coaching 1-1 với chuyên gia'));c.appendChild(el('p','note','Tải file tổng hợp kết quả bên dưới rồi gửi cho chuyên gia qua kênh bạn chọn, để buổi trao đổi bắt đầu từ chính những gì bạn đã làm.'));
+ const r1=el('div','row2 left');const d=el('button','btn','Tải file tổng hợp');d.type='button';d.onclick=download;const cp=el('button','btn g','Sao chép nội dung');cp.type='button';cp.onclick=()=>copyReport(cp);r1.appendChild(d);r1.appendChild(cp);c.appendChild(r1);
+ const r2=el('div','row2 left');LINKS.forEach(([n,h])=>{const a=el('a','lnk',n);a.href=h;a.target='_blank';a.rel='noopener noreferrer';r2.appendChild(a)});c.appendChild(r2);
+ c.appendChild(el('p','note','File có thông tin cá nhân bạn đã nhập. Chỉ gửi khi bạn đồng ý.'));return c}
+
+const W={
+start:()=>choices(['Bắt đầu'],l=>{say(l,'u');go('theme')}),
+theme:()=>choices(Object.keys(THEMES),l=>{S.theme=l;say(l,'u');go('event')}),
+event:()=>T('event',v=>{S.event=v;go('thought')}),
+thought:()=>T('thought',v=>{S.thought=v;S.flag='';const a=ABS.map(([ws,m])=>[find(v,ws),m]).find(x=>x[0]);const lb=find(v,LAB);
+ if(a){S.flag='Câu có từ tuyệt đối “'+a[0]+'”';S.checkMsg='Mình để ý trong câu có từ “'+a[0]+'”, hàm ý '+a[1]+'. Có lần nào, dù nhỏ, không đúng như vậy không?';go('check')}
+ else if(lb){S.flag='Câu gọi tên cả con người bằng từ “'+lb+'”';S.checkMsg='Câu của bạn dùng từ “'+lb+'” để gọi tên cả con người bạn. Nếu chỉ nói về hành động cụ thể của bạn lúc đó, bạn sẽ mô tả thế nào?';go('check')}
+ else go('before')}),
+check:()=>T('check',v=>{S.check=v;go('before')},{label:'Chưa nghĩ ra',fn:()=>{say('Chưa nghĩ ra','u');go('before')}}),
+before:()=>scale(1,10,n=>{S.before=n;S.timeline.push({k:'before',v:n});say(n+' / 10','u');go(n>=9?'high':'desc')}),
+high:()=>choices(['Tiếp tục, mình ổn','Nghỉ một chút trước'],(l,i)=>{say(l,'u');go(i===0?'desc':'pause')}),
+pause:()=>choices(['Quay lại và tiếp tục'],l=>{say(l,'u');go('desc')}),
+desc:()=>T('desc',v=>{S.desc=v;beginRound();go('rf0')}),
+after:()=>scale(0,10,n=>{cur().after=n;S.timeline.push({k:'after',v:n});say(n+' / 10','u');go(n===0?'keep':'need')}),
+need:()=>T('need',v=>{cur().need=v;go('loop')}),
+loop:()=>{const many=S.rounds.length>=MAXR;
+ const opts=[['Tiếp tục vòng tiếp theo',()=>{beginRound();go('rf0')}],['Làm rõ lại suy nghĩ',()=>go('thought')],['Dừng và lưu kết quả',()=>go('summary')]];
+ if(many)opts[0][0]='Tiếp tục thêm một vòng';
+ if(many)$('#wg').appendChild(contactPanel());
+ choices(opts.map(x=>x[0]),(lab,i)=>{say(lab,'u');opts[i][1]()})},
+keep:()=>T('keep',v=>{S.keep=v;go('action')}),
+action:()=>T('action',v=>{S.action=v;go('summary')}),
+summary:()=>summary()
+};
+for(let i=0;i<6;i++)W['rf'+i]=()=>{const st='rf'+i,store=()=>cur().ans;
+ const next=()=>go(i<5?'rf'+(i+1):'after');
+ const first=S.rounds.length===1;
+ const skip={label:'Mình chưa nghĩ ra',fn:()=>{say('Mình chưa nghĩ ra','u');if(first&&!S.altUsed){S.altUsed=true;say(A[i]);widget(st)}else{store()[i]='(chưa có)';S.altUsed=false;next()}}};
+ textbox(v=>{if(guard(v,st))return;say(v,'u');if(first&&!S.altUsed&&short(v)){S.altUsed=true;say('Thử nhìn theo cách khác: '+A[i]);widget(st);return}store()[i]=v;S.altUsed=false;next()},skip)};
+
+function summary(){const w=$('#wg');w.innerHTML='';const c=el('div','sumc'),f=finalScore();
+ const row=(k,v)=>{if(v===null||v===undefined||v==='')return;const d=el('div','sr');d.appendChild(el('b','',k));d.appendChild(el('p','sum',String(v)));c.appendChild(d)};
+ c.appendChild(el('h3','','Tổng hợp đổi khung'));
+ row('Nhóm suy nghĩ',S.theme);row('Sự kiện',S.event);row('Suy nghĩ tiêu cực',S.thought);
+ const cm=el('div','cmp');[['Điểm ban đầu',S.before],['Điểm hiện tại',f]].forEach(([k,v])=>{const d=el('div');d.appendChild(el('b','',v===null||v===undefined?'–':String(v)));d.appendChild(el('span','',k));cm.appendChild(d)});c.appendChild(cm);
+ const tl=[S.before].concat(S.timeline.filter(t=>t.k==='after').map(t=>t.v));if(tl.length>1)row('Diễn tiến điểm',tl.join(' → ')+' · '+S.rounds.length+' vòng');
+ row('Ảnh hưởng hiện nay',S.desc);
+ S.rounds.forEach((r,i)=>{const a=SETS[r.set].map((q,j)=>r.ans[j]&&r.ans[j]!=='(chưa có)'?q+'\n→ '+r.ans[j]:'').filter(Boolean).join('\n\n');if(a)row('Vòng '+(i+1)+' · '+SETN[r.set],a);row('Điều cần xảy ra để về 0 điểm (vòng '+(i+1)+')',r.need)});
+ row('Bước nhỏ đầu tiên',S.action);row('Điều muốn nhớ',S.keep);
+ w.appendChild(c);
+ const r=el('div','row2');const p=el('button','btn','In / Lưu PDF');p.type='button';p.onclick=()=>window.print();const n=el('button','btn g','Làm với một sự kiện khác');n.type='button';n.onclick=()=>{S=fresh();save();drawLog();go('start')};r.appendChild(n);r.appendChild(p);w.appendChild(r);
+ if(f!==0){const m=el('button','btn g','Tiếp tục đổi khung');m.type='button';m.onclick=()=>{say('Tiếp tục đổi khung','u');beginRound();go('rf0')};if(S.rounds.length)w.insertBefore(m,r)}
+ if(needExpert())w.appendChild(contactPanel());
+ w.appendChild(el('p','note','Đây là công cụ hỗ trợ suy ngẫm, không thay thế tư vấn hay điều trị.'))}
+
+function startRF(){$('#intro').hidden=true;$('#app').hidden=false;drawLog();if(S.log.length===0){go('start')}else{setStage(S.stage);widget(S.stage)}scrollTo({top:0,behavior:'smooth'})}
+function showIntro(){$('#app').hidden=true;$('#intro').hidden=false;scrollTo({top:0,behavior:'smooth'})}
+$('#resetBtn').onclick=()=>{if(confirm('Làm lại từ đầu? Dữ liệu hiện tại sẽ bị xóa.')){S=fresh();save();drawLog();$('#contactBox').hidden=true;$('#contactBtn').hidden=true;go('start')}};
+$('#contactBtn').onclick=()=>{const b=$('#contactBox');if(b.hidden){b.innerHTML='';b.appendChild(contactPanel());b.hidden=false}else b.hidden=true};
+</script></div></body></html>

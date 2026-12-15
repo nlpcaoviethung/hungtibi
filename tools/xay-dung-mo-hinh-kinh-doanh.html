@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xây dựng mô hình kinh doanh · Hưng tibi Human Insight OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#091722;--navy:#13293d;--navy2:#1c3b52;--navy3:#24465d;--gold:#D4B87B;--bronze:#B68A43;--cream:#fff7ea;--muted:#a9bac5;--teal:#7bb5b0;--line:rgba(212,184,123,.25)}
+*{box-sizing:border-box}body{margin:0;color:var(--cream);font:15px/1.65 "Be Vietnam Pro",sans-serif;background:radial-gradient(ellipse at 50% 0,rgba(46,91,116,.34),transparent 50%),var(--bg)}
+h1,h2,h3,.hd{font-family:"Chakra Petch","Be Vietnam Pro",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(26px,4vw,40px);line-height:1.2;margin:6px 0 8px}h1 em{color:var(--gold);font-style:normal}
+.lead{color:var(--muted);max-width:720px;margin:0 0 20px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:18px 0}
+.st{background:var(--navy);border:1px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;color:var(--muted);text-align:left;font:inherit}
+.st b{display:block;font-family:"Chakra Petch";color:var(--gold);font-size:12px;letter-spacing:.1em}.st span{font-size:13px;font-weight:600}
+.st.on{background:var(--navy2);border-color:var(--gold);color:var(--cream)}
+.bar{height:4px;background:var(--navy);border-radius:4px;margin-bottom:18px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--bronze),var(--gold));border-radius:4px;transition:width .4s}
+.panel{display:none;animation:f .35s}.panel.on{display:block}@keyframes f{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.card{background:var(--navy);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+.card h2{margin:0 0 4px;font-size:22px;color:var(--gold)}.card p{margin:6px 0;color:var(--muted)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+svg{width:100%;height:auto;display:block}
+.how{margin:10px 0 0;padding-left:18px;color:var(--cream)}.how li{margin:4px 0}
+label{font-size:12px;color:var(--gold);font-weight:600;display:block;margin:10px 0 3px}
+input[type=text],input[type=number],textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:9px;color:var(--cream);padding:8px 10px;font:inherit}
+textarea{resize:vertical;min-height:70px;font-size:13px}
+.bmc{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:auto auto auto;gap:8px}
+.b{background:var(--navy2);border:1px solid var(--line);border-radius:12px;padding:10px;position:relative}
+.b h3{margin:0 0 4px;font-size:13px;color:var(--gold);letter-spacing:.03em}.b h3 i{font-style:normal;color:var(--bronze);margin-right:4px}
+.b textarea{background:transparent;border:0;padding:0;min-height:96px;color:var(--cream)}
+.b.k1{grid-column:1/3;grid-row:1/3}.b.k2{grid-column:3/5;grid-row:1}.b.k3{grid-column:5/7;grid-row:1/3;border-color:var(--gold)}
+.b.k4{grid-column:7/9;grid-row:1}.b.k5{grid-column:9/11;grid-row:1/3}.b.k6{grid-column:3/5;grid-row:2}.b.k7{grid-column:7/9;grid-row:2}
+.b.k8{grid-column:1/6;grid-row:3}.b.k9{grid-column:6/11;grid-row:3}
+.ladder{display:grid;gap:10px}.rung{display:grid;grid-template-columns:70px 1fr;gap:12px;background:var(--navy2);border:1px solid var(--line);border-radius:14px;padding:12px;align-items:center}
+.rung .n{font-family:"Chakra Petch";font-size:30px;color:var(--gold);text-align:center;line-height:1}.rung .n small{display:block;font-size:10px;color:var(--muted);letter-spacing:.1em}
+.rung input[type=text]{margin-top:4px}.row{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+.res div{background:var(--navy2);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}.res b{display:block;font-family:"Chakra Petch";font-size:20px;color:var(--gold)}.res span{font-size:12px;color:var(--muted)}
+.res .big{background:linear-gradient(135deg,var(--bronze),var(--gold));border:0}.res .big b,.res .big span{color:var(--bg)}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+button.btn{background:var(--gold);color:var(--bg);border:0;border-radius:10px;padding:10px 18px;font:700 14px "Chakra Petch";cursor:pointer;letter-spacing:.04em}
+button.btn.g{background:transparent;color:var(--gold);border:1px solid var(--line)}
+.tip{border-left:3px solid var(--gold);padding:6px 12px;background:rgba(212,184,123,.08);border-radius:0 8px 8px 0;margin-top:12px;font-size:13px}
+@media(max-width:820px){.two{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.bmc{display:flex;flex-direction:column}.rung{grid-template-columns:50px 1fr}}
+</style>
+<style id="hios-intro">
+.intro-panel{max-width:760px;margin:0 auto;box-sizing:border-box;color:#e8dfd0}
+.intro-panel .ip-eyebrow{letter-spacing:.18em;color:#D4B87B!important;font:700 12px 'Chakra Petch','Be Vietnam Pro',sans-serif;margin:0 0 6px}
+.intro-panel h1{margin:6px 0 10px}
+.intro-panel .ip-sub{margin:0 0 4px;color:#b9c8d0!important;font-size:16px}
+.intro-panel p,.intro-panel li{font-size:15px;line-height:1.65;color:#e8dfd0!important}
+.intro-panel ul{margin:6px 0 0;padding-left:20px}.intro-panel li{margin:3px 0}
+.intro-panel b{color:#fff7ea}
+.intro-panel svg.ip-i{width:26px;height:26px;stroke:#D4B87B;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.intro-panel .ip-secH{display:flex;align-items:center;gap:10px;margin:26px 0 8px;padding-top:18px;border-top:1px solid rgba(212,184,123,.25)}
+.intro-panel .ip-secH.first{border-top:0;padding-top:0;margin-top:20px}
+.intro-panel .ip-secH i{flex:none;color:#D4B87B;font:700 22px 'Chakra Petch',sans-serif;font-style:normal}
+.intro-panel .ip-secH i::after{content:"."}
+.intro-panel .ip-secH.nodot i::after{content:""}
+.intro-panel .ip-secH.nodot i{font-size:18px}
+.intro-panel .ip-secH h3{margin:0;font-size:19px;color:#fff7ea;font-family:'Chakra Petch','Be Vietnam Pro',sans-serif;font-weight:600}
+.intro-panel p.ip-big{font-size:17px;color:#fff7ea!important;border-left:3px solid #D4B87B;padding:2px 0 2px 14px;margin:14px 0}
+.intro-panel figure.ip-ill{margin:16px auto;max-width:400px;text-align:center}
+.intro-panel figure.ip-ill svg{width:100%;height:auto;display:block;max-height:none}
+.intro-panel figcaption{margin-top:6px;font-size:13px;line-height:1.5;color:#b9c8d0!important}
+.intro-panel .ip-box{display:flex;gap:14px;align-items:center;margin:12px 0;border-left:2px solid rgba(212,184,123,.5);padding:2px 0 2px 14px}
+.intro-panel .ip-box svg.ip-pic{flex:none;width:104px;height:104px;max-height:none}
+.intro-panel .ip-box h3{margin:0 0 4px;font-size:16px;color:#D4B87B;font-family:'Chakra Petch','Be Vietnam Pro',sans-serif;font-weight:600}
+.intro-panel .ip-box p{margin:0}
+.intro-panel .ip-icards{display:grid;gap:12px;margin:8px 0}
+.intro-panel .ip-icd{display:flex;gap:12px;align-items:flex-start;font-size:14.5px;line-height:1.55}
+.intro-panel .ip-icd>div{min-width:0}
+.intro-panel .ip-icd svg.ip-i{margin-top:1px}
+.intro-panel .ip-let{flex:none;width:30px;text-align:center;font:800 26px/1.1 'Chakra Petch',sans-serif}
+.intro-panel .ip-reassure{margin:12px 0;border-left:3px solid #D4B87B;padding:2px 0 2px 14px;font-size:15px;line-height:1.6;color:#fff7ea;font-weight:500}
+.intro-panel .ip-parts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px;margin:12px 0}
+.intro-panel .ip-parts span{display:flex;align-items:center;gap:10px;font-size:13.5px;line-height:1.3;color:#e8dfd0}
+.intro-panel .ip-parts i{flex:none;color:#D4B87B;font:700 15px 'Chakra Petch',sans-serif;font-style:normal}
+.intro-panel .ip-parts i::after{content:"."}
+.intro-panel .ip-parts small{display:block;color:#b9c8d0;font-size:12px;margin-top:2px}
+.intro-panel .ip-steps{display:grid;gap:12px;margin-top:8px}
+.intro-panel .ip-stp{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.55;color:#e8dfd0}
+.intro-panel .ip-stp>i{flex:none;width:22px;color:#D4B87B;font:700 17px 'Chakra Petch',sans-serif;font-style:normal}
+.intro-panel .ip-stp>i::after{content:"."}
+.intro-panel .ip-stp small{display:block;color:#b9c8d0;font-size:12.5px;margin-top:6px}
+.intro-panel .ip-demo{margin:10px 0 0;padding:12px;border-radius:10px;background:rgba(0,0,0,.18)}
+.intro-panel .ip-demo .q{margin:0 0 8px;font-size:15px;font-weight:600;color:#fff7ea}
+.intro-panel button.ip-opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:10px 12px;margin:6px 0;border:1px solid rgba(212,184,123,.35)!important;border-radius:10px;background:rgba(255,255,255,.05)!important;color:#fff7ea!important;font:400 14.5px/1.45 'Be Vietnam Pro',sans-serif!important;cursor:pointer;box-shadow:none!important}
+.intro-panel button.ip-opt .rd{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #D4B87B;margin-top:2px;box-sizing:border-box}
+.intro-panel button.ip-opt.sel{border-color:#D4B87B!important;background:rgba(212,184,123,.18)!important}
+.intro-panel button.ip-opt.sel .rd{background:#D4B87B;box-shadow:inset 0 0 0 3px #13293d}
+.intro-panel .ip-warn{margin-top:16px;font-size:13.5px;color:#b9c8d0!important}
+.intro-panel .ip-trio{display:flex;align-items:stretch;gap:10px;margin:10px 0}
+.intro-panel .ip-tile{flex:1;min-width:0;padding:10px 8px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.intro-panel .ip-tile svg.ip-i{width:52px;height:52px;stroke-width:1.5}
+.intro-panel .ip-tile b{font-size:18px;color:#fff7ea;line-height:1.3}
+.intro-panel .ip-tile small{font-size:15px;line-height:1.45;color:#d3dde3}
+.intro-panel .ip-op{align-self:center;font:700 34px 'Chakra Petch',sans-serif;color:#D4B87B}
+.intro-panel .ip-tagline{text-align:center;margin-top:18px;color:#D4B87B!important;font-size:17px}
+.intro-panel .ip-tagline small{color:#b9c8d0;letter-spacing:1.5px;font-size:11.5px}
+.intro-panel .ip-btn{margin-top:16px;padding:15px 26px;border:0;border-radius:12px;background:#D4B87B;color:#13293d;font:700 16px 'Be Vietnam Pro',sans-serif;cursor:pointer;box-shadow:0 4px 0 #8f6f2e,0 8px 18px rgba(0,0,0,.35)}
+.intro-panel .ip-btn:hover{background:#e0c78f}
+@media(max-width:480px){.intro-panel .ip-box{flex-direction:column;text-align:center}.intro-panel .ip-trio{flex-direction:column}.intro-panel .ip-op{display:none}.intro-panel .ip-parts{grid-template-columns:1fr}}
+</style>
+<style id="hios-btn-unify">
+/* Nút chính: vàng đồng. Nút phụ: xanh lam nhạt. Cả hai đều có "gờ" đáy để nhận ra là bấm được */
+@media screen{
+button.btn:not(.g),
+.ip-btn,
+button.btn.g{border-radius:12px!important;padding:12px 22px;font-weight:700!important;line-height:1.3;cursor:pointer;text-decoration:none;transition:transform .12s ease,box-shadow .12s ease,filter .12s ease,background .12s ease}
+button.btn:not(.g),
+.ip-btn{background:#D4B87B!important;color:#13293d!important;border:0!important;box-shadow:0 4px 0 #8f6f2e,0 8px 18px rgba(0,0,0,.35)!important}
+button.btn:not(.g):hover:not(:disabled),
+.ip-btn:hover:not(:disabled){background:#D4B87B!important;color:#13293d!important;transform:translateY(1px);box-shadow:0 3px 0 #8f6f2e,0 6px 14px rgba(0,0,0,.35)!important;filter:brightness(1.05)}
+button.btn:not(.g):active:not(:disabled),
+.ip-btn:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 #8f6f2e,0 2px 6px rgba(0,0,0,.3)!important}
+button.btn:not(.g):disabled,
+.ip-btn:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:0 2px 0 #8f6f2e!important;filter:none}
+button.btn.g{background:#2b5673!important;color:#fff7ea!important;border:1.5px solid #7fa3bc!important;box-shadow:0 4px 0 #0d2235,0 8px 18px rgba(0,0,0,.3)!important}
+button.btn.g:hover:not(:disabled){background:#356a8d!important;color:#fff7ea!important;transform:translateY(1px);box-shadow:0 3px 0 #0d2235,0 6px 14px rgba(0,0,0,.3)!important}
+button.btn.g:active:not(:disabled){transform:translateY(4px);box-shadow:0 0 0 #0d2235,0 2px 6px rgba(0,0,0,.3)!important}
+button.btn.g:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:0 2px 0 #0d2235!important}
+}
+@media(max-width:520px){.card:not(.intro-panel){padding:14px 12px!important}.wrap{padding-left:12px!important;padding-right:12px!important}}</style>
+</head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></symbol><symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2c2.9 0 5 2 5 5"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c0-4 3-6.5 7-6.5s7 2.5 7 6.5"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.5-7 10-4-1.5-7-5-7-10V6z"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="#D4B87B"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 4.5 9-4.5"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5" fill="rgba(212,184,123,.35)"/><rect x="3" y="13" width="8" height="8" rx="1.5" fill="rgba(212,184,123,.35)"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></symbol><symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/></symbol><symbol id="i-sprout" viewBox="0 0 24 24"><path d="M12 21v-9M12 12c0-4-3-6-7-6 0 4 3 6 7 6zM12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/></symbol><symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="19" r="2"/><circle cx="19" cy="5" r="2"/><path d="M7 19h7a3.5 3.5 0 0 0 0-7h-4a3.5 3.5 0 0 1 0-7h7"/></symbol><symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M16 8l-2.5 5.5L8 16l2.5-5.5z" fill="rgba(212,184,123,.35)"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16M8 16v-4M12 16V8M16 16v-6"/></symbol></defs></svg><div class="wrap">
+<section id="intro" class="intro-panel">
+<p class="ip-eyebrow">TỪ Ý TƯỞNG ĐẾN THU NHẬP</p>
+<h1>Xây dựng <em>mô hình kinh doanh</em></h1>
+<p class="ip-sub">Biến một ý tưởng thành mô hình bạn có thể nhìn thấy, kiểm tra và tính được con số.</p>
+
+<div class="ip-secH first"><i>1</i><h3>Tại sao bạn cần thực hiện bài khám phá này?</h3></div>
+<p>Có thể bạn có kỹ năng, kinh nghiệm hoặc một ý tưởng nghe rất hay. Nhưng khi ai đó hỏi "ai sẽ trả tiền, trả cho cái gì, và trả bao nhiêu", câu trả lời vẫn còn mơ hồ.</p>
+<p>Rất khó tiến lên khi chưa nhìn thấy toàn bộ mô hình. Câu hỏi đầu tiên không phải là "làm gì cho nhiều", mà là:</p>
+<p class="ip-big"><b>Ai sẽ trả tiền cho điều bạn làm, và vì sao họ trả?</b></p>
+<ul>
+<li>Tại sao bạn làm rất nhiều nhưng thu nhập chưa tương xứng?</li>
+<li>Tại sao bạn muốn phục vụ tất cả mọi người nhưng chưa ai thấy mình là khách hàng?</li>
+<li>Tại sao bạn chưa biết nên đặt giá bao nhiêu, và cần bao nhiêu khách để đạt mức thu nhập mong muốn?</li>
+</ul>
+<figure class="ip-ill"><svg viewBox="0 0 340 170" role="img" aria-label="Từ ý tưởng rời rạc thành một mô hình có đường đi">
+<g fill="none" stroke="#45647a" stroke-width="1.6" stroke-dasharray="4 4"><circle cx="28" cy="48" r="14"/><circle cx="84" cy="30" r="9"/><circle cx="122" cy="74" r="16"/><circle cx="54" cy="92" r="11"/><circle cx="100" cy="116" r="8"/><circle cx="24" cy="122" r="7"/></g>
+<text x="86" y="78" text-anchor="middle" font-family="'Chakra Petch','Be Vietnam Pro',sans-serif" font-size="22" font-weight="700" fill="#9eb0bb">?</text>
+<path d="M150 80h30M172 72l9 8-9 8" fill="none" stroke="#D4B87B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M205 112L238 86L271 60L297 38" fill="none" stroke="#D4B87B" stroke-width="2.2" stroke-linecap="round"/>
+<g fill="#13293d" stroke="#D4B87B" stroke-width="2"><circle cx="205" cy="112" r="9"/><circle cx="238" cy="86" r="9"/><circle cx="271" cy="60" r="9"/></g>
+<circle cx="300" cy="35" r="17" fill="#D4B87B"/><text x="300" y="39" text-anchor="middle" font-family="'Chakra Petch','Be Vietnam Pro',sans-serif" font-size="10" font-weight="700" fill="#13293d">TIỀN</text>
+<text x="76" y="152" text-anchor="middle" font-family="'Be Vietnam Pro',sans-serif" font-size="12" fill="#e8dfd0">Ý tưởng rời rạc</text>
+<text x="255" y="152" text-anchor="middle" font-family="'Be Vietnam Pro',sans-serif" font-size="12" font-weight="700" fill="#D4B87B">Mô hình có đường đi</text>
+</svg><figcaption>Ý tưởng trong đầu thường mông lung. Khi được sắp xếp, bạn thấy rõ từ người cần bạn đến đồng tiền thu về.</figcaption></figure>
+
+<div class="ip-secH"><i>2</i><h3>Mô hình kinh doanh là gì?</h3></div>
+<div class="ip-box"><svg class="ip-pic" viewBox="0 0 120 120" role="img" aria-label="Bản thiết kế ngôi nhà">
+<rect x="8" y="8" width="104" height="104" rx="10" fill="rgba(212,184,123,.08)" stroke="#D4B87B" stroke-width="2"/>
+<path d="M28 62L60 34L92 62" fill="none" stroke="#D4B87B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M36 58V92H84V58" fill="none" stroke="#D4B87B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="54" y="72" width="12" height="20" rx="1.5" fill="none" stroke="#D4B87B" stroke-width="2"/>
+<path d="M16 100h88M16 20h88" stroke="#45647a" stroke-width="1" stroke-dasharray="3 4"/></svg><div><h3>Hình dung: mô hình giống bản thiết kế ngôi nhà</h3><p>Trước khi xây, người ta vẽ bản thiết kế để thấy móng, tường và cửa ở đâu. Mô hình kinh doanh cũng vậy: nó mô tả bạn tạo ra giá trị cho ai, đưa đến họ bằng cách nào và thu về bằng gì.</p></div></div>
+<p>Công cụ này dùng Business Model Canvas, bảng 9 ô do Alexander Osterwalder giới thiệu, để đặt cả mô hình lên một trang.</p>
+<figure class="ip-ill" style="max-width:440px"><svg viewBox="0 0 340 172" role="img" aria-label="Business Model Canvas gồm 9 ô"><rect x="11" y="8" width="62" height="104" rx="8" fill="rgba(255,255,255,.05)" stroke="#D4B87B" stroke-width="1.3"/><text x="42.0" y="64.0" text-anchor="middle" font-family="'Be Vietnam Pro',sans-serif" font-size="10.5" font-weight="500" fill="#fff7ea">Đối tác</text><rect x="75" y="8" width="62" height="50" rx="8" fill="rgba(255,255,255,.05)" stroke="#D4B87B" stroke-width="1.3"/><text x="106.0" y="37.0" text-anchor="middle" font-family="'Be Vietnam Pro',sans-serif" font-size="10.5" font-weight="500" fill="#fff7ea">Hoạt động</text><rect x="75" y="62" width="62" height="50" rx="8" fill="rgba(255,255,255,.05)" stroke="#D4B87B" stroke-width="1.3"/><text x="106.0" y="91.0" text-anchor="middle" font-family="'Be Vietnam Pro',sans-serif" font-size="10.5" font-weight="500" fill="#fff7ea">Nguồn lực</text><rect x="139" y="8" width="62" height="104" rx="8" fill="#D4B87B" stroke="#D4B87B" stroke-width="1.3"/><text x="170.0" y="64.0" text-anchor="middle" font-family="'Be Vietnam Pro',sans-serif" font-size="10.5" font-weight="700" fill="#13293d">Giá trị</text><rect x="203" y="8" width="62" height="50" rx="8" fill="rgba(255,255,255,.05)" stroke="#D4B87B" stroke-width="1.3"/><text x="234.0" y="37.0" text-anchor="middle" font-family="'Be Vietnam Pro',sans-serif" font-size="10.5" font-weight="500" fill="#fff7ea">Quan hệ</text><rect x="203" y="62" width="62" height="50" rx="8" fill="rgba(255,255,255,.05)" stroke="#D4B87B" stroke-width="1.3"/><text x="234.0" y="91.0" text-anchor="middle" font-family="'Be Vietnam Pro',sans-serif" font-size="10.5" font-weight="500" fill="#fff7ea">Kênh</text><rect x="267" y="8" width="62" height="104" rx="8" fill="rgba(255,255,255,.05)" stroke="#D4B87B" stroke-width="1.3"/><text x="298.0" y="64.0" text-anchor="middle" font-family="'Be Vietnam Pro',sans-serif" font-size="10.5" font-weight="500" fill="#fff7ea">Khách hàng</text><rect x="11" y="116" width="158" height="50" rx="8" fill="rgba(255,255,255,.05)" stroke="#D4B87B" stroke-width="1.3"/><text x="90.0" y="145.0" text-anchor="middle" font-family="'Be Vietnam Pro',sans-serif" font-size="10.5" font-weight="500" fill="#fff7ea">Chi phí</text><rect x="171" y="116" width="158" height="50" rx="8" fill="rgba(255,255,255,.05)" stroke="#D4B87B" stroke-width="1.3"/><text x="250.0" y="145.0" text-anchor="middle" font-family="'Be Vietnam Pro',sans-serif" font-size="10.5" font-weight="500" fill="#fff7ea">Doanh thu</text></svg><figcaption>Business Model Canvas: 9 ô trên một trang. Ô vàng ở giữa là trái tim, giá trị bạn mang lại cho khách hàng.</figcaption></figure>
+<p>Bài gồm 4 bước, làm tới đâu nhìn và hiểu tới đó:</p>
+<div class="ip-icards">
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-target"/></svg><div><b>Bước 1 · Chốt ý tưởng</b><br>Ai đau, đau gì, và bạn giải bằng gì.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-grid"/></svg><div><b>Bước 2 · Business Model Canvas</b><br>Vẽ 9 ô: khách hàng, giá trị, kênh, doanh thu, chi phí…</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-layers"/></svg><div><b>Bước 3 · Thang giá trị sản phẩm</b><br>Đi từ miễn phí, giá rẻ, cao cấp đến cộng đồng.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-chart"/></svg><div><b>Bước 4 · Tính doanh thu</b><br>Đổi con số và xem doanh thu ước tính thay đổi ngay.</div></div>
+</div>
+
+<div class="ip-secH"><i>3</i><h3>Bài khám phá này sẽ giúp bạn nhận ra điều gì?</h3></div>
+<div class="ip-icards">
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-target"/></svg><div><b>01. Ý tưởng rõ trong ba câu</b><br>Khách hàng nào, nỗi đau nào, giải pháp nào của bạn.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-grid"/></svg><div><b>02. Bức tranh 9 ô</b><br>Thấy cả mô hình cùng lúc, và ô nào còn trống hoặc còn yếu.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-layers"/></svg><div><b>03. Thang giá trị 4 nấc</b><br>Mỗi nấc làm một việc: tạo tin cậy, tạo doanh thu, tạo lợi nhuận, tạo gắn bó.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-chart"/></svg><div><b>04. Con số ước tính</b><br>Doanh thu mỗi tháng, và biến nào đáng chỉnh trước: lượt tiếp cận, tỷ lệ chuyển đổi hay giá.</div></div>
+</div>
+
+<div class="ip-secH"><i>4</i><h3>Giá trị thực tế đối với công việc của bạn</h3></div>
+<p>Khi nhìn thấy mô hình của mình, bạn có thêm cơ sở để:</p>
+<div class="ip-icards">
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-compass"/></svg><div><b>Đặt ý tưởng lên một trang:</b> thay vì giữ trong đầu, bạn có thứ để xem, sửa và đưa người khác góp ý.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-target"/></svg><div><b>Chọn một nhóm khách trước:</b> thay vì bán cho tất cả mọi người rồi không ai thấy đúng với mình.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-layers"/></svg><div><b>Sắp xếp sản phẩm theo từng nấc:</b> biết nấc nào để tạo tin cậy, nấc nào để tạo doanh thu.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-scale"/></svg><div><b>Tính trước khi bỏ thời gian và tiền:</b> biết cần bao nhiêu khách ở mỗi nấc thì mô hình mới đáng làm.</div></div>
+<div class="ip-icd"><svg class="ip-i" aria-hidden="true"><use href="#i-route"/></svg><div><b>Có cơ sở để trao đổi:</b> mang bản kết quả đi bàn cùng Coach hoặc người cố vấn của bạn.</div></div>
+</div>
+
+<div class="ip-secH"><i>5</i><h3>Vì sao bạn cần điền theo tình huống thật của mình?</h3></div>
+<p>Đây không phải bài kiểm tra và không có mô hình "đúng" duy nhất. Các ô trong bài được điền sẵn một ví dụ (mô hình coaching) để bạn tham khảo cách viết. Hãy xóa và viết lại theo ý tưởng của bạn.</p>
+<figure class="ip-ill"><svg viewBox="0 0 340 150" role="img" aria-label="Vòng lặp: giả định, thử thực tế, điều chỉnh">
+<g font-family="'Be Vietnam Pro',sans-serif" font-size="12.5" font-weight="600" text-anchor="middle">
+<rect x="10" y="26" width="90" height="44" rx="10" fill="rgba(212,184,123,.12)" stroke="#D4B87B" stroke-width="1.6"/><text x="55" y="53" fill="#fff7ea">Giả định</text>
+<rect x="125" y="26" width="90" height="44" rx="10" fill="rgba(212,184,123,.12)" stroke="#D4B87B" stroke-width="1.6"/><text x="170" y="53" fill="#fff7ea">Thử thực tế</text>
+<rect x="240" y="26" width="90" height="44" rx="10" fill="rgba(212,184,123,.12)" stroke="#D4B87B" stroke-width="1.6"/><text x="285" y="53" fill="#fff7ea">Điều chỉnh</text></g>
+<g fill="none" stroke="#D4B87B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M102 48h20M116 42l7 6-7 6M217 48h20M231 42l7 6-7 6"/><path d="M285 72v28H55V76M49 84l6-8 6 8"/></g>
+<text x="170" y="128" text-anchor="middle" font-family="'Be Vietnam Pro',sans-serif" font-size="12" fill="#b9c8d0">Lặp lại cho tới khi con số hợp lý</text>
+</svg><figcaption>Con số ban đầu là giả định của bạn. Giá trị của bài nằm ở việc nhìn ra con số nào cần thử và chỉnh trước.</figcaption></figure>
+<p>Khi điền, hãy:</p>
+<ul>
+<li>Điền theo điều bạn thực sự có và thực sự định làm, không điền theo hình mẫu "nên có".</li>
+<li>Chọn một nhóm khách cụ thể trước, thay vì "mọi người".</li>
+<li>Dùng con số thận trọng. Nếu chưa có số thật, hãy ghi giả định và thử lại sau khi có dữ liệu.</li>
+<li>Ở bước 4, chỉ đổi một biến mỗi lần để biết biến nào thực sự có tác dụng.</li>
+</ul>
+<p class="ip-big"><b>Một con số trung thực giúp bạn hơn một con số đẹp.</b></p>
+
+<div class="ip-secH"><i>6</i><h3>Sau khi hoàn thành, bạn sẽ có gì?</h3></div>
+<ul>
+<li>Ý tưởng của bạn viết gọn trong ba câu.</li>
+<li>Business Model Canvas 9 ô đã điền theo ý tưởng của bạn.</li>
+<li>Thang giá trị 4 nấc, kèm tên sản phẩm và mức giá mỗi nấc.</li>
+<li>Doanh thu ước tính mỗi tháng và biểu đồ theo từng nấc.</li>
+<li>Nút In / Lưu PDF để giữ bản của bạn.</li>
+</ul>
+
+<div class="ip-secH nodot"><i>▶</i><h3>Cách làm bài: chỉ 3 thao tác</h3></div>
+<div class="ip-reassure"><b>4 bước, mỗi bước là vài ô để điền.</b><br>Dự kiến khoảng 30–40 phút nếu bạn đã có sẵn ý tưởng. Bạn làm một bước rồi nghỉ cũng được, dữ liệu tự lưu ngay trên trình duyệt này.</div>
+<div class="ip-parts" aria-label="4 bước của bài">
+<span><i>1</i><div>Chốt ý tưởng<small>3 câu</small></div></span>
+<span><i>2</i><div>Business Model Canvas<small>9 ô</small></div></span>
+<span><i>3</i><div>Thang giá trị<small>4 nấc</small></div></span>
+<span><i>4</i><div>Tính doanh thu<small>5 con số</small></div></span>
+</div>
+<div class="ip-steps">
+<div class="ip-stp"><i>A</i><div><b>Làm lần lượt từ bước 1 đến bước 4.</b> Bấm nút "Sang bước…" ở cuối mỗi bước, hoặc chạm vào tên bước ở đầu trang để quay lại sửa.</div></div>
+<div class="ip-stp"><i>B</i><div><b>Xóa ví dụ có sẵn và viết lại theo ý tưởng của bạn.</b> Các ô điền sẵn chỉ để bạn thấy cách viết.</div></div>
+<div class="ip-stp"><i>C</i><div><b>Ở bước 4, đổi số và xem kết quả thay đổi ngay.</b> Xong thì bấm "In / Lưu PDF" để giữ lại bản của bạn.</div></div>
+</div>
+<p class="ip-warn">Đây là công cụ giúp suy nghĩ và lập kế hoạch ban đầu, không phải tư vấn tài chính, pháp lý hay thuế. Con số doanh thu là ước tính dựa trên giả định của bạn, không phải dự báo hay cam kết thu nhập. Kết quả thực tế còn phụ thuộc vào nhiều yếu tố khác.</p>
+
+<div class="ip-secH nodot"><i>★</i><h3>Một điều bạn nên nhớ</h3></div>
+<div class="ip-trio"><div class="ip-tile"><svg class="ip-i" aria-hidden="true"><use href="#i-compass"/></svg><b>Điều bạn mạnh và coi trọng</b><small>nền để chọn hướng đi</small></div><span class="ip-op">+</span><div class="ip-tile"><svg class="ip-i" aria-hidden="true"><use href="#i-people"/></svg><b>Điều khách hàng cần</b><small>họ sẵn sàng trả tiền để giải</small></div><span class="ip-op">=</span><div class="ip-tile"><svg class="ip-i" aria-hidden="true"><use href="#i-route"/></svg><b>Mô hình phù hợp</b><small>vừa là bạn, vừa bán được</small></div></div>
+<p>Bạn không cần có mô hình hoàn hảo ngay từ đầu. Chỉ cần một bản đầu tiên đủ rõ để thử, rồi chỉnh dần theo thực tế.</p>
+<p class="ip-tagline"><b>Hiểu mình sâu sắc. Kiến tạo phiên bản tốt hơn.</b><br><small>HƯNG TIBI · HUMAN INSIGHT OS</small></p>
+<p style="margin:16px 0 0"><button type="button" class="ip-btn" onclick="startBM()">Bắt đầu xây dựng →</button></p>
+</section>
+<div id="app" hidden><p style="margin:0 0 6px"><button type="button" class="btn g" onclick="showIntro()">← Giới thiệu</button></p>
+<h1>Biến ý tưởng thành <em>công cụ kiếm tiền</em> thực chiến</h1>
+<p class="lead">4 bước, làm tới đâu nhìn và hiểu tới đó: chọn ý tưởng → vẽ Business Model Canvas → dựng thang giá trị sản phẩm → tính doanh thu. Dữ liệu bạn nhập được lưu ngay trên trình duyệt này.</p>
+<div class="steps" id="steps"></div><div class="bar"><i id="pg"></i></div>
+
+<!-- STEP 1 -->
+<section class="panel on"><div class="card"><div class="two"><div>
+<h2>Bước 1 · Chốt ý tưởng: ai đau, đau gì, bạn giải bằng gì</h2>
+<p>Một ý tưởng kiếm tiền được chỉ cần trả lời 3 câu. Điền ngay bên cạnh, các bước sau sẽ tự dùng lại.</p>
+<label>Khách hàng mục tiêu (ai?)</label><input type="text" id="p_who" data-s placeholder="VD: người đi làm ổn định nhưng loay hoay chưa có hướng đi">
+<label>Nỗi đau / khát khao lớn nhất</label><input type="text" id="p_pain" data-s placeholder="VD: có tiền, có việc nhưng thiếu ý nghĩa">
+<label>Giải pháp độc đáo của bạn</label><input type="text" id="p_sol" data-s placeholder="VD: lộ trình coaching + công cụ khám phá giá trị bản thân">
+</div>
+<svg viewBox="0 0 400 300" role="img" aria-label="Ý tưởng giao nhau"><defs><radialGradient id="rg"><stop offset="0" stop-color="#D4B87B"/><stop offset="1" stop-color="#B68A43"/></radialGradient></defs>
+<circle cx="150" cy="120" r="85" fill="#7bb5b0" fill-opacity=".28" stroke="#7bb5b0"/><circle cx="250" cy="120" r="85" fill="#D4B87B" fill-opacity=".25" stroke="#D4B87B"/><circle cx="200" cy="200" r="85" fill="#fff7ea" fill-opacity=".14" stroke="#fff7ea"/>
+<g font-family="Chakra Petch" font-size="13" fill="#fff7ea" text-anchor="middle"><text x="115" y="95">AI ĐAU</text><text x="285" y="95">ĐAU GÌ</text><text x="200" y="262">GIẢI BẰNG GÌ</text></g>
+<circle cx="200" cy="148" r="26" fill="url(#rg)"/><text x="200" y="153" text-anchor="middle" font-family="Chakra Petch" font-weight="700" font-size="12" fill="#091722">TIỀN</text></svg></div>
+<ul class="how"><li>Ba vòng giao nhau càng rõ, càng dễ bán.</li><li>Chọn <b>một</b> nhóm khách trước, đừng bán cho tất cả mọi người.</li></ul></div>
+<div class="nav"><span></span><button class="btn" onclick="go(1)">Sang bước 2 →</button></div></section>
+
+<!-- STEP 2 -->
+<section class="panel"><div class="card"><h2>Bước 2 · Business Model Canvas</h2><p>9 ô, điền theo thứ tự số. Ô vàng (3) là trái tim: giá trị bạn mang lại.</p>
+<svg viewBox="0 0 700 90" style="margin:8px 0" aria-label="Thứ tự điền"><g font-family="Chakra Petch" font-size="12" text-anchor="middle" fill="#fff7ea"><rect x="4" y="20" width="120" height="50" rx="10" fill="#1c3b52" stroke="#D4B87B"/><text x="64" y="50">1 Khách hàng</text><rect x="144" y="20" width="120" height="50" rx="10" fill="#B68A43"/><text x="204" y="50" fill="#091722">2 Giá trị</text><rect x="284" y="20" width="120" height="50" rx="10" fill="#1c3b52" stroke="#D4B87B"/><text x="344" y="50">3 Kênh &amp; quan hệ</text><rect x="424" y="20" width="120" height="50" rx="10" fill="#1c3b52" stroke="#D4B87B"/><text x="484" y="50">4 Doanh thu</text><rect x="564" y="20" width="132" height="50" rx="10" fill="#1c3b52" stroke="#D4B87B"/><text x="630" y="50">5 Chi phí &amp; nguồn lực</text></g><g stroke="#D4B87B" stroke-width="2" fill="none"><path d="M126 45h16M266 45h16M406 45h16M546 45h16"/></g></svg></div>
+<div class="bmc" id="bmc"></div>
+<div class="nav" style="margin-top:14px"><button class="btn g" onclick="go(0)">← Bước 1</button><button class="btn" onclick="go(2)">Sang bước 3 →</button></div></section>
+
+<!-- STEP 3 -->
+<section class="panel"><div class="card"><div class="two"><div><h2>Bước 3 · Thang giá trị sản phẩm</h2>
+<p>Khách đi từ miễn phí → giá rẻ → cao cấp → ở lại cộng đồng. Mỗi nấc làm một việc: tạo tin cậy, tạo doanh thu, tạo lợi nhuận, tạo gắn bó dài hạn.</p>
+<div class="tip">Quy tắc: nấc dưới giải một vấn đề nhỏ, trọn vẹn; nấc trên giải vấn đề lớn hơn, sâu hơn.</div></div>
+<svg viewBox="0 0 400 320" aria-label="Phễu thang giá trị"><g font-family="Chakra Petch" text-anchor="middle" fill="#091722" font-weight="700" font-size="13">
+<path d="M20 10h360l-30 70H50z" fill="#fff7ea"/><text x="200" y="50">1 · PHỄU MIỄN PHÍ</text>
+<path d="M54 88h292l-28 70H82z" fill="#D4B87B"/><text x="200" y="128">2 · GIÁ RẺ CHỦ LỰC</text>
+<path d="M86 166h228l-26 70H112z" fill="#B68A43"/><text x="200" y="206" fill="#fff7ea">3 · CAO CẤP</text>
+<path d="M116 244h168l-18 66H134z" fill="#7bb5b0"/><text x="200" y="282">4 · CỘNG ĐỒNG</text></g>
+<g stroke="#D4B87B" fill="none" stroke-width="2" stroke-dasharray="4 4"><path d="M380 45v250"/></g><path d="M380 300l-6-10h12z" fill="#D4B87B"/>
+<text x="372" y="160" font-family="Chakra Petch" font-size="10" fill="#a9bac5" text-anchor="end">giá ↑ · số khách ↓</text></svg></div></div>
+<div class="ladder" id="ladder"></div>
+<div class="nav" style="margin-top:14px"><button class="btn g" onclick="go(1)">← Bước 2</button><button class="btn" onclick="go(3)">Sang bước 4 →</button></div></section>
+
+<!-- STEP 4 -->
+<section class="panel"><div class="card"><h2>Bước 4 · Tính doanh thu thực chiến</h2><p>Đổi số, nhìn kết quả đổi ngay. Dùng giá ở bước 3.</p>
+<div class="calc" id="calc"></div>
+<div class="res" id="res"></div>
+<svg viewBox="0 0 400 150" id="chart" style="margin-top:14px"></svg>
+<div class="tip">Muốn tăng doanh thu: tăng người vào phễu, tăng tỉ lệ chuyển đổi, hoặc nâng giá trị nấc trên. Chỉ đổi một biến mỗi lần để biết cái nào hiệu quả.</div></div>
+<div class="nav"><button class="btn g" onclick="go(2)">← Bước 3</button><button class="btn" onclick="window.print()">In / Lưu PDF</button></div></section>
+
+</div>
+<script>
+const $=s=>document.querySelector(s),S={};
+try{Object.assign(S,JSON.parse(localStorage.getItem('hio_bm')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('hio_bm',JSON.stringify(S))}catch(e){}};
+const names=['Ý tưởng','Canvas','Thang giá trị','Doanh thu'];
+$('#steps').innerHTML=names.map((n,i)=>`<button class="st" onclick="go(${i})"><b>BƯỚC ${i+1}</b><span>${n}</span></button>`).join('');
+function go(i){document.querySelectorAll('.panel').forEach((p,j)=>p.classList.toggle('on',i==j));document.querySelectorAll('.st').forEach((p,j)=>p.classList.toggle('on',i==j));$('#pg').style.width=(i+1)*25+'%';scrollTo({top:0,behavior:'smooth'})}
+go(0);
+function startBM(){$('#intro').hidden=true;$('#app').hidden=false;go(0);scrollTo({top:0,behavior:'smooth'})}
+function showIntro(){$('#app').hidden=true;$('#intro').hidden=false;scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-s]').forEach(e=>{e.value=S[e.id]||'';e.oninput=()=>{S[e.id]=e.value;save()}});
+const B=[['1','Phân khúc khách hàng','Nhóm khách cụ thể: người đi làm 28–45 tuổi, ổn định vật chất nhưng loay hoay hướng đi.'],
+['2','Quan hệ khách hàng','Coaching 1-1, nhóm kín, nội dung cá nhân hóa, theo dõi tiến độ.'],
+['3','Đề xuất giá trị','Tìm ra hướng đi rõ ràng trong 90 ngày bằng công cụ khám phá bản thân và lộ trình coaching.'],
+['4','Kênh phân phối','Facebook cá nhân, TikTok/Reels, website công cụ, Zalo.'],
+['5','Dòng doanh thu','Khóa học giá rẻ, coaching cao cấp, thành viên cộng đồng hằng tháng.'],
+['6','Hoạt động chính','Tạo nội dung đều đặn, phát triển công cụ, coaching, chăm sóc cộng đồng.'],
+['7','Đối tác chính','Chuyên gia cùng lĩnh vực, KOL nhỏ, đơn vị tổ chức sự kiện.'],
+['8','Cấu trúc chi phí','Thời gian làm nội dung, quảng cáo, công cụ/hosting, thanh toán.'],
+['9','Nguồn lực chính','Chuyên môn NLP/tâm lý, thương hiệu cá nhân, bộ công cụ Human Insight OS.']];
+const pos={1:'k1',2:'k2',3:'k3',4:'k4',5:'k5',6:'k6',7:'k7',8:'k8',9:'k9'},map={1:'k1',2:'k2',3:'k3',4:'k4',5:'k5',6:'k6',7:'k7',8:'k8',9:'k9'};
+// vị trí canvas chuẩn: KH=k5, QH=k4, GT=k3, Kênh=k2... đặt lại theo số bước điền
+const place=[5,4,3,7,9,2,1,8,6];// ô thứ i của B -> class k<place[i]>
+$('#bmc').innerHTML=B.map((b,i)=>`<div class="b k${place[i]}"><h3><i>${b[0]}</i>${b[1]}</h3><textarea data-s id="bmc${i}">${b[2]}</textarea></div>`).join('');
+B.forEach((b,i)=>{const e=$('#bmc'+i);if(S['bmc'+i]!==undefined)e.value=S['bmc'+i];e.oninput=()=>{S['bmc'+i]=e.value;save()}});
+const L=[['Phễu miễn phí','Bài test / ebook / workshop 60 phút',0],['Giá rẻ chủ lực','Khóa học tự học + bộ công cụ',199000],['Cao cấp','Coaching 1-1 90 ngày',9900000],['Cộng đồng','Thành viên kín hằng tháng',299000]];
+$('#ladder').innerHTML=L.map((l,i)=>`<div class="rung"><div class="n">${i+1}<small>NẤC</small></div><div><b class="hd" style="color:var(--gold)">${l[0]}</b><div class="row"><input type="text" id="ln${i}" value="${l[1]}"><input type="number" id="lp${i}" value="${l[2]}" min="0" step="1000"></div></div></div>`).join('');
+L.forEach((l,i)=>{['ln','lp'].forEach(k=>{const e=$('#'+k+i);if(S[k+i]!==undefined)e.value=S[k+i];e.oninput=()=>{S[k+i]=e.value;save();calc()}})});
+const C=[['visit','Lượt tiếp cận / tháng',20000],['lead','% để lại thông tin (nấc 1)',5],['core','% mua giá rẻ (nấc 2)',10],['high','% lên cao cấp (nấc 3)',5],['comm','% vào cộng đồng (nấc 4)',15]];
+$('#calc').innerHTML=C.map(c=>`<div><label>${c[1]}</label><input type="number" id="c_${c[0]}" value="${c[2]}" min="0"></div>`).join('');
+C.forEach(c=>{const e=$('#c_'+c[0]);if(S['c_'+c[0]]!==undefined)e.value=S['c_'+c[0]];e.oninput=()=>{S['c_'+c[0]]=e.value;save();calc()}});
+const v=id=>+$('#'+id).value||0,fm=n=>Math.round(n).toLocaleString('vi-VN')+'đ';
+function calc(){const leads=v('c_visit')*v('c_lead')/100,core=leads*v('c_core')/100,high=core*v('c_high')/100,comm=core*v('c_comm')/100;
+const r=[0,core*v('lp1'),high*v('lp2'),comm*v('lp3')],t=r.reduce((a,b)=>a+b,0);
+$('#res').innerHTML=`<div><b>${Math.round(leads)}</b><span>khách vào phễu</span></div><div><b>${Math.round(core)}</b><span>mua giá rẻ</span></div><div><b>${Math.round(high)}</b><span>mua cao cấp</span></div><div><b>${Math.round(comm)}</b><span>vào cộng đồng</span></div><div class="big"><b>${fm(t)}</b><span>doanh thu tháng này</span></div>`;
+const mx=Math.max(...r,1),lab=['Phễu','Giá rẻ','Cao cấp','Cộng đồng'];
+$('#chart').innerHTML=r.map((x,i)=>{const h=x/mx*95;return`<rect x="${30+i*92}" y="${115-h}" width="62" height="${h}" rx="6" fill="${['#fff7ea','#D4B87B','#B68A43','#7bb5b0'][i]}"/><text x="${61+i*92}" y="132" text-anchor="middle" font-family="Chakra Petch" font-size="11" fill="#a9bac5">${lab[i]}</text><text x="${61+i*92}" y="${108-h}" text-anchor="middle" font-family="Chakra Petch" font-size="10" fill="#fff7ea">${x?fm(x):''}</text>`}).join('')}
+calc();
+</script></div></body></html>

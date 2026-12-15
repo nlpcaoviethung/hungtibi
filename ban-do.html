@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bản đồ cá nhân của bạn · Hưng tibi · Human Insight OS</title>
+<style>
+:root{--bg:#13293D;--bg2:#1C3B52;--gold:#B68A43;--gold2:#D4B87B;--cream:#FFF7EA;--mut:#B9C6D2;--line:rgba(212,184,123,.28)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header img{height:34px}header a{color:var(--cream);text-decoration:none;font-weight:600}
+header a.lib{margin-left:auto;color:var(--gold2);font-weight:500}
+main{max-width:920px;margin:0 auto;padding:26px 18px 70px}
+h1{font-size:clamp(26px,5vw,38px);margin:.2em 0 .1em;color:var(--gold2)}
+h2{font-size:21px;margin:1.8em 0 .5em;color:var(--gold2)}
+p{margin:.5em 0}.mut{color:var(--mut)}
+.note{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:12px 16px;margin:16px 0}
+.tier{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.tier h3{margin:0 0 8px;font-size:16px;color:var(--gold2)}.tier h3 small{color:var(--mut);font-weight:400}
+.tool{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px dashed var(--line)}
+.tool:first-of-type{border-top:0}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;margin-top:2px}
+.on .dot{background:var(--gold2);color:var(--bg)}.off .dot{border:1.5px dashed var(--mut);color:var(--mut)}
+.tool b{display:block}.tool span{color:var(--mut);font-size:14.5px}.off b{color:var(--mut)}
+.tool a{color:var(--gold2)}
+.tag{font-size:12px;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:0 8px;margin-left:6px;white-space:nowrap}
+.cols{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:18px;align-items:center}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+svg text{fill:var(--cream);font-size:10px}
+.bergbox{background:linear-gradient(#1b4560 0,#1b4560 29%,#0d2236 29%,#0a1c2c 100%);border:1px solid var(--line);border-radius:14px;padding:8px;max-width:640px;margin:10px auto}
+.bergbox svg{width:100%;height:auto;display:block}
+.bergbox svg text{font-size:12px}.bergbox .pf text{fill:#13293D;font-weight:700}.bergbox .pe text{fill:#B9C6D2}.bergbox .sm{font-size:10px!important;font-weight:400!important}.bergbox .tl{fill:#9FB4C4!important;font-size:10px!important}.bergbox a{cursor:pointer}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
+.card.k-hoitu{border-left:5px solid #7FC8A9}.card.k-lech{border-left:5px solid #E59B8A}.card.k-don{border-left:5px solid var(--mut)}
+.badge{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.k-hoitu .badge{color:#7FC8A9}.k-lech .badge{color:#E59B8A}.k-don .badge{color:var(--mut)}
+.card h3{margin:.2em 0 .3em;font-size:18px}.card .q{font-style:italic}.card .t{color:var(--gold2)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-block;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.btn.p{background:var(--gold2);color:var(--bg)}.btn.s{background:#2B5673;color:var(--cream);border:1px solid #4a7897}
+.btn:active{transform:translateY(2px);box-shadow:none}
+@media print{
+ body{background:#fff;color:#111}header,.btns{display:none}
+ h1,h2,.tier h3,.card .t{color:#7a5a1f}.tier,.card,.note{background:#fff;border-color:#bbb;break-inside:avoid}
+ .mut,.tool span,.tag{color:#555}svg text{fill:#111}.on .dot{background:#7a5a1f;color:#fff}.tool a{color:#7a5a1f}
+}
+</style>
+</head>
+<body>
+<header><img src="assets/logo-hung-tibi.png" alt="Logo Hưng tibi"><a href="index.html">Hưng tibi · Human Insight OS</a><a class="lib" href="thu-vien.html">Thư viện công cụ</a></header>
+<main>
+<h1>Bản đồ cá nhân của bạn</h1>
+<p class="mut">Mỗi công cụ soi vào một tầng khác nhau của bạn. Trang này ghép các kết quả lại để tìm chỗ chúng trùng nhau hoặc ngược nhau, điều mà từng bài lẻ không nói được.</p>
+<div class="note">Dữ liệu được đọc từ trình duyệt của chính bạn, không đăng nhập, không gửi đi đâu. Đây là gợi ý để bạn suy ngẫm, không phải kết luận về con người bạn. Bánh xe và Hệ thống giá trị là tự đánh giá có cấu trúc; MBTI, DISC, VAKAD và Thần số học là khung tham khảo, không phải đo lường khoa học.</div>
+
+<h2>1. Tảng băng của bạn</h2>
+<p class="mut" id="bergsum"></p>
+<div id="berg" class="bergbox"></div>
+<h2>Chi tiết từng mảnh ghép</h2>
+<div id="ice"></div>
+
+<h2>2. Bánh xe cuộc đời</h2>
+<div id="wheel" class="mut">Chưa có dữ liệu. Chấm đủ 100 câu ở Bánh xe cuộc đời để hiện biểu đồ.</div>
+
+<h2>3. Điểm hội tụ và điểm lệch</h2>
+<p class="mut">Chỉ nêu nhận định khi có ít nhất hai lăng kính độc lập cùng chỉ về một chỗ. Mỗi điểm kèm một câu hỏi và một việc nhỏ cho 7 ngày tới.</p>
+<div id="rules"></div>
+
+<h2>4. Vùng chưa soi</h2>
+<div id="gaps"></div>
+
+<div class="btns">
+ <button class="btn p" id="pdf">Lưu PDF bản đồ</button>
+ <button class="btn s" id="zalo">Lưu PDF rồi gửi Hưng qua Zalo</button>
+ <a class="btn s" href="index.html">Về hành trình</a>
+</div>
+<p class="mut" id="zh"></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const L=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const ST=L('hios_start_v1')||{},R=L('hios_res_v1')||{};
+const TH=L('hio_reframe3'),BE=L('hio_belief1'),CO=L('hio_conflict_v1'),FO=L('hio_formula_v1'),BM=L('hio_bm');
+const W=Array.isArray(ST.wheelScores)?ST.wheelScores:null,V=ST.vres||null;
+const sorted=W?W.slice().sort((a,b)=>a.v-b.v):[];
+const lows=sorted.slice(0,2).map(x=>x.n),highs=sorted.slice(-2).map(x=>x.n);
+const lvName=l=>(V&&V.names&&V.names[l])||('Cấp '+l);
+const has=(arr,re)=>arr.some(n=>re.test(n));
+const topL=V?V.top||[]:[],rejL=V?V.rej||[]:[];
+const thOk=TH&&(TH.thought||TH.theme),beOk=BE&&BE.belief,coOk=CO&&(CO.theme||CO.event),foOk=FO&&FO.goal;
+const bmOk=BM&&Object.values(BM).some(v=>typeof v==='string'&&v.trim());
+const pctOf=o=>{const t=Object.values(o).reduce((a,b)=>a+b,0)||1;return Object.entries(o).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+Math.round(v/t*100)+'%').join(' · ')};
+const T={
+ banh:{n:'Bánh xe cuộc đời',u:'banh-xe-cuoc-doi',ok:!!W,s:()=>'Thấp nhất: '+lows.join(', ')+'. Cao nhất: '+highs.join(', ')+'.'},
+ disc:{n:'DISC',u:'disc',ok:!!R.disc,s:()=>pctOf(R.disc.counts),sym:1},
+ mbti:{n:'MBTI',u:'mbti',ok:!!R.mbti,s:()=>'Mã '+R.mbti.code,sym:1},
+ vakad:{n:'VAKAD',u:'cach-ban-tiep-nhan-thong-tin-vakad',ok:!!R.vakad,s:()=>Object.entries(R.vakad.sc).sort((a,b)=>b[1]-a[1]).map(([k,v])=>k+' '+v+'/20').join(' · '),sym:1},
+ numer:{n:'Thần số học',u:'than-so-hoc',ok:!!R.numer,s:()=>'Số chủ đạo '+R.numer.life,sym:1},
+ gia:{n:'Hệ thống giá trị',u:'he-thong-gia-tri',ok:!!V,s:()=>'Mô hình thế giới của bạn: '+topL.map(lvName).join(', ')+(rejL.length?'. Từ chối nhiều nhất: '+rejL.map(lvName).join(', '):'')+'.'},
+ tn:{n:'Xóa bỏ suy nghĩ tiêu cực',u:'xoa-bo-suy-nghi-tieu-cuc',ok:!!thOk,s:()=>(TH.theme?'Nhóm: '+TH.theme:'Đã bắt đầu')+(TH.before?'. Mức nặng trước khi làm: '+TH.before+'/10':'')},
+ mt:{n:'Hóa giải mâu thuẫn Mối quan hệ',u:'hoa-giai-mau-thuan-moi-quan-he',ok:!!coOk,s:()=>(CO.theme?'Chủ đề: '+CO.theme:'Đã bắt đầu')+(CO.before?'. Mức nặng trước khi làm: '+CO.before+'/10':'')},
+ nt:{n:'Xóa bỏ niềm tin hạn chế',u:'xoa-bo-niem-tin-han-che',ok:!!beOk,s:()=>'Nhóm: '+(BE.cat||'chưa chọn')+(BE.s0!=null?'. Mức tin vào niềm tin cũ: '+BE.s0+'/10'+(BE.after!=null?' → '+BE.after+'/10':''):'')},
+ ct:{n:'Công thức thành công tuyệt đỉnh',u:'cong-thuc-thanh-cong-tuyet-dinh',ok:!!foOk,s:()=>'Mục tiêu: '+String(FO.goal).slice(0,90)+(FO.conf!=null?'. Mức tự tin: '+FO.conf+'%':'')},
+ kd:{n:'Xây dựng mô hình kinh doanh',u:'xay-dung-mo-hinh-kinh-doanh',ok:!!bmOk,s:()=>'Đã bắt đầu điền mô hình'}
+};
+const TIERS=[
+ ['Bề nổi','đang sống thế nào',['banh']],
+ ['Phong cách','cách mình vận hành',['disc','mbti','vakad','numer']],
+ ['Bên dưới','điều thúc đẩy',['gia']],
+ ['Tầng chìm','điều đang cản',['tn','mt','nt']],
+ ['Hướng đi','mình muốn đi đâu',['ct','kd']]
+];
+
+const MINI={banh:()=>lows[0]?'thấp: '+String(lows[0]).split(/[&,]/)[0].trim().slice(0,14):'',disc:()=>Object.entries(R.disc.counts).sort((a,b)=>b[1]-a[1])[0][0]+' nổi trội',mbti:()=>R.mbti.code,vakad:()=>Object.entries(R.vakad.sc).sort((a,b)=>b[1]-a[1])[0][0]+' nổi trội',numer:()=>'số '+R.numer.life,gia:()=>topL.map(lvName).join(', ').slice(0,44),tn:()=>TH.theme?String(TH.theme).slice(0,16):'',mt:()=>CO.theme?String(CO.theme).slice(0,14):'',nt:()=>BE.cat?String(BE.cat).slice(0,16):'',ct:()=>FO.conf!=null?'tự tin '+FO.conf+'%':'',kd:()=>''};
+const SHORT={banh:'Bánh xe',disc:'DISC',mbti:'MBTI',vakad:'VAKAD',numer:'Thần số',gia:'Hệ thống giá trị',tn:'Suy nghĩ',mt:'Mâu thuẫn',nt:'Niềm tin',ct:'Công thức',kd:'Mô hình KD'};
+(function(){
+ const piece=(k,x,y,w,h,knobR,knobB)=>{const ok=T[k].ok,mini=ok&&MINI[k]?MINI[k]():'';
+  const body='<g class="'+(ok?'pf':'pe')+'"><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="8" fill="'+(ok?'#D4B87B':'rgba(255,255,255,.05)')+'" stroke="'+(ok?'#FFF7EA':'#B9C6D2')+'" stroke-width="1.5"'+(ok?'':' stroke-dasharray="5 4"')+'/>'
+  +(knobR?'<circle cx="'+(x+w)+'" cy="'+(y+h/2)+'" r="7" fill="'+(ok?'#D4B87B':'#0f2437')+'" stroke="'+(ok?'#FFF7EA':'#B9C6D2')+'" stroke-width="1.5"'+(ok?'':' stroke-dasharray="3 3"')+'/>':'')
+  +'<text x="'+(x+w/2)+'" y="'+(y+h/2-4)+'" text-anchor="middle">'+(ok?'✓ ':'? ')+esc(SHORT[k])+'</text>'+(mini?'<text class="sm" x="'+(x+w/2)+'" y="'+(y+h/2+13)+'" text-anchor="middle">'+esc(mini)+'</text>':(ok?'':'<text class="sm" x="'+(x+w/2)+'" y="'+(y+h/2+13)+'" text-anchor="middle">chưa ghép</text>'))+'</g>';
+  return ok?body:'<a href="thu-vien.html#'+T[k].u+'"><title>Chưa soi: làm '+esc(T[k].n)+'</title>'+body+'</a>'};
+ const row=(ks,x0,y,w,h)=>ks.map((k,i)=>piece(k,x0+i*w,y,w-6,h,i<ks.length-1)).join('');
+ const tip=T.banh.ok;
+ let s='<svg viewBox="0 0 600 500" role="img" aria-label="Tảng băng gồm 11 mảnh ghép, mảnh nào đã làm thì được tô màu">';
+ s+='<text class="tl" x="10" y="48">BỀ NỔI</text><text class="tl" x="10" y="174">PHONG CÁCH</text><text class="tl" x="10" y="266">BÊN DƯỚI</text><text class="tl" x="10" y="346">TẦNG CHÌM</text><text class="tl" x="10" y="428">HƯỚNG ĐI</text>';
+ s+='<line x1="0" y1="150" x2="600" y2="150" stroke="#7fb3d0" stroke-width="1.5" stroke-dasharray="2 5"/>';
+ s+='<a'+(tip?'':' href="thu-vien.html#banh-xe-cuoc-doi"')+'><g class="'+(tip?'pf':'pe')+'"><polygon points="300,18 395,146 205,146" fill="'+(tip?'#E8F1F5':'rgba(255,255,255,.05)')+'" stroke="'+(tip?'#FFF7EA':'#B9C6D2')+'" stroke-width="1.5"'+(tip?'':' stroke-dasharray="5 4"')+'/><text x="300" y="104" text-anchor="middle">'+(tip?'✓ ':'? ')+'Bánh xe</text><text class="sm" x="300" y="122" text-anchor="middle">'+esc(tip&&MINI.banh?MINI.banh():'chưa ghép')+'</text></g></a>';
+ s+=row(['disc','mbti','vakad','numer'],90,160,105,84);
+ s+=piece('gia',120,252,360,66,false);
+ s+=row(['tn','mt','nt'],150,326,100,78);
+ s+=row(['ct','kd'],190,412,110,70);
+ s+='</svg>';$('berg').innerHTML=s;
+ const n=Object.keys(T).filter(k=>T[k].ok).length;
+ $('bergsum').innerHTML='Mỗi công cụ là một mảnh ghép. Đã ghép <b style="color:#D4B87B">'+n+'/11</b> mảnh'+(n===11?': tảng băng của bạn đã trọn vẹn.':'. Mảnh có nét đứt là phần chưa soi, bấm vào để làm tiếp.');
+})();
+$('ice').innerHTML=TIERS.map(([a,b,ks])=>'<div class="tier"><h3>'+a+' <small>· '+b+'</small></h3>'+ks.map(k=>{const t=T[k];
+ return '<div class="tool '+(t.ok?'on':'off')+'"><span class="dot">'+(t.ok?'✓':'·')+'</span><div><b>'+esc(t.n)+(t.sym?'<span class="tag">khung tham khảo</span>':'')+'</b>'+(t.ok?'<span>'+esc(t.s())+'</span>':'<span>Chưa soi. <a href="thu-vien.html#'+t.u+'">Làm công cụ này</a></span>')+'</div></div>'}).join('')+'</div>').join('');
+
+(function(){if(!W)return;const n=W.length,c=150,R0=100;
+ const pt=(i,r)=>{const a=-Math.PI/2+i*2*Math.PI/n;return[c+r*Math.cos(a),c+r*Math.sin(a)]};
+ let g='';[2,4,6,8,10].forEach(v=>{g+='<polygon fill="none" stroke="rgba(212,184,123,.25)" points="'+W.map((_,i)=>pt(i,R0*v/10).join(',')).join(' ')+'"/>'});
+ W.forEach((_,i)=>{g+='<line x1="150" y1="150" x2="'+pt(i,R0)[0]+'" y2="'+pt(i,R0)[1]+'" stroke="rgba(212,184,123,.2)"/>'});
+ g+='<polygon fill="rgba(212,184,123,.35)" stroke="#D4B87B" stroke-width="2" points="'+W.map((x,i)=>pt(i,R0*x.v/10).join(',')).join(' ')+'"/>';
+ g+=W.map((x,i)=>{const p=pt(i,R0+14),lab=esc(String(x.n).split(/[&,(]/)[0].trim().slice(0,16));return '<text x="'+p[0]+'" y="'+p[1]+'" text-anchor="'+(p[0]<135?'end':p[0]>165?'start':'middle')+'" dominant-baseline="middle">'+lab+'</text>'}).join('');
+ $('wheel').className='cols';
+ $('wheel').innerHTML='<svg viewBox="-50 0 400 300" role="img" aria-label="Biểu đồ radar 10 khía cạnh cuộc sống"><g>'+g+'</g></svg><div><table style="width:100%;border-collapse:collapse">'+W.map(x=>'<tr><td style="padding:3px 0">'+esc(x.n)+'</td><td style="text-align:right;color:#D4B87B"><b>'+(+x.v).toFixed(1)+'</b>/10</td></tr>').join('')+'</table></div>';
+})();
+
+const RULES=[
+ {k:'hoitu',ok:()=>W&&thOk&&has(lows,/sức khỏe|cảm xúc/i)&&TH.before>=6,
+  t:'Thân và tâm cùng báo mệt',x:'Bánh xe cho thấy sức khỏe hoặc cảm xúc nằm trong hai khía cạnh thấp nhất, và ở Xóa bỏ suy nghĩ tiêu cực bạn cũng chấm mức nặng khá cao. Có thể hai điều này đang nuôi nhau.',
+  q:'Suy nghĩ nặng nề ấy thường đến lúc cơ thể mình đang ở trạng thái nào?',a:'Chọn một việc nhỏ cho cơ thể (ngủ sớm 30 phút, đi bộ 10 phút) và ghi lại cảm giác sau mỗi lần.'},
+ {k:'lech',ok:()=>V&&W&&topL.includes(2)&&has(lows,/gia đình|quan hệ|tình/i),
+  t:'Điều bạn coi trọng và điều bạn đang sống chưa khớp',x:'Hệ thống giá trị nghiêng về gắn kết, thuộc về một nhóm, nhưng khía cạnh quan hệ hoặc gia đình lại nằm trong nhóm điểm thấp ở Bánh xe. Đây thường là chỗ đáng để bạn xem lại.',
+  q:'Nếu gắn kết thật sự quan trọng, hiện mình dành cho nó bao nhiêu thời gian và sự chú ý?',a:'Chủ động liên lạc hoặc hẹn một người thân thiết trong 7 ngày tới, không cần lý do lớn.'},
+ {k:'lech',ok:()=>V&&W&&topL.includes(5)&&has(lows,/sức khỏe/i),
+  t:'Đang tiến về thành tựu, có thể đang trả giá bằng sức khỏe',x:'Giá trị nghiêng về tạo thành quả và làm chủ, trong khi sức khỏe là một trong hai khía cạnh thấp nhất. Hai lăng kính này kéo về hai hướng khác nhau.',
+  q:'Thành quả mình theo đuổi có còn đáng nếu cơ thể mình không theo kịp?',a:'Đặt một mốc nghỉ cố định trong tuần và giữ nó như một cuộc hẹn quan trọng.'},
+ {k:'hoitu',ok:()=>W&&beOk&&BE.cat==='Tiền bạc'&&has(lows,/tài chính|tiền/i),
+  t:'Niềm tin về tiền và điểm tài chính cùng một chỗ',x:'Niềm tin hạn chế bạn chọn thuộc nhóm tiền bạc, và khía cạnh tài chính cũng nằm trong nhóm thấp ở Bánh xe. Có thể niềm tin này đang góp phần giữ tình trạng hiện tại.',
+  q:'Niềm tin ấy đã giúp mình điều gì, và đang lấy đi của mình điều gì?',a:'Viết niềm tin mới của bạn lên giấy và làm một hành động nhỏ đúng với nó trong tuần này.'},
+ {k:'hoitu',ok:()=>foOk&&beOk&&FO.conf!=null&&FO.conf<=60,
+  t:'Mục tiêu đã rõ, nhưng niềm tin đang kéo mức tự tin xuống',x:'Công thức thành công cho thấy mức tự tin chưa cao, và ở Xóa bỏ niềm tin hạn chế bạn đã gọi tên một niềm tin đang cản bước. Hai điều này có thể liên quan.',
+  q:'Phần nào trong mức tự tin còn thiếu đến từ niềm tin cũ, phần nào đến từ việc chưa đủ chuẩn bị?',a:'Chọn một việc đầu tiên đủ nhỏ để tự tin 90% rồi làm xong trong 7 ngày.'},
+ {k:'hoitu',ok:()=>W&&coOk&&CO.before>=6&&has(lows,/quan hệ|gia đình|tình/i),
+  t:'Một mâu thuẫn đang nặng, đúng ở khía cạnh quan hệ',x:'Bạn chấm mức nặng khá cao ở mâu thuẫn quan hệ, và Bánh xe cũng cho thấy khía cạnh quan hệ thuộc nhóm thấp. Hai nguồn cùng chỉ về một chỗ.',
+  q:'Mình cần điều gì nhất từ mối quan hệ này, và đã nói điều đó chưa?',a:'Viết ra một câu nói điều bạn cần, không nhất thiết gửi đi.'},
+ {k:'lech',ok:()=>bmOk&&V&&rejL.includes(5),
+  t:'Đang dựng mô hình kinh doanh, nhưng “Chủ doanh nghiệp” lại là điều bạn từ chối nhiều',x:'Hệ thống giá trị đưa kiểu giá trị chủ doanh nghiệp vào nhóm bạn từ chối nhiều nhất, trong khi bạn đang xây mô hình kinh doanh. Có thể mô hình này cần hợp với bạn hơn.',
+  q:'Mình muốn kinh doanh vì điều mình thật sự coi trọng, hay vì nghĩ mình “nên” làm?',a:'Viết ba điều bạn muốn giữ nguyên trong cuộc sống dù kinh doanh thành công đến đâu.'},
+ {k:'don',ok:()=>W&&has(highs,/sự nghiệp|công việc|tài chính/i)&&has(lows,/sức khỏe|gia đình|quan hệ|tình/i),
+  t:'Nhịp sống có thể đang lệch về một phía',x:'Mới từ một lăng kính (Bánh xe): khía cạnh công việc hoặc tiền cao, còn sức khỏe hoặc quan hệ thấp. Chưa đủ để kết luận, chỉ để bạn xem lại.',
+  q:'Nếu chỉ nâng một khía cạnh thấp lên một bậc, mình chọn khía cạnh nào?',a:'Chọn đúng một khía cạnh và một việc nhỏ cho 7 ngày tới.'}
+];
+const BL={hoitu:'Điểm hội tụ',lech:'Điểm lệch',don:'Gợi ý, mới một lăng kính'};
+const hit=RULES.filter(r=>{try{return r.ok()}catch(e){return false}});
+$('rules').innerHTML=hit.length?hit.map(r=>'<div class="card k-'+r.k+'"><span class="badge">'+BL[r.k]+'</span><h3>'+r.t+'</h3><p>'+r.x+'</p><p class="q">Câu hỏi để suy ngẫm: '+r.q+'</p><p class="t">Việc nhỏ cho 7 ngày tới: '+r.a+'</p></div>').join(''):'<div class="card k-don"><p>Chưa đủ dữ liệu từ hai lăng kính để nêu điểm hội tụ hoặc điểm lệch. Làm thêm công cụ ở phần Vùng chưa soi, bản đồ sẽ rõ dần.</p></div>';
+
+const miss=Object.keys(T).filter(k=>!T[k].ok);
+$('gaps').innerHTML=miss.length?'<p class="mut">Những ô còn trống trên bản đồ của bạn (không sao, mỗi lần một việc):</p>'+miss.map(k=>'<p>· <a style="color:#D4B87B" href="thu-vien.html#'+T[k].u+'">'+esc(T[k].n)+'</a></p>').join(''):'<p>Bạn đã soi đủ 11 lăng kính. Bước tiếp theo là một buổi trò chuyện 1-1 để cùng đọc bản đồ này.</p>';
+
+$('pdf').onclick=()=>window.print();
+$('zalo').onclick=()=>{window.__zl=1;window.print()};
+window.addEventListener('afterprint',()=>{if(window.__zl){window.__zl=0;const w=window.open('https://zalo.me/0977683282','_blank','noopener');if(!w)$('zh').innerHTML='Trình duyệt chặn cửa sổ mới. <a style="color:#D4B87B" href="https://zalo.me/0977683282" target="_blank" rel="noopener">Bấm vào đây để mở Zalo của Hưng</a>, rồi đính kèm file PDF vừa lưu.'}});
+</script>
+</body>
+</html>
